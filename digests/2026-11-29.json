@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-29",
+  "content": "# AI Daily Digest — 2026-11-29\n\n## 今日のハイライト\n- **OS-Omni がマルチプラットフォーム AI エージェントを初めて統一評価**: Windows/macOS/iOS/Android/Web を横断するライブベンチマーク。最高エージェントでも人間の 68.5% 相当の成功率で、特に iOS と macOS で差が大きい。コンピュータ使用 AI の実力を初めて客観比較できる基盤が登場。\n- **Claude Code v2.1.332 で MCP スキル統合（ベータ）が解禁**: MCP サーバーが提供するスキルを `/` メニューから直接呼び出せるように。外部ツール・ワークフローを Claude Code の標準 UI に統合できるようになり、エージェント開発の生産性が大幅に向上する可能性がある。\n- **AI エージェントの DB ミスの被害を決めるのは「何がアンドゥできるか」**: DB エンジンの選択が AI エージェント事故の影響範囲を左右することが実証。エージェント AI を業務 DB に組み込む際のアーキテクチャ設計（取り消し可能性の確保）が今後の重要課題として浮上。\n\n\n## Claude Code / Anthropic アップデート\n\n### v2.1.332 (2025-11-25)\n**主要機能**\n- **MCP サーバーからのスキル（ベータ）**: MCP サーバーが提供するスキルを `server:skill` 形式で `/` メニューに表示。既存スキルの名前は変わらない。\n- **PreSkillShellCommand フック**: スキルやコマンドのインラインシェルコマンドを実行前に拒否できる新しいフックイベント。\n- **セッション間メッセージの「常に配信」**: 保留中メッセージへの新しい配信オプションを追加。\n\n**ユーザーへの影響**: MCP スキル統合により、外部サーバーの機能を Claude Code のメニューから直接呼び出せるようになった。セキュリティ強化のため PreSkillShellCommand フックの活用が推奨される。\n\n---\n\n### v2.1.331 (2025-11-23)\n**主要機能**\n- **マルチクラウド Code Mode**: Amazon Bedrock、Google Cloud Agent Platform、Microsoft Foundry、Claude Platform on AWS のターミナルセッションで Code Mode をサポート。\n- **OIDC グループ対応**: Claude apps ゲートウェイの `oidc.groups_jsonpath` で JSONPath によるグループ情報の読み取りが可能に。\n- **`claude doctor` API 接続性確認**: API 到達可能性の診断セクションを追加。\n\n**ユーザーへの影響**: エンタープライズ環境でのマルチクラウド対応が大幅に強化。\n\n---\n\n### v2.1.330 (2025-11-20)\n**主要機能**\n- **エンタープライズ Admin Console 対応**: 組織管理の Admin Console を通じたサインイン機能を追加。\n- **easel（チャート自動描画 Mod）**: 質問への回答や MCP メトリクス結果でチャートを自動描画。Pro/Max/Team/Enterprise で利用可能（macOS/Linux）。\n- **`--start-dir` オプション**: セルフホスト型ランナーで作業開始ディレクトリを指定可能に。\n\n**ユーザーへの影響**: easel によりデータビジュアライゼーションが自動化され、コードを書かずにチャートが表示される。エンタープライズ管理機能も強化。\n\n## 注目論文 TOP 10\n\n### 1. OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms | 114 upvotes\n**arxiv**: https://arxiv.org/abs/2611.34232\n\n🎯 **背景**: PC・スマホ・Web にまたがる「コンピュータ使用 AI エージェント」の評価基準が統一されていなかった。Windows/Ubuntu/macOS/iOS/Android/Web の6プラットフォームを横断するライブベンチマークが必要とされていた。\n\n🔧 **手法**: 長期タスク（Long-Horizon Workflow）を設定し、エージェントが複数ステップの操作を完遂できるかを測定。6プラットフォームにわたるタスクを収集し、継続的に更新されるライブベンチマークとして運営。\n\n📊 **結果**: 最高性能エージェントで 68.5% の成功率（人間は 77.3%）。iOS と macOS でギャップが最大。\n\n💡 **意義**: マルチプラットフォーム対応 AI エージェントの標準評価基盤として機能。開発者がどのプラットフォームに注力すべきかを定量的に把握可能。\n\n⚠️ **限界**: ライブベンチマークのため評価の再現性に課題。タスク設計の偏りが特定プラットフォームの評価を歪める可能性。\n\n---\n\n### 2. What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models | 59 upvotes\n**arxiv**: https://arxiv.org/abs/2611.31619\n\n🎯 **背景**: 時系列予測のリーダーボードで「本当に順位に意味があるのか」が疑問視されていた。トップエントリー間のスコア差が統計的に有意かを測る方法が必要だった。\n\n🔧 **手法**: Vernier という指標を提案。リーダーボードが解像できる最小スコアギャップを測定し、統計的に区別不可能なエントリーを明示化。\n\n📊 **結果**: 多くのリーダーボードではトップエントリーを区別できず、新しい投稿が来ると順位が変動することを示した。\n\n💡 **意義**: ゼロショット時系列モデルの評価の信頼性を問い直し、より堅牢な評価基準の設計に貢献。\n\n⚠️ **限界**: Vernier の計算コストや、適用できるリーダーボードの種類に制約がある可能性。\n\n---\n\n### 3. DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents | 25 upvotes\n**arxiv**: https://arxiv.org/abs/2611.34852\n\n🎯 **背景**: 「深いリサーチ」を行う AI エージェントの評価は主観的で一貫性がなかった。Wikipedia の知識ツリーを活用した客観的採点基準が求められていた。\n\n🔧 **手法**: Wikipedia の知識ツリーからルーブリック（採点基準）を構築し、レポートの「幅（breadth）」と「深さ（depth）」を定量評価。16 エージェントを対象に評価実施。\n\n📊 **結果**: 最高性能エージェントでも全体カバレッジ 57.04% にとどまる。\n\n💡 **意義**: 専門的リサーチエージェントの客観評価基準を提供し、改善の方向性を明確化。\n\n⚠️ **限界**: Wikipedia ベースのルーブリックは知識の偏りを反映する可能性。最新の専門知識への対応が課題。\n\n---\n\n### 4. Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation | 8 upvotes\n**arxiv**: https://arxiv.org/abs/2611.32238\n\n🎯 **背景**: ロボットの視覚運動ポリシーは、適切な動作範囲（信頼できる領域）が狭く、エージェントが適切なタイミングでタスクを引き継げない問題があった。\n\n🔧 **手法**: ポリシーが信頼できる動作領域を広げ・形成するアプローチを導入。エージェントが最適なタイミングでタスクを引き渡す判断機構を組み込む。\n\n📊 **結果**: ランダム化された RoboTwin 2.0 シーンで 98.4% の成功率を達成。\n\n💡 **意義**: エージェントとロボットポリシーの協調制御を改善し、実用的な産業ロボティクスへの応用を促進。\n\n⚠️ **限界**: シミュレーション環境（RoboTwin 2.0）での評価のみ。実世界への転移可能性が未検証。\n\n---\n\n### 5. Revisiting LLMs as Context Engineers | 6 upvotes\n**arxiv**: https://arxiv.org/abs/2611.30494\n\n🎯 **背景**: LLM のコンテキストエンジニアリング（プロンプト設計・RAG・CoT など）が多様化し、どの手法がどの状況で有効かの体系的理解が不足していた。\n\n🔧 **手法**: 複数の推論データセットとモデルファミリーにわたってコンテキストエンジニアリング手法を比較評価。\n\n📊 **結果**: 万能な手法は存在せず、性能向上と推論失敗モードの多様性が負の相関を示す。\n\n💡 **意義**: 実務者がモデルと課題に合わせた手法選択をするための実証的ガイドラインを提供。\n\n⚠️ **限界**: 評価対象のデータセットやモデルの選択が結論に影響する可能性。\n\n### 6. LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing | 4 upvotes\n**arxiv**: https://arxiv.org/abs/2611.33885\n\n🎯 **背景**: 複数ラウンドの画像編集では、オブジェクトが遮蔽されるたびに外見（色・形状）が変わってしまう問題があった。3D レイアウト制御下でオブジェクトの外見を保持する手法が必要だった。\n\n🔧 **手法**: オブジェクトの外見情報を 3D ボックス座標に紐付けて保存し、遮蔽時に自動取得。FLUX.2 画像エディタに取得した特徴を条件付けして外見一貫性を維持。\n\n📊 **結果**: マルチラウンド編集において外見の一貫性を従来手法より高精度で維持。\n\n💡 **意義**: 3D 制御された対話的画像編集ツールへの応用が期待され、プロのデザインワークフローを効率化。\n\n⚠️ **限界**: FLUX.2 モデルへの依存度が高く、他のモデルへの汎化が未検証。\n\n---\n\n### 7. When an AI agent makes a mistake in a database, what decides the damage? | 4 upvotes\n**arxiv**: https://arxiv.org/abs/2611.30483\n\n🎯 **背景**: AI エージェントがデータベースを操作する際のミスがどれほどの被害を生むか、またその被害を誰が（モデル・ガード層・DB エンジン）決定するかが不明だった。\n\n🔧 **手法**: 事前登録済み研究（preregistered study）として、モデル・ガード層・DB エンジンの3要素が被害の大きさにどう影響するかを実験的に検証。\n\n📊 **結果**: DB エンジン間の差は主に「何がアンドゥ（取り消し）できるか」の違いとして現れる。\n\n💡 **意義**: AI エージェントの安全な DB 操作設計に向けて、どの層での防御が最も効果的かを明確化。\n\n⚠️ **限界**: 実験対象の DB やシナリオが限定的。実世界の複雑なケースへの適用可能性は要検証。\n\n---\n\n### 8. Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration | 4 upvotes\n**arxiv**: https://arxiv.org/abs/2611.32993\n\n🎯 **背景**: 3D CT 画像を使った臨床判断 AI は、解剖学的な意味づけと信頼度キャリブレーション（確信度の適正化）が不十分で、実臨床への応用が難しかった。\n\n🔧 **手法**: 解剖学誘導型視覚圧縮・単一パス候補予測・反事実的信頼度トレーニングの3要素を組み合わせた 3D CT モデルを構築。\n\n📊 **結果**: 意思決定精度と信頼度キャリブレーションの両方で既存手法を上回る。\n\n💡 **意義**: 臨床現場での AI 活用において「いつ AI を信頼するか」の判断が可能になり、安全性が向上。\n\n⚠️ **限界**: 特定の CT データセットでの評価のみ。多施設・多様な疾患への汎化は未検証。\n\n---\n\n### 9. BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models | 3 upvotes\n**arxiv**: https://arxiv.org/abs/2611.30723\n\n🎯 **背景**: 音声言語モデルのトークナイザーは、意味（semantic）と音響（acoustic）の情報を分離・整合させることが難しく、ゼロショット TTS（テキスト音声合成）の品質に限界があった。\n\n🔧 **手法**: 意味ブランチと音響ブランチを共有インデックスで結合し、固定された意味教師なしで最適化する双方向整合型トークナイザー BiSAT を提案。\n\n📊 **結果**: ゼロショット TTS システムで音質と自然性を向上。\n\n💡 **意義**: 音声モデルのトークン化設計に新しいアプローチを提示し、より自然な AI 音声生成に貢献。\n\n⚠️ **限界**: 特定言語・ドメインでの評価に偏っている可能性。多言語対応の検証が今後の課題。\n\n---\n\n### 10. Guarding with Judgment: Learning to Intervene for Multimodal Safety | 3 upvotes\n**arxiv**: https://arxiv.org/abs/2611.28849\n\n🎯 **背景**: マルチモーダル AI の安全ガードは従来「許可/拒否」の二値判定しかできず、文脈に応じた柔軟な対応が困難だった。\n\n🔧 **手法**: 「許可・警告・レビュー・拒否」の4段階介入を学習する安全ガードモデルを構築。JudiBench ベンチマークで評価。\n\n📊 **結果**: 4B バックボーンと比較して JudiBench の Macro-F1 を 28 ポイント以上改善。\n\n💡 **意義**: AI コンテンツ安全システムに段階的・文脈適応的な判断能力をもたらし、過度な拒否（false refuse）を削減。\n\n⚠️ **限界**: 4段階の閾値設計が主観的。多様なモーダル・文化的文脈での汎化性能が未検証。\n\n",
+  "fetched_at": "2026-11-28T22:06:17.816897+00:00",
+  "papers": [
+    {
+      "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+      "upvotes": 114,
+      "paper_id": "2611.34232",
+      "abstract": "A live benchmark spanning Windows, Ubuntu, macOS, iOS, Android, and Web tests long-horizon computer-use tasks. The top agent reaches 68.5% success versus 77.3% for humans, with the largest gaps on iOS and macOS."
+    },
+    {
+      "title": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
+      "upvotes": 59,
+      "paper_id": "2611.31619",
+      "abstract": "Presents Vernier, which measures how small a score gap a time-series forecasting leaderboard can resolve. Many boards can't separate their top entries, and rankings shift when new submissions arrive."
+    },
+    {
+      "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+      "upvotes": 25,
+      "paper_id": "2611.34852",
+      "abstract": "A benchmark that scores deep research reports on breadth and depth using rubrics built from Wikipedia knowledge trees. The best of 16 evaluated agents reaches 57.04% overall coverage."
+    },
+    {
+      "title": "Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation",
+      "upvotes": 8,
+      "paper_id": "2611.32238",
+      "abstract": "Shapes and widens the region where a visuomotor robot policy is reliable, so an agent hands off tasks at the right moment. Reports 98.4% success on randomized RoboTwin 2.0 scenes."
+    },
+    {
+      "title": "Revisiting LLMs as Context Engineers",
+      "upvotes": 6,
+      "paper_id": "2611.30494",
+      "abstract": "Studies LLM context engineering methods across reasoning datasets and model families. No single method wins everywhere, and gains correlate negatively with the diversity of reasoning failure modes."
+    },
+    {
+      "title": "LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing",
+      "upvotes": 4,
+      "paper_id": "2611.33885",
+      "abstract": "A multi-round image editor stores object appearance in 3D box coordinates and retrieves it when objects are occluded. It conditions a FLUX.2 editor on the retrieved features to keep appearance consistent."
+    },
+    {
+      "title": "When an AI agent makes a mistake in a database, what decides the damage?",
+      "upvotes": 4,
+      "paper_id": "2611.30483",
+      "abstract": "A preregistered study asks whether the model, a guard layer, or the database engine determines the damage from an agent's mistake. Engines differ mainly in what they let users undo."
+    },
+    {
+      "title": "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration",
+      "upvotes": 4,
+      "paper_id": "2611.32993",
+      "abstract": "A 3D CT model uses anatomy-guided visual compression, single-pass candidate prediction, and counterfactual confidence training. It improves decision accuracy and calibration over prior methods."
+    },
+    {
+      "title": "BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models",
+      "upvotes": 3,
+      "paper_id": "2611.30723",
+      "abstract": "A speech tokenizer with separate acoustic and semantic branches linked by a shared index, optimized without fixed semantic teacher targets. It supports a zero-shot text-to-speech system."
+    },
+    {
+      "title": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
+      "upvotes": 3,
+      "paper_id": "2611.28849",
+      "abstract": "A multimodal safety guard chooses among allow, warn, review, or refuse rather than giving a binary label. It improves Macro-F1 by over 28 points on JudiBench compared with its 4B backbone."
+    }
+  ],
+  "cc_updates": [
+    {
+      "tag_name": "v2.1.332",
+      "published_at": "2025-11-25",
+      "body": "What's changed\n\n* Added skills from MCP servers (beta). They show as `server:skill` in the `/` menu; other skills keep their names\n* Added a `PreSkillShellCommand` hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start\n* Added \"Always deliver\" to the prompt for held messages from other sessions\n* Added a footer line that stays while a flagged message has your session on a different model, until you pick one with `/model`\n* Added an OpenTelemetry `assistant_response` event for text Claude sends through SendUserMessage or Cowork's message tool, when response logging is on…"
+    },
+    {
+      "tag_name": "v2.1.331",
+      "published_at": "2025-11-23",
+      "body": "What's changed\n\n* Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS\n* Added `oidc.groups_jsonpath` to the Claude apps gateway, to read groups from the matching entries of a list of objects with a small subset of JSONPath (RFC 9535)\n* Added an API connectivity section to `claude doctor` that reports whether the API can be reached, with the HTTP status or the error, or says why it wasn't tested\n* Added a notice when tap-mode voice dictation stops by itself, after 15 seconds without recognized speech or at its 2-minute limit\n* Added `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` to ask for uncompressed model responses behind a proxy that cuts compressed ones off; not advised yet for…"
+    },
+    {
+      "tag_name": "v2.1.330",
+      "published_at": "2025-11-20",
+      "body": "What's changed\n\n* Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after `claude auth login`, Claude Code applies the organization's settings and uses its cloud provider or gateway\n* Added easel, a built-in mod that draws charts when asked and under MCP metrics results, on Pro, Max and, where available, Team and Enterprise on macOS and Linux; turn automatic charts off in `/config`\n* Added `CLAUDE_CODE_FULL_SIGN_IN_LINK=1` to print the full sign-in link, if the short one shows an error or a script reads values from it\n* Self-hosted runner: Added `--start-dir` / `SELF_HOSTED_RUNNER_START_DIR` to have Claude start its work in a folder of a repository, while settings and hooks load as without it…"
+    }
+  ]
+}
