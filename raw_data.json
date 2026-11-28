@@ -1,65 +1,81 @@
 {
   "papers": [
     {
-      "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
-      "upvotes": 126,
-      "paper_id": "2611.34051",
-      "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control ove"
-    },
-    {
       "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
-      "upvotes": 102,
+      "upvotes": 114,
       "paper_id": "2611.34232",
-      "abstract": "Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, "
-    },
-    {
-      "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
-      "upvotes": 59,
-      "paper_id": "2611.34813",
-      "abstract": "Video generation models are increasingly evaluated as visual reasoners: given a first frame and a natural-language prompt, can the model produce the video in which the specified task is carried out? T"
+      "abstract": "A live benchmark spanning Windows, Ubuntu, macOS, iOS, Android, and Web tests long-horizon computer-use tasks. The top agent reaches 68.5% success versus 77.3% for humans, with the largest gaps on iOS and macOS."
     },
     {
       "title": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
-      "upvotes": 57,
+      "upvotes": 59,
       "paper_id": "2611.31619",
-      "abstract": "A foundation model for time series is pretrained once and then asked to forecast series it has never seen, so the evidence for it is its score on held-out datasets. Such datasets are scarce, and a few"
-    },
-    {
-      "title": "ProxyGenBench: Benchmarking Proxy-Guided Video Generation",
-      "upvotes": 36,
-      "paper_id": "2611.34457",
-      "abstract": "Recent video generators produce realistic videos, yet controlling how scenes unfold remains challenging. Structural proxies, such as animated 3D blockouts, guide generation by specifying scene layout,"
-    },
-    {
-      "title": "Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts",
-      "upvotes": 34,
-      "paper_id": "2611.28732",
-      "abstract": "In-context learning (ICL) enables foundation models to perform unseen tasks from context without parameter updates. In robotic manipulation, a human video provides the context that specifies how a tas"
-    },
-    {
-      "title": "DocSEAM: Bidirectional Cross-Page Encoding for Multi-Page Document Understanding",
-      "upvotes": 28,
-      "paper_id": "2611.34420",
-      "abstract": "Multi-page document vision-language models encode each page independently, creating a feature-level discontinuity at page boundaries: visual tokens are formed without access to content on adjacent pag"
-    },
-    {
-      "title": "StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation",
-      "upvotes": 27,
-      "paper_id": "2611.34290",
-      "abstract": "Modern video foundation models generate high-quality short clips, but preserving long-video consistency and correctly depicting event-driven state changes remain challenging. Existing agentic workflow"
-    },
-    {
-      "title": "Let Vision-Language Models Generate Images through Their Representations",
-      "upvotes": 27,
-      "paper_id": "2611.31237",
-      "abstract": "Recent unified multimodal models aim to combine visual understanding and generation within a single model, yet effectively integrating the two capabilities remains challenging. Leveraging pretrained v"
+      "abstract": "Presents Vernier, which measures how small a score gap a time-series forecasting leaderboard can resolve. Many boards can't separate their top entries, and rankings shift when new submissions arrive."
     },
     {
       "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
-      "upvotes": 24,
+      "upvotes": 25,
       "paper_id": "2611.34852",
-      "abstract": "Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions. Existing benchmarks assess report quality along several dimensions, but l"
+      "abstract": "A benchmark that scores deep research reports on breadth and depth using rubrics built from Wikipedia knowledge trees. The best of 16 evaluated agents reaches 57.04% overall coverage."
+    },
+    {
+      "title": "Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation",
+      "upvotes": 8,
+      "paper_id": "2611.32238",
+      "abstract": "Shapes and widens the region where a visuomotor robot policy is reliable, so an agent hands off tasks at the right moment. Reports 98.4% success on randomized RoboTwin 2.0 scenes."
+    },
+    {
+      "title": "Revisiting LLMs as Context Engineers",
+      "upvotes": 6,
+      "paper_id": "2611.30494",
+      "abstract": "Studies LLM context engineering methods across reasoning datasets and model families. No single method wins everywhere, and gains correlate negatively with the diversity of reasoning failure modes."
+    },
+    {
+      "title": "LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing",
+      "upvotes": 4,
+      "paper_id": "2611.33885",
+      "abstract": "A multi-round image editor stores object appearance in 3D box coordinates and retrieves it when objects are occluded. It conditions a FLUX.2 editor on the retrieved features to keep appearance consistent."
+    },
+    {
+      "title": "When an AI agent makes a mistake in a database, what decides the damage?",
+      "upvotes": 4,
+      "paper_id": "2611.30483",
+      "abstract": "A preregistered study asks whether the model, a guard layer, or the database engine determines the damage from an agent's mistake. Engines differ mainly in what they let users undo."
+    },
+    {
+      "title": "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration",
+      "upvotes": 4,
+      "paper_id": "2611.32993",
+      "abstract": "A 3D CT model uses anatomy-guided visual compression, single-pass candidate prediction, and counterfactual confidence training. It improves decision accuracy and calibration over prior methods."
+    },
+    {
+      "title": "BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models",
+      "upvotes": 3,
+      "paper_id": "2611.30723",
+      "abstract": "A speech tokenizer with separate acoustic and semantic branches linked by a shared index, optimized without fixed semantic teacher targets. It supports a zero-shot text-to-speech system."
+    },
+    {
+      "title": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
+      "upvotes": 3,
+      "paper_id": "2611.28849",
+      "abstract": "A multimodal safety guard chooses among allow, warn, review, or refuse rather than giving a binary label. It improves Macro-F1 by over 28 points on JudiBench compared with its 4B backbone."
     }
   ],
-  "cc_updates": []
+  "cc_updates": [
+    {
+      "tag_name": "v2.1.332",
+      "published_at": "2025-11-25",
+      "body": "What's changed\n\n* Added skills from MCP servers (beta). They show as `server:skill` in the `/` menu; other skills keep their names\n* Added a `PreSkillShellCommand` hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start\n* Added \"Always deliver\" to the prompt for held messages from other sessions\n* Added a footer line that stays while a flagged message has your session on a different model, until you pick one with `/model`\n* Added an OpenTelemetry `assistant_response` event for text Claude sends through SendUserMessage or Cowork's message tool, when response logging is on…"
+    },
+    {
+      "tag_name": "v2.1.331",
+      "published_at": "2025-11-23",
+      "body": "What's changed\n\n* Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS\n* Added `oidc.groups_jsonpath` to the Claude apps gateway, to read groups from the matching entries of a list of objects with a small subset of JSONPath (RFC 9535)\n* Added an API connectivity section to `claude doctor` that reports whether the API can be reached, with the HTTP status or the error, or says why it wasn't tested\n* Added a notice when tap-mode voice dictation stops by itself, after 15 seconds without recognized speech or at its 2-minute limit\n* Added `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` to ask for uncompressed model responses behind a proxy that cuts compressed ones off; not advised yet for…"
+    },
+    {
+      "tag_name": "v2.1.330",
+      "published_at": "2025-11-20",
+      "body": "What's changed\n\n* Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after `claude auth login`, Claude Code applies the organization's settings and uses its cloud provider or gateway\n* Added easel, a built-in mod that draws charts when asked and under MCP metrics results, on Pro, Max and, where available, Team and Enterprise on macOS and Linux; turn automatic charts off in `/config`\n* Added `CLAUDE_CODE_FULL_SIGN_IN_LINK=1` to print the full sign-in link, if the short one shows an error or a script reads values from it\n* Self-hosted runner: Added `--start-dir` / `SELF_HOSTED_RUNNER_START_DIR` to have Claude start its work in a folder of a repository, while settings and hooks load as without it…"
+    }
+  ]
 }
