@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-30",
+  "content": "# AI Daily Digest — 2026-11-30\n\n## 今日のハイライト\n- **線形アテンションの安定化に突破口 (140 upvotes)**: Stable GDN-2 が再帰状態の不安定性問題を解決。Transformer代替として期待される効率的な長系列モデルが実用段階に近づいた\n- **汎用コンピュータ操作エージェントの評価基盤 OS-Omni (116 upvotes)**: Web・モバイル・デスクトップをまたぐ統合ベンチマークにより、現状の最先端モデルが長期タスクで大幅に性能不足であることが判明\n- **コーディングエージェントが動画モデルを超える視覚推論力 (71 upvotes)**: コードを書いて解く手法が動画生成モデルより高い視覚推論精度を達成。エージェントベースの視覚タスク解決という新パラダイムが注目される\n\n\n## 注目論文 TOP 10\n\n1. **Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability** | 140 upvotes | https://arxiv.org/abs/2611.34051\n   - 🎯 背景: 線形アテンションは長系列モデリングに有効だが、Gated DeltaNet-2（GDN-2）などのモデルではチャネルワイズの独立制御による再帰状態の不安定性が問題になっていた\n   - 🔧 手法: 再帰状態の不安定化メカニズムを理論的に解析し、ゲート制御の改良とリセット機構を導入した安定化手法を提案\n   - 📊 結果: 長系列タスクにおける状態の安定性が大幅に向上し、既存モデルと同等以上の精度を維持\n   - 💡 意義: Transformerに代わる効率的な線形アテンションモデルの実用化に向けた重要な前進\n   - ⚠️ 限界: 安定化手法の汎用性・他のアーキテクチャへの適用可能性は未検証\n\n2. **OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms** | 116 upvotes | https://arxiv.org/abs/2611.34232\n   - 🎯 背景: コンピュータ操作エージェントへの期待が高まる中、既存ベンチマークはWeb・モバイル・デスクトップを個別に評価しており、現実的な長期タスクを跨いだ評価が不足\n   - 🔧 手法: Web・モバイル・デスクトップをまたぐ長期ワークフローを対象とした統合ベンチマーク OS-Omni を構築し、汎用エージェントの能力を多角的に評価\n   - 📊 結果: 最先端モデルでも複雑な長期タスクでは成功率が低く、プラットフォーム間の汎化に大きな課題があることが判明\n   - 💡 意義: 汎用コンピュータ操作エージェントの実用化に向けた標準的評価基盤を提供\n   - ⚠️ 限界: ベンチマーク構築コストが高く、タスクの多様性にはまだ制限あり\n\n3. **Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models** | 71 upvotes | https://arxiv.org/abs/2611.34813\n   - 🎯 背景: 動画生成モデルの視覚推論能力評価において、コーディングエージェントとの比較が行われていなかった\n   - 🔧 手法: 第一フレームと自然言語指示からタスクを実行する動画生成の代わりに、コードを生成・実行するエージェントで同一タスクを解かせる手法を比較検討\n   - 📊 結果: コーディングエージェントが動画生成モデルを大幅に上回る視覚推論精度を達成\n   - 💡 意義: 視覚タスクへのコード生成アプローチの有効性を示し、エージェントベースの視覚推論研究を促進\n   - ⚠️ 限界: 動的・リアルタイム環境での適用可能性は未評価\n\n4. **What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models** | 60 upvotes | https://arxiv.org/abs/2611.31619\n   - 🎯 背景: 事前学習済みの時系列基盤モデルはゼロショット予測が期待されるが、評価用データが少なく、特定データセットへの過学習リスクがある\n   - 🔧 手法: リーダーボード評価における解像度報告（Resolution Reporting）フレームワークを提案し、ゼロショットモデルの汎化性能を客観的に測定\n   - 📊 結果: 多くのリーダーボード上位モデルが特定データセットに偏った評価結果を示しており、真のゼロショット性能は過大評価されていることを実証\n   - 💡 意義: 時系列予測モデルの公正な評価基準確立に向けた方法論的貢献\n   - ⚠️ 限界: 評価対象のデータセット多様性にはまだ課題が残る\n\n5. **ProxyGenBench: Benchmarking Proxy-Guided Video Generation** | 37 upvotes | https://arxiv.org/abs/2611.34457\n   - 🎯 背景: 動画生成モデルは高品質な映像を生成できるが、シーンの展開を制御することは依然困難であり、構造的プロキシ（3Dブロックアウトなど）を活用した制御生成の評価基準がなかった\n   - 🔧 手法: アニメーション3Dブロックアウトなどの構造的プロキシを用いた動画生成をベンチマーク化し、様々なモデルの制御精度を定量評価\n   - 📊 結果: 既存モデルはプロキシ誘導において一貫性や精度に限界があり、改善余地が大きいことが明らかに\n   - 💡 意義: 動画生成の制御性向上に向けた標準的評価プラットフォームを提供\n   - ⚠️ 限界: プロキシ種別はアニメーション3Dブロックアウトに限定されており、他の制御形式は未カバー\n\n6. **Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts** | 34 upvotes | https://arxiv.org/abs/2611.28732\n   - 🎯 背景: ロボット操作においてコンテキスト内学習（ICL）が注目されているが、人間の動画をコンテキストとして使う場合に未見タスクへの汎化が課題だった\n   - 🔧 手法: 人間動画をコンテキストとするIn-Context World-Action Modelをスケールアップし、多様な未見タスク・環境への汎化を実現する Entangle フレームワークを提案\n   - 📊 結果: 多様なロボット操作タスクで未見環境への高い汎化性能を達成し、ICLによるロボット学習の有効性を実証\n   - 💡 意義: データ収集コストを下げながらロボット操作の汎化能力を高める新たなアプローチを提供\n   - ⚠️ 限界: 実環境での長期テストや複雑な物理インタラクションへの対応は未検証\n\n7. **StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation** | 29 upvotes | https://arxiv.org/abs/2611.34290\n   - 🎯 背景: 動画基盤モデルは高品質な短クリップを生成できるが、長期動画での一貫性維持とイベント駆動の状態変化の描写が困難だった\n   - 🔧 手法: 複数エージェントがストーリー状態遷移を協調管理する StateWeaver フレームワークを提案し、長期動画生成での一貫性を向上\n   - 📊 結果: 長期動画生成における物語の一貫性とイベント駆動の状態描写精度が既存手法を上回る\n   - 💡 意義: マルチエージェント協調による長期動画生成の新アーキテクチャを提示\n   - ⚠️ 限界: エージェント数増加によるコスト・レイテンシの課題が残る\n\n8. **DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents** | 28 upvotes | https://arxiv.org/abs/2611.34852\n   - 🎯 背景: 深層調査エージェントは複数ソースから情報を収集・統合するが、専門的知識の正確さを評価するベンチマークが不足していた\n   - 🔧 手法: 専門知識を中心に据えた評価基準 DRBench Pro を構築し、複雑なオープンエンドな質問に対するレポート品質を多次元で評価\n   - 📊 結果: 最先端の調査エージェントでも専門知識の正確性・深度において大きな改善余地があることが明らかに\n   - 💡 意義: 深層調査エージェントの実用化に向けた知識重視の評価フレームワークを提供\n   - ⚠️ 限界: 専門分野のカバレッジがまだ限定的\n\n9. **Let Vision-Language Models Generate Images through Their Representations** | 27 upvotes | https://arxiv.org/abs/2611.31237\n   - 🎯 背景: 視覚理解と画像生成を単一モデルに統合する統合マルチモーダルモデルが注目されているが、両能力の効果的な統合は依然困難だった\n   - 🔧 手法: 事前学習済みVLMの内部表現を活用して画像生成を行う手法を提案し、理解と生成の統合を実現\n   - 📊 結果: VLMの内部表現を用いることで、画像生成品質と理解タスクの両方で競争力のある性能を達成\n   - 💡 意義: 大規模VLMの活用による効率的な統合マルチモーダルモデルの新アプローチ\n   - ⚠️ 限界: 高解像度画像生成や複雑なシーン構成には課題が残る\n\n10. **ShowNow: Fine-Grained Speculative Streaming for Responsive World Models** | 24 upvotes | https://arxiv.org/abs/2611.34693\n    - 🎯 背景: インタラクティブな世界モデルはリアルタイムで動画を生成しながらユーザーアクションに即応する必要があるが、粗い生成では入力レイテンシが解消されなかった\n    - 🔧 手法: 細粒度の投機的ストリーミング手法 ShowNow を提案し、アクション入力への応答遅延を最小化しながら高品質な動画を継続生成\n    - 📊 結果: 応答レイテンシを大幅に削減しつつ、動画品質を維持することに成功\n    - 💡 意義: リアルタイムインタラクティブ世界モデルの実用化に向けた重要な技術貢献\n    - ⚠️ 限界: 長時間インタラクションや複雑なシーンでのスケーラビリティは未検証\n\n",
+  "fetched_at": "2026-11-29T22:05:22.985050+00:00",
+  "papers": [
+    {
+      "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+      "upvotes": 140,
+      "paper_id": "2611.34051",
+      "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control ove"
+    },
+    {
+      "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+      "upvotes": 116,
+      "paper_id": "2611.34232",
+      "abstract": "Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, "
+    },
+    {
+      "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+      "upvotes": 71,
+      "paper_id": "2611.34813",
+      "abstract": "Video generation models are increasingly evaluated as visual reasoners: given a first frame and a natural-language prompt, can the model produce the video in which the specified task is carried out? T"
+    },
+    {
+      "title": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
+      "upvotes": 60,
+      "paper_id": "2611.31619",
+      "abstract": "A foundation model for time series is pretrained once and then asked to forecast series it has never seen, so the evidence for it is its score on held-out datasets. Such datasets are scarce, and a few"
+    },
+    {
+      "title": "ProxyGenBench: Benchmarking Proxy-Guided Video Generation",
+      "upvotes": 37,
+      "paper_id": "2611.34457",
+      "abstract": "Recent video generators produce realistic videos, yet controlling how scenes unfold remains challenging. Structural proxies, such as animated 3D blockouts, guide generation by specifying scene layout,"
+    },
+    {
+      "title": "Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts",
+      "upvotes": 34,
+      "paper_id": "2611.28732",
+      "abstract": "In-context learning (ICL) enables foundation models to perform unseen tasks from context without parameter updates. In robotic manipulation, a human video provides the context that specifies how a tas"
+    },
+    {
+      "title": "StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation",
+      "upvotes": 29,
+      "paper_id": "2611.34290",
+      "abstract": "Modern video foundation models generate high-quality short clips, but preserving long-video consistency and correctly depicting event-driven state changes remain challenging. Existing agentic workflow"
+    },
+    {
+      "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+      "upvotes": 28,
+      "paper_id": "2611.34852",
+      "abstract": "Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions. Existing benchmarks assess report quality along several dimensions, but l"
+    },
+    {
+      "title": "Let Vision-Language Models Generate Images through Their Representations",
+      "upvotes": 27,
+      "paper_id": "2611.31237",
+      "abstract": "Recent unified multimodal models aim to combine visual understanding and generation within a single model, yet effectively integrating the two capabilities remains challenging. Leveraging pretrained v"
+    },
+    {
+      "title": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
+      "upvotes": 24,
+      "paper_id": "2611.34693",
+      "abstract": "Interactive world models must generate video continuously while responding promptly to user actions. Real-time throughput alone leaves input latency unresolved: coarse generation blocks delay action u"
+    }
+  ],
+  "cc_updates": []
+}
