@@ -1,65 +1,12 @@
-{
-  "papers": [
-    {
-      "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
-      "upvotes": 140,
-      "paper_id": "2611.34051",
-      "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control ove"
-    },
-    {
-      "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
-      "upvotes": 116,
-      "paper_id": "2611.34232",
-      "abstract": "Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, "
-    },
-    {
-      "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
-      "upvotes": 71,
-      "paper_id": "2611.34813",
-      "abstract": "Video generation models are increasingly evaluated as visual reasoners: given a first frame and a natural-language prompt, can the model produce the video in which the specified task is carried out? T"
-    },
-    {
-      "title": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
-      "upvotes": 60,
-      "paper_id": "2611.31619",
-      "abstract": "A foundation model for time series is pretrained once and then asked to forecast series it has never seen, so the evidence for it is its score on held-out datasets. Such datasets are scarce, and a few"
-    },
-    {
-      "title": "ProxyGenBench: Benchmarking Proxy-Guided Video Generation",
-      "upvotes": 37,
-      "paper_id": "2611.34457",
-      "abstract": "Recent video generators produce realistic videos, yet controlling how scenes unfold remains challenging. Structural proxies, such as animated 3D blockouts, guide generation by specifying scene layout,"
-    },
-    {
-      "title": "Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts",
-      "upvotes": 34,
-      "paper_id": "2611.28732",
-      "abstract": "In-context learning (ICL) enables foundation models to perform unseen tasks from context without parameter updates. In robotic manipulation, a human video provides the context that specifies how a tas"
-    },
-    {
-      "title": "StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation",
-      "upvotes": 29,
-      "paper_id": "2611.34290",
-      "abstract": "Modern video foundation models generate high-quality short clips, but preserving long-video consistency and correctly depicting event-driven state changes remain challenging. Existing agentic workflow"
-    },
-    {
-      "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
-      "upvotes": 28,
-      "paper_id": "2611.34852",
-      "abstract": "Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions. Existing benchmarks assess report quality along several dimensions, but l"
-    },
-    {
-      "title": "Let Vision-Language Models Generate Images through Their Representations",
-      "upvotes": 27,
-      "paper_id": "2611.31237",
-      "abstract": "Recent unified multimodal models aim to combine visual understanding and generation within a single model, yet effectively integrating the two capabilities remains challenging. Leveraging pretrained v"
-    },
-    {
-      "title": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
-      "upvotes": 24,
-      "paper_id": "2611.34693",
-      "abstract": "Interactive world models must generate video continuously while responding promptly to user actions. Real-time throughput alone leaves input latency unresolved: coarse generation blocks delay action u"
-    }
-  ],
-  "cc_updates": []
-}
+{"papers": [
+  {"title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World", "upvotes": 105, "paper_id": "2611.35081", "abstract": "World-action models promise to turn predictive scene representations directly into driving decisions. Deploying these models on real vehicles requires processing multi-camera context and long-horizon"},
+  {"title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model", "upvotes": 45, "paper_id": "2611.37375", "abstract": "A visual agent acts on what it sees, and needs to observe at each step to make fast and scene-grounded decisions. However, existing System-1 decision models risk disrupting visual-semantic representat"},
+  {"title": "More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation", "upvotes": 32, "paper_id": "2611.36826", "abstract": "On-policy distillation (OPD) trains a student by asking a teacher to score the student's own generated response. Privileged OPD additionally gives the teacher gold answers or supporting evidence, with"},
+  {"title": "REE: A Scientific Research Entrance Exam for AI Agents", "upvotes": 27, "paper_id": "2611.34646", "abstract": "Autonomous research agents are emerging as a promising approach to scientific problem-solving across disciplines, owing to their growing ability to improve a solution through repeated experiments. Eva"},
+  {"title": "DMTP: A Better First Token for Block Drafting via MTP", "upvotes": 21, "paper_id": "2611.37561", "abstract": "Speculative decoding accelerates Large Language Model (LLM) inference by verifying lightweight draft proposals in parallel. Parallel block drafters such as DFlash generate multiple candidates in a sin"},
+  {"title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses", "upvotes": 16, "paper_id": "2611.37957", "abstract": "As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for"},
+  {"title": "ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision", "upvotes": 16, "paper_id": "2611.37854", "abstract": "Vision-language-action and world-action models have advanced robotic manipulation by learning from large-scale demonstrations. Yet extending this recipe to humanoids is challenging: whole-body demonst"},
+  {"title": "MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory", "upvotes": 16, "paper_id": "2611.37359", "abstract": "Code-driven world models use coding agents and engines to control world evolution, while video models synthesize appearance. However, persistent world state alone does not ensure consistent appearance"},
+  {"title": "KVAE-3.0: Extending Tokenizers Capabilities with Latent Alignment", "upvotes": 15, "paper_id": "2611.36545", "abstract": "State-of-the-art results in multimodal generation are achieved by Latent Diffusion Models (LDM), which rely on continuous representations of source media. Such representations should carry features of"},
+  {"title": "Intrinsic Layers: Unifying Amodal Layering and Intrinsic Decomposition for Object Editing and Cross-Scene Reinsertion", "upvotes": 13, "paper_id": "2611.37846", "abstract": "Extracting editable object assets from a single image requires completing occluded regions, disentangling intrinsic properties, and removing object-induced background effects. Existing layering method"}
+], "cc_updates": []}
