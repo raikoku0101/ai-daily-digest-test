@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-02",
+  "content": "# AI Daily Digest — 2026-12-02\n\n## 今日のハイライト\n- **NL2Repo-Pro がエージェント型開発の限界を示す**: LLMエージェントがライブラリ全体を仕様から構築する150タスクのベンチマークで、トップモデルでも完全な機能受入率は61.7%止まり。エージェントへの完全なソフトウェア開発移譲はまだ早い段階にあることを示す重要なデータ。\n- **RLVR の実用化を妨げる学習・推論ミスマッチ問題に解法**: Sampler Replay は量子化や陳腐化によるミスマッチ下でも安定した勾配推定を実現し、検証可能報酬による強化学習の実運用展開への道を開く。\n- **エッジAIと超省メモリ推論の新潮流**: Memryoshka（7.2 MB での動画記憶）と SpecZip（圧縮キャッシュでの投機的デコーディング訓練）が、リソース制約環境での高性能AIという共通テーマを示しており、モバイル・組み込みへの普及を加速する可能性がある。\n\n\n## 注目論文 TOP 10\n\n1. **NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature** | 👍 13 | [arxiv](https://arxiv.org/abs/2611.38050)\n   - 🎯 **背景**: LLMエージェントが実際のソフトウェアライブラリを一から構築できるかを評価する体系的なベンチマークが不足していた。\n   - 🔧 **手法**: 自然言語の仕様書からライブラリを構築する150タスクのベンチマークを構築し、機能ごとに自動評価する多言語フレームワークを提案。\n   - 📊 **結果**: トップモデルはテストの87.2%をパスするが、機能受入率は61.7%にとどまり、完全なライブラリ生成は依然困難。\n   - 💡 **意義**: 単なるコード生成を超え、ライブラリレベルのエンジニアリング能力を測定する新たな評価軸を提供する。\n   - ⚠️ **限界**: タスクの多様性や言語カバレッジがライブラリ全体の複雑さを完全に反映していない可能性がある。\n\n2. **Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs** | 👍 11 | [arxiv](https://arxiv.org/abs/2611.35456)\n   - 🎯 **背景**: ストリーミング動画を処理するVLMは、長い映像に対してメモリ効率と精度のトレードオフを抱えている。\n   - 🔧 **手法**: 視覚トークンをネストされたビットストリームとして保存し、フレーム・トークン・精度にまたがるストレージを共同最適化する学習不要のメモリ機構。\n   - 📊 **結果**: 約7.2 MBのメモリ使用量でフル精度と同等の精度を達成。\n   - 💡 **意義**: モバイルや組み込みデバイスでのリアルタイム動画理解を現実的なコストで実現する可能性を示す。\n   - ⚠️ **限界**: 極めて高速なシーン変化や超長尺動画でのパフォーマンスは未検証。\n\n3. **Sampler Replay: Train The Sampler Not The Trainer in RLVR** | 👍 11 | [arxiv](https://arxiv.org/abs/2611.41862)\n   - 🎯 **背景**: RLVR（検証可能報酬による強化学習）では量子化やデータの陳腐化による学習・推論間のミスマッチが訓練を不安定にする。\n   - 🔧 **手法**: サンプラーの隠れ状態・ロジット・ルーティング決定を再生（リプレイ）し、より正確な勾配推定でサンプラー自体を学習対象とする。\n   - 📊 **結果**: 量子化と陳腐化によるミスマッチ下でRLVRを安定化させることを確認。\n   - 💡 **意義**: LLMの強化学習における実装上の落とし穴を体系的に解決し、より安定した学習パイプラインを可能にする。\n   - ⚠️ **限界**: 大規模分散学習環境での追加オーバーヘッドの検証が必要。\n\n4. **Will It Render? Learned Attention Steering for Object Presence in Text-to-Video** | 👍 4 | [arxiv](https://arxiv.org/abs/2611.40949)\n   - 🎯 **背景**: テキストから動画を生成する拡散モデルは、指定したオブジェクトを適切にレンダリングできないことがある。\n   - 🔧 **手法**: クロスアテンションからオブジェクトのレンダリング可否を予測する37kパラメータの軽量モデルAttnSteerを提案し、拡散潜在変数を誘導。\n   - 📊 **結果**: 3つの動画生成モデルで全オブジェクト精度を改善。\n   - 💡 **意義**: 推論時にオブジェクト存在を保証する軽量な制御機構で、動画生成の信頼性を向上させる。\n   - ⚠️ **限界**: 複数オブジェクト間の複雑なインタラクションや動きの一貫性については未評価。\n\n5. **PersonaFactory: Stylistic User Prompt Augmentation with Synthetic Persona Bank** | 👍 2 | [arxiv](https://arxiv.org/abs/2611.34785)\n   - 🎯 **背景**: 多様なユーザースタイルに対応した訓練データの不足が、実世界でのLLM性能を制限している。\n   - 🔧 **手法**: 74万以上の構造化合成ペルソナを構築し、85言語で約124万の会話データを生成するパイプライン。\n   - 📊 **結果**: 多様なスタイルの会話データを大規模かつ多言語で自動生成することに成功。\n   - 💡 **意義**: データ収集コストを大幅に削減しつつ、多文化・多言語対応のLLM訓練を可能にする。\n   - ⚠️ **限界**: 合成ペルソナが実際の人間の多様性を完全に反映できているかは不明確。\n\n6. **RevGuard: Transactional, Version-Bound Contracts for LLM Document Editing** | 👍 2 | [arxiv](https://arxiv.org/abs/2611.40161)\n   - 🎯 **背景**: LLMによるドキュメント編集は、意図しない変更や注入されたフォールトをコミットするリスクがある。\n   - 🔧 **手法**: LLMの編集指示をバージョン紐付きのコントラクトとして扱い、プレビューされた状態のみをコミットするトランザクション層を導入。\n   - 📊 **結果**: LaTeXリポジトリでテストし、注入されたフォールトは一切コミットされなかった。\n   - 💡 **意義**: LLMを介したドキュメント編集ワークフローに安全性とトレーサビリティを組み込む実用的な手法。\n   - ⚠️ **限界**: LaTeXに特化した評価であり、他のドキュメント形式への汎化は未確認。\n\n7. **SuffiCE: Densifying Supervision for Context Compaction in Agentic RL** | 👍 2 | [arxiv](https://arxiv.org/abs/2611.41420)\n   - 🎯 **背景**: エージェント型RLにおけるコンテキスト圧縮では、報酬の信用割り当てとコールドスタート問題が学習を妨げる。\n   - 🔧 **手法**: 元のコンテキストと圧縮後のコンテキスト下でのアクション尤度を比較することで、サマリーにローカル報酬を与えるSuffix-Compatibility Estimationを提案。\n   - 📊 **結果**: 信用割り当ての問題とコールドスタートを軽減し、圧縮ベースのエージェント型RLを安定化。\n   - 💡 **意義**: 長いコンテキストを扱うエージェントの実用的な訓練効率を高める重要な技術的貢献。\n   - ⚠️ **限界**: タスク固有の報酬構造への依存性や、より複雑なエージェント設定での汎化が課題。\n\n8. **SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches** | 👍 2 | [arxiv](https://arxiv.org/abs/2611.35534)\n   - 🎯 **背景**: 投機的デコーディングのドラフターをオフラインで訓練するには大量の隠れ状態キャッシュが必要で、ストレージコストが高い。\n   - 🔧 **手法**: PCAと分散ベースのビット割り当てで隠れ状態キャッシュを圧縮し、ローカルディスク1台に収まるオフライン訓練を実現。\n   - 📊 **結果**: ストレージ効率を大幅改善しながら受入長（acceptance length）を維持。\n   - 💡 **意義**: 推論高速化のための投機的デコーディングを、より少ないリソースで広く普及させる可能性がある。\n   - ⚠️ **限界**: 圧縮による精度低下が大規模モデルやドメイン特化タスクでどう影響するか要確認。\n\n9. **Tracing the Scientific Discovery Capacity of LLMs to Their Training Data** | 👍 1 | [arxiv](https://arxiv.org/abs/2611.03617)\n   - 🎯 **背景**: LLMが科学的発見を行う能力がどこから来るのかは理解されていない。\n   - 🔧 **手法**: 訓練データ中に一度しか登場しない事実（モノファクト）の割合が、LLMの科学的発見能力を規定するという仮説を材料科学と規制ゲノミクスで検証。\n   - 📊 **結果**: モノファクトの比率が科学的発見能力と相関することを実証。\n   - 💡 **意義**: LLMの科学応用能力を訓練データの統計的性質から説明する新しい理論的枠組みを提供。\n   - ⚠️ **限界**: 2つのドメインのみの検証であり、広い科学分野への一般化には追加研究が必要。\n\n10. **Universal Procedural Boundary Decision Map: Constant-Storage Real-Time Edge Triage** | 👍 1 | [arxiv](https://arxiv.org/abs/2609.25498)\n    - 🎯 **背景**: エッジデバイスでのリアルタイム判断には、ニューラルネットワークの重みを格納できない極度のメモリ制約がある。\n    - 🔧 **手法**: ニューラルネットワークの重みをフラクタル境界上の24バイトシードに置き換え、定数ストレージで確定的な判断を実現するエンジン。\n    - 📊 **結果**: 複数の運用ドメインで10ms未満の確定的判断を目指す設計を実証。\n    - 💡 **意義**: 極小リソース環境での実時間AIトリアージという新しい計算パラダイムを提案。\n    - ⚠️ **限界**: 実際の複雑な運用シナリオでの性能はまだ検証段階。\n\n",
+  "fetched_at": "2026-12-01T22:05:32.305708+00:00",
+  "papers": [
+    {
+      "title": "NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature",
+      "upvotes": 13,
+      "paper_id": "2611.38050",
+      "abstract": "A 150-task benchmark where agents build libraries from requirements, graded feature by feature. The top model passes 87.2% of tests but accepts only 61.7% of features, so complete libraries are rare."
+    },
+    {
+      "title": "Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs",
+      "upvotes": 11,
+      "paper_id": "2611.35456",
+      "abstract": "A training-free video memory that stores visual tokens as nested bitstreams and jointly allocates storage across frames, tokens, and precision, matching full-precision accuracy at about 7.2 MB."
+    },
+    {
+      "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+      "upvotes": 11,
+      "paper_id": "2611.41862",
+      "abstract": "Replays the sampler's hidden states, logits, and routing decisions during training to better estimate its gradient, stabilizing RLVR under train-inference mismatch from quantization and staleness."
+    },
+    {
+      "title": "Will It Render? Learned Attention Steering for Object Presence in Text-to-Video",
+      "upvotes": 4,
+      "paper_id": "2611.40949",
+      "abstract": "AttnSteer, a 37k-parameter model that predicts object rendering from cross-attention and steers text-to-video diffusion latents, improving all-object accuracy on three video generators."
+    },
+    {
+      "title": "PersonaFactory: Stylistic User Prompt Augmentation with Synthetic Persona Bank",
+      "upvotes": 2,
+      "paper_id": "2611.34785",
+      "abstract": "A pipeline that builds over 740k structured synthetic personas to restyle user prompts, producing about 1.24M persona-styled conversations across 85 languages for training data."
+    },
+    {
+      "title": "RevGuard: Transactional, Version-Bound Contracts for LLM Document Editing",
+      "upvotes": 2,
+      "paper_id": "2611.40161",
+      "abstract": "A transactional layer that turns LLM edit instructions into version-bound contracts and commits only the previewed state. Tested on LaTeX repos, no injected faults were committed."
+    },
+    {
+      "title": "SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation",
+      "upvotes": 2,
+      "paper_id": "2611.41420",
+      "abstract": "Gives summaries a local reward by comparing action likelihoods under original and compacted contexts, addressing credit assignment and the cold-start problem in compaction-based agentic RL."
+    },
+    {
+      "title": "SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches",
+      "upvotes": 2,
+      "paper_id": "2611.35534",
+      "abstract": "Compresses speculative-decoding hidden-state caches with PCA and variance-based bit allocation, so offline drafter training fits on one local disk while retaining acceptance length."
+    },
+    {
+      "title": "Tracing the Scientific Discovery Capacity of LLMs to Their Training Data",
+      "upvotes": 1,
+      "paper_id": "2611.03617",
+      "abstract": "Argues that the share of facts seen exactly once in training data (monofacts) governs how many scientific discoveries an LLM can make, tested in materials science and regulatory genomics."
+    },
+    {
+      "title": "Universal Procedural Boundary Decision Map: Constant-Storage Real-Time Edge Triage Across Heterogeneous Domains",
+      "upvotes": 1,
+      "paper_id": "2609.25498",
+      "abstract": "A constant-storage triage engine that replaces neural weights with a 24-byte seed on a fractal boundary, aiming for deterministic sub-10 ms verdicts across several operational domains."
+    }
+  ],
+  "cc_updates": []
+}
