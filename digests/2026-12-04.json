@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-04",
+  "content": "# AI Daily Digest — 2026-12-04\n\n## 今日のハイライト\n- **EmbodiVerse (172 upvotes)**: 多様なロボット形態×開放環境を網羅した物理AI汎用ベンチマークが登場。現行モデルの汎化限界を定量化し、汎用ロボットAI研究の標準指標となりえる重要成果。\n- **Claude Code v2.1.336**: Enterprise向けにorg設定のhooksを自動反映するサポートが追加。CI/CD連携が劇的に簡素化され、大規模組織のAIコーディングワークフロー自動化に直結する変更。\n- **Beers & WeGen2**: ピクセル空間での統一マルチモーダル生成モデルが2本同時登場（91票・46票）。理解と生成を単一モデルで実現するアーキテクチャが主流になりつつある流れを示す。\n\n\n## Claude Code / Anthropic アップデート\n\n### v2.1.336 (2026-12-03)\n**主要機能**\n- Enterprise Admin Console のorg設定からhooksとstatus lineを自動適用\n- Amazon Bedrock・Mantle・GCP Agent Platform・Microsoft Foundry接続でbase URLをサポート\n- BedrockプロキシへのIdPサインインを追加（`/login`で利用、管理者がコールバックアドレス登録後）\n- `/help`のコマンドリストに検索機能追加、検索フィールドを1行表示に変更\n- `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`でバックグラウンドコマンドのタイムアウト延長が可能に\n\n**バグ修正**\n- 数千行変更時のフリーズを修正（長いdiffに行数表示、ctrl+oで全差分表示）\n- worktreeセッション終了時に最大10分ハングする問題を修正\n\n**ユーザーへの影響**: Enterprise利用者は組織設定のhooksが自動反映され、CI/CD連携が大幅に簡易化。\n\n---\n\n### v2.1.335 (2026-12-03)\n**主要機能**\n- `claude mcp add --web`でリモートMCPサーバーをターミナルからclaude.aiコネクタとして追加（有料プラン）\n- `/model`, `/effort`, `/mcp`, `/advisor`, `/tui`, `/color`引数のTab補完に対応\n- ファイルパスをクリックしてファイルをチャット横に表示（fullscreen・gitリポジトリ・110列以上の環境）\n- `/claude-api harness-audit`で旧モデル向けエージェントハーネスコードを検出・修正提案\n- `Interrupt`フックイベントを追加（人・別セッション・システムのどれが停止させたかを識別）\n- `/access`でclaude.aiアカウントの検証プログラム（Cyber Verification Program等）を確認可能\n\n**ユーザーへの影響**: MCPサーバー管理が簡単に。ファイルパスのクリックナビゲーションで作業効率向上。\n\n---\n\n### v2.1.334 (2026-12-01)\n**主要機能**\n- `/model`に検索ボックスを追加（25モデル以上の場合）、↓・s・数字キーで操作\n- Windows Arm版で`/desktop`と`claude --desktop`をサポート\n- `/config`にAuto-compactウィンドウ行を追加（`/autocompact`のサイズを確認・変更）\n- Modパネルの`placement: \"full\"`と`autoFocus`でターミナルをフルスクリーン占有可能\n- `cacheWrite5m`, `cacheWrite1h`（Haiku 5.5は`longPrompt`も）の価格フィールドを追加\n- `/code-review`でフォルダレベルのREVIEW.mdサポート\n\n**バグ修正**\n- thinking無効化非対応モデルへのリクエスト失敗を修正（自動でthinking設定なしに再送）\n\n**ユーザーへの影響**: Windows Armユーザーがデスクトップアプリを利用可能に。キャッシュコスト管理が詳細化。\n\n## 注目論文 TOP 10\n\n> データソース: HuggingFace Daily Papers (2026-12-03)\n\n---\n\n**1. EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments**\nupvotes: 172 | [arxiv: 2612.04362](https://arxiv.org/abs/2612.04362)\n\n🎯 **背景**: 既存の物理AIベンチマークは限られたロボットプラットフォームと活動に集中しており、未知の環境や未知のロボット形態における評価が不十分だった。\n🔧 **手法**: 多様なロボット形態（脚型・車輪型・腕型など）と開放環境タスクを網羅する統一ベンチマーク「EmbodiVerse」を構築。物理シミュレーション上で汎用身体知能を体系的に評価。\n📊 **結果**: 最先端モデルでも未知の形態や予期しない環境条件に直面すると性能が著しく低下することを実証。既存手法の汎化能力の限界を定量的に示した。\n💡 **意義**: 物理AIの汎用性を公平に測る標準基盤を提供し、より広範な身体知能研究の加速に貢献。\n⚠️ **限界**: 物理シミュレーションと実世界のギャップ（sim-to-real）問題が残る。シミュレーション環境に特有のバイアスが評価結果に影響する可能性。\n\n---\n\n**2. Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model**\nupvotes: 91 | [arxiv: 2612.03216](https://arxiv.org/abs/2612.03216)\n\n🎯 **背景**: 事前学習済みVLM（Vision-Language Model）は視覚理解に優れるが、同一基盤での画像生成は困難だった。統一マルチモーダルモデルへの拡張が課題。\n🔧 **手法**: 既存VLMのアーキテクチャを変更せず、ピクセル空間での生成能力を付与する軽量アダプタ「Beers」を提案。理解側の知識を活用して生成タスクに転移。\n📊 **結果**: 標準的な画像生成ベンチマークで競合手法に匹敵する品質を達成しつつ、VLMとしての理解性能を維持。理解と生成の両立を実証。\n💡 **意義**: 大規模VLMの再学習不要で生成機能を追加できるため、コスト効率の高い統一マルチモーダルAI構築が可能に。\n⚠️ **限界**: ピクセル空間での生成は潜在拡散モデルより計算コストが高く、高解像度生成のスケーラビリティに課題が残る。\n\n---\n\n**3. DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models**\nupvotes: 61 | [arxiv: 2612.03900](https://arxiv.org/abs/2612.03900)\n\n🎯 **背景**: 少ステップの拡散モデルへの直接RL適用はロールアウトコストを削減できるが、既存手法はスケーラビリティや報酬劣化の問題を抱えていた。\n🔧 **手法**: オンラインRLとPOND（Policy Optimization with No Distillation）を組み合わせ、蒸留なしで少ステップ生成モデルを直接最適化するDiffusionPONDを提案。\n📊 **結果**: 人間の好みアライメントベンチマークで既存の少ステップRLファインチューニング手法を上回る品質を達成。大規模モデルへのスケールアップも確認。\n💡 **意義**: 生成品質と推論速度の両立を進める重要な一歩。報酬モデルとの整合性を保ちながら高速な画像生成が実現可能に。\n⚠️ **限界**: オンラインRLの不安定性リスクがあり、報酬ハッキング（reward hacking）への対策が今後の課題。\n\n---\n\n**4. Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding**\nupvotes: 59 | [arxiv: 2612.04349](https://arxiv.org/abs/2612.04349)\n\n🎯 **背景**: マルチモーダルLLM（MLLM）は3D空間の動きや時間的な空間関係の理解が困難で、4D（3D+時間）理解タスクで大きく性能が落ちていた。\n🔧 **手法**: 質問内容に合わせて相対的な3Dトラジェクトリを動的に生成し、MLLMへの入力として付与する「Question-Aligned Relative Trajectories（QART）」手法を提案。\n📊 **結果**: 4D理解ベンチマークで既存MLLMを大幅に上回る精度を達成。特に動体追跡・物体間の相対移動理解タスクで顕著な改善。\n💡 **意義**: 動画理解AIの視点整合性問題を解決する新アプローチ。自動運転・ロボティクスなど動的シーン理解が必要な応用分野への波及効果が大きい。\n⚠️ **限界**: トラジェクトリ生成に追加的な深度推定・3D再構成が必要で、リアルタイム処理への適用にはさらなる高速化が必要。\n\n---\n\n**5. 3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities**\nupvotes: 55 | [arxiv: 2612.01413](https://arxiv.org/abs/2612.01413)\n\n🎯 **背景**: LLMとマルチモーダル生成モデルの進歩により自動ゲーム制作への期待が高まる一方、完全なゲーム開発（企画〜実装〜品質保証）をこなせるかを測る体系的なベンチマークが存在しなかった。\n🔧 **手法**: LLMが実世界レベルのゲーム開発（3A規模）を遂行できるかを評価するGameBenchを構築。コードの動作、ゲームデザイン、プレイアビリティを多軸で自動評価。\n📊 **結果**: 最先端LLMでも複雑なゲームロジックの実装・長期的な整合性維持・インタラクティブなUI生成において大きな課題が残ることが判明。\n💡 **意義**: LLMのソフトウェアエンジニアリング能力の上限を具体的に測定でき、今後の開発目標設定に貢献。\n⚠️ **限界**: ベンチマーク自動評価の粒度に限界があり、ゲームの「楽しさ」など主観的品質の評価は困難。\n\n\n---\n\n**6. WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation**\nupvotes: 46 | [arxiv: 2612.01618](https://arxiv.org/abs/2612.01618)\n\n🎯 **背景**: テキスト・画像・動画などを横断した統一マルチモーダル生成は従来、各モダリティ個別のモデルが必要で、相互作用する複雑な生成シナリオへの対応が困難だった。\n🔧 **手法**: ピクセル空間でテキスト・画像・文脈情報を統合したネイティブ統一基盤モデル「WeGen2」を提案。複雑な生成シナリオに体系的に対応できる設計を採用。\n📊 **結果**: テキスト→画像・画像編集・マルチモーダル混合生成の各タスクで競合手法と同等以上の品質を単一モデルで達成。\n💡 **意義**: 単一モデルで多様なクリエイティブ作業をこなせる可能性を示し、マルチモーダルAIの実用化を加速。\n⚠️ **限界**: ピクセル空間での高解像度生成は計算コストが高く、リアルタイム応用には課題が残る。\n\n---\n\n**7. Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning**\nupvotes: 45 | [arxiv: 2612.02557](https://arxiv.org/abs/2612.02557)\n\n🎯 **背景**: LLMをロボット操作に応用するには、タスク指示からエンドエフェクタの命令を直接生成するクローズドループ制御が必要だが、既存手法は大規模な専用訓練データや複雑なパイプラインを要した。\n🔧 **手法**: 強化学習（RL）を活用して4Bおよび27Bパラメータのオープンウェイトロボット操作エージェント「Neso」を効率的に学習。タスク指示から直接エンドエフェクタ命令を生成。\n📊 **結果**: 標準的なロボット操作ベンチマークで高精度を達成。大型モデル（27B）は特に複雑なタスクで顕著な性能向上を確認。\n💡 **意義**: オープンウェイトモデルでLLMのロボット制御能力を解放した点が重要。ロボットAI研究の民主化に貢献。\n⚠️ **限界**: シミュレーション環境での学習が中心であり、実世界ロボットへの転移（sim-to-real）の検証が今後の課題。\n\n---\n\n**8. WAMderer: Spatially Grounded World-Action Model for Coherent Traversals**\nupvotes: 40 | [arxiv: 2612.04359](https://arxiv.org/abs/2612.04359)\n\n🎯 **背景**: 疎な視点観測とゴール画像から3Dトラバーサル（移動経路）を予測するには、カメラ軌跡と視覚的整合性を同時に保つ難しさがあった。\n🔧 **手法**: 空間的に根拠づけられた「World-Action Model（WAM）」を採用し、カメラ移動の予測と視覚的シーン生成を共同最適化する「WAMderer」を提案。\n📊 **結果**: 自我中心的な動画データセットで空間的に一貫したトラバーサル生成を実現し、既存手法より高いカメラ軌跡精度と視覚品質を達成。\n💡 **意義**: ロボットナビゲーションや自動運転のためのリアルなシミュレーション生成基盤として有望。\n⚠️ **限界**: 疎な観測データからの補間は大きな不確実性を含み、動的な障害物が多い環境での汎化は未検証。\n\n---\n\n**9. DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory**\nupvotes: 40 | [arxiv: 2612.04169](https://arxiv.org/abs/2612.04169)\n\n🎯 **背景**: 自動運転用の動画生成モデルは任意の交通シナリオをレンダリングできるが、シーンの精密な制御と長い時系列での一貫性維持が大きな課題だった。\n🔧 **手法**: コードで定義されたブロック世界（Blocks World）とインスタンスレベルのメモリを使い、個々の車両・歩行者をトラッキングしながら長時間一貫した自動運転動画を生成。\n📊 **結果**: 長尺の自動運転シミュレーション動画でシーン整合性と制御精度が従来手法を上回ることを確認。\n💡 **意義**: 自動運転のデータ拡張・テストシナリオ生成に活用可能で、安全な自律走行AIの開発を加速。\n⚠️ **限界**: ブロック世界の抽象化により、実際の複雑な都市環境の忠実なレンダリングには制限がある可能性。\n\n---\n\n**10. PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization**\nupvotes: 34 | [arxiv: 2612.02018](https://arxiv.org/abs/2612.02018)\n\n🎯 **背景**: 現代の動画生成モデルはフォトリアリスティックな映像を生成できるが、物理的整合性の維持や映像監督指示（シーン配置・軌跡・インタラクション）の精密な遵守が課題だった。\n🔧 **手法**: 3Dプレビジュアライゼーション（映像制作の事前視覚化技法）を複数レベルで使い、エージェント型動画生成の能力を体系的に評価するベンチマーク「PrevisWorld」を構築。\n📊 **結果**: 最先端動画生成モデルでも詳細な監督指示への遵守・3Dシーン理解・長尺一貫性において大きなギャップが存在することを実証。\n💡 **意義**: 映画・映像制作の自動化を目指すAI研究に具体的な評価基準を提供。エージェント型クリエイティブAIの発展に貢献。\n⚠️ **限界**: ベンチマーク構築に高品質な3Dアノテーションが必要で、データ収集コストが高い。\n",
+  "fetched_at": "2026-12-03T22:06:32.927865+00:00",
+  "papers": [
+    {
+      "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+      "upvotes": 172,
+      "paper_id": "2612.04362",
+      "abstract": "Existing benchmarks for physical AI remain concentrated on a narrow range of robotic platforms and activities, limiting their ability to assess unfamiliar embodiment use in unexpected conditions. We i"
+    },
+    {
+      "title": "Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model",
+      "upvotes": 91,
+      "paper_id": "2612.03216",
+      "abstract": "Pretrained Vision-Language Models (VLMs) have demonstrated remarkable capabilities in visual understanding, yet extending these established foundations to image generation within Unified Multimodal Mo"
+    },
+    {
+      "title": "DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models",
+      "upvotes": 61,
+      "paper_id": "2612.03900",
+      "abstract": "Reinforcement learning (RL) directly on few-step generators reduces rollout cost and avoids the reward degradation incurred when multi-step RL is followed by distillation. However, existing few-step R"
+    },
+    {
+      "title": "Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding",
+      "upvotes": 59,
+      "paper_id": "2612.04349",
+      "abstract": "Understanding motion and evolving spatial relationships in 3D remains challenging for multimodal large language models (MLLMs). 3D trajectories provide explicit motion evidence for such 4D understandi"
+    },
+    {
+      "title": "3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities",
+      "upvotes": 55,
+      "paper_id": "2612.01413",
+      "abstract": "Recent advances in large language models (LLMs) and multimodal generative models have made automated game creation increasingly promising. However, whether current systems can build a complete, comple"
+    },
+    {
+      "title": "WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation",
+      "upvotes": 46,
+      "paper_id": "2612.01618",
+      "abstract": "We present WeGen2, a native unified foundation model for multimodal creation with text, images, and their involving context. To address complex creation scenarios in practice, we systematically design"
+    },
+    {
+      "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+      "upvotes": 45,
+      "paper_id": "2612.02557",
+      "abstract": "We introduce Neso, a family of open-weight robot-use agent (RUA) with 4B and 27B variants for closed-loop robot manipulation. Both models issue end-effector commands directly from task instructions, v"
+    },
+    {
+      "title": "WAMderer: Spatially Grounded World-Action Model for Coherent Traversals",
+      "upvotes": 40,
+      "paper_id": "2612.04359",
+      "abstract": "Imagining traversals from sparse egocentric observations and a goal image requires predicting where to move and what to see. Yet joint generation can produce camera trajectories that disagree with vie"
+    },
+    {
+      "title": "DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory",
+      "upvotes": 40,
+      "paper_id": "2612.04169",
+      "abstract": "Video generative models promise driving simulators that can render arbitrary traffic scenarios, but this requires both precise control over the scene and consistency across long rollouts. Existing dri"
+    },
+    {
+      "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
+      "upvotes": 34,
+      "paper_id": "2612.02018",
+      "abstract": "Modern video generators produce photorealistic imagery, but often struggle to maintain physical plausibility or follow precise directorial instructions for scene layout, trajectories, interactions, an"
+    }
+  ],
+  "cc_updates": [
+    {
+      "tag_name": "v2.1.336",
+      "published_at": "2026-12-03",
+      "body": "Added hooks and status line from org settings in Enterprise Admin Console. Added base URL support for Amazon Bedrock/Mantle/GCP/Azure connections. Added IdP sign-in for Bedrock proxy. Added search to /help command lists. Added BASH_DEFAULT_BACKGROUND_TIMEOUT_MS env var. Fixed freeze on large file diffs. Fixed worktree session exit hang."
+    },
+    {
+      "tag_name": "v2.1.335",
+      "published_at": "2026-12-03",
+      "body": "Added claude mcp add --web for remote MCP servers. Added Tab completion for /model, /effort, /mcp, /advisor, /tui, /color. Added click-to-view file paths in replies. Added /claude-api harness-audit command. Added Interrupt hook event. Added /access to view verification programs."
+    },
+    {
+      "tag_name": "v2.1.334",
+      "published_at": "2026-12-01",
+      "body": "Added search box to /model list (25+ models). Windows: Added /desktop and claude --desktop on Arm. Added Auto-compact window row to /config. Added placement:full and autoFocus for mod panes. Added cacheWrite5m/1h pricing fields. Added folder-level REVIEW.md for /code-review. Fixed thinking toggle on models that don't support disabling it."
+    }
+  ]
+}
