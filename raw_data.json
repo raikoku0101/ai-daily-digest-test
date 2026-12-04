@@ -1,81 +1,65 @@
 {
   "papers": [
     {
-      "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
-      "upvotes": 172,
-      "paper_id": "2612.04362",
-      "abstract": "Existing benchmarks for physical AI remain concentrated on a narrow range of robotic platforms and activities, limiting their ability to assess unfamiliar embodiment use in unexpected conditions. We i"
+      "title": "Agentic Geometric Perception",
+      "upvotes": 2,
+      "id": "2612.06322",
+      "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore"
     },
     {
-      "title": "Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model",
-      "upvotes": 91,
-      "paper_id": "2612.03216",
-      "abstract": "Pretrained Vision-Language Models (VLMs) have demonstrated remarkable capabilities in visual understanding, yet extending these established foundations to image generation within Unified Multimodal Mo"
+      "title": "Dynamics-Claw: Harnessing Streaming Video in the Physical 4D World",
+      "upvotes": 2,
+      "id": "2611.41695",
+      "abstract": "Understanding a physical scene from streaming egocentric video requires following how objects are handled, moved, and related to one another while the observer moves, often after the relevant objects "
     },
     {
-      "title": "DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models",
-      "upvotes": 61,
-      "paper_id": "2612.03900",
-      "abstract": "Reinforcement learning (RL) directly on few-step generators reduces rollout cost and avoids the reward degradation incurred when multi-step RL is followed by distillation. However, existing few-step R"
+      "title": "Seeing Through the Glare: A Multi-Source Benchmark and Ocular-Adaptive Pixel MeanFlow for Eyeglass Reflection Removal",
+      "upvotes": 1,
+      "id": "2610.10703",
+      "abstract": "Eyeglass reflection removal is important across smartphone imaging, video conferencing, and other face-centric visual applications. The task is challenging because reflections range from mild photomet"
     },
     {
-      "title": "Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding",
-      "upvotes": 59,
-      "paper_id": "2612.04349",
-      "abstract": "Understanding motion and evolving spatial relationships in 3D remains challenging for multimodal large language models (MLLMs). 3D trajectories provide explicit motion evidence for such 4D understandi"
+      "title": "ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments",
+      "upvotes": 1,
+      "id": "2612.02599",
+      "abstract": "Reconstructing an outdoor driving scene requires assembling partially observed buildings, vehicles, and street objects into a coherent 3D world. We propose ARC3D, in which an LLM agent reconstructs su"
     },
     {
-      "title": "3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities",
-      "upvotes": 55,
-      "paper_id": "2612.01413",
-      "abstract": "Recent advances in large language models (LLMs) and multimodal generative models have made automated game creation increasingly promising. However, whether current systems can build a complete, comple"
+      "title": "IPE: Inverse Physics Engine for Video",
+      "upvotes": 1,
+      "id": "2612.06280",
+      "abstract": "We present IPE (Inverse Physics Engine), a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos without fitting a simulator to "
     },
     {
-      "title": "WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation",
-      "upvotes": 46,
-      "paper_id": "2612.01618",
-      "abstract": "We present WeGen2, a native unified foundation model for multimodal creation with text, images, and their involving context. To address complex creation scenarios in practice, we systematically design"
+      "title": "Diffusion-Based View Synthesis Revisited",
+      "upvotes": 1,
+      "id": "2612.06207",
+      "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the back"
     },
     {
-      "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
-      "upvotes": 45,
-      "paper_id": "2612.02557",
-      "abstract": "We introduce Neso, a family of open-weight robot-use agent (RUA) with 4B and 27B variants for closed-loop robot manipulation. Both models issue end-effector commands directly from task instructions, v"
+      "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+      "upvotes": 1,
+      "id": "2612.04874",
+      "abstract": "Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the in"
     },
     {
-      "title": "WAMderer: Spatially Grounded World-Action Model for Coherent Traversals",
-      "upvotes": 40,
-      "paper_id": "2612.04359",
-      "abstract": "Imagining traversals from sparse egocentric observations and a goal image requires predicting where to move and what to see. Yet joint generation can produce camera trajectories that disagree with vie"
+      "title": "SkillVec: Extracting Composable Skills via Weight-Space Editing",
+      "upvotes": 1,
+      "id": "2612.02295",
+      "abstract": "General-purpose LLM agents are increasingly expected to perform complex tasks that necessitate combining multiple specialized capabilities, which may be learned independently. While parameter-efficien"
     },
     {
-      "title": "DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory",
-      "upvotes": 40,
-      "paper_id": "2612.04169",
-      "abstract": "Video generative models promise driving simulators that can render arbitrary traffic scenarios, but this requires both precise control over the scene and consistency across long rollouts. Existing dri"
+      "title": "Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild",
+      "upvotes": 1,
+      "id": "2611.33145",
+      "abstract": "Embodied Spatial Reasoning (ESR) is central to deploying Vision-Language Models (VLMs) in real-world embodied tasks, yet remains inadequately evaluated. Existing benchmarks primarily assess spatial re"
     },
     {
-      "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
-      "upvotes": 34,
-      "paper_id": "2612.02018",
-      "abstract": "Modern video generators produce photorealistic imagery, but often struggle to maintain physical plausibility or follow precise directorial instructions for scene layout, trajectories, interactions, an"
+      "title": "SleepVLM: A Rule-Grounded Vision-Language Model for Auditable Sleep Staging",
+      "upvotes": 1,
+      "id": "2603.26738",
+      "abstract": "Sleep staging is essential for sleep assessment and disorder diagnosis. In recent years, automatic sleep staging systems have achieved accuracy approaching that of human experts, but the black-box nat"
     }
   ],
-  "cc_updates": [
-    {
-      "tag_name": "v2.1.336",
-      "published_at": "2026-12-03",
-      "body": "Added hooks and status line from org settings in Enterprise Admin Console. Added base URL support for Amazon Bedrock/Mantle/GCP/Azure connections. Added IdP sign-in for Bedrock proxy. Added search to /help command lists. Added BASH_DEFAULT_BACKGROUND_TIMEOUT_MS env var. Fixed freeze on large file diffs. Fixed worktree session exit hang."
-    },
-    {
-      "tag_name": "v2.1.335",
-      "published_at": "2026-12-03",
-      "body": "Added claude mcp add --web for remote MCP servers. Added Tab completion for /model, /effort, /mcp, /advisor, /tui, /color. Added click-to-view file paths in replies. Added /claude-api harness-audit command. Added Interrupt hook event. Added /access to view verification programs."
-    },
-    {
-      "tag_name": "v2.1.334",
-      "published_at": "2026-12-01",
-      "body": "Added search box to /model list (25+ models). Windows: Added /desktop and claude --desktop on Arm. Added Auto-compact window row to /config. Added placement:full and autoFocus for mod panes. Added cacheWrite5m/1h pricing fields. Added folder-level REVIEW.md for /code-review. Fixed thinking toggle on models that don't support disabling it."
-    }
-  ]
+  "cc_updates": []
 }
