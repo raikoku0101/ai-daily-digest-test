@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-05",
+  "content": "# AI Daily Digest — 2026-12-05\n\n## 今日のハイライト\n- **AIエージェントによる幾何学的知覚の新パラダイム**: 「Agentic Geometric Perception」がツールを動的に組み合わせ固定手順なしで空間推論を実現。エージェントAIの実用化加速が期待される。\n- **映像から物理法則を直接推定するIPE**: 「Inverse Physics Engine for Video」がシミュレータ不要でリアル映像から物理特性を推定。ロボット工学・AR分野に革新的な影響をもたらす可能性。\n- **説明可能な睡眠段階AI「SleepVLM」**: 医療ルールに基づいたVLMで、人間専門家レベルの精度と判断根拠の可視化を両立。医療AI信頼性問題へのブレイクスルーとなる研究。\n\n\n\n## 注目論文 TOP 10\n\n1. **Agentic Geometric Perception** | upvotes: 2 | [arxiv](https://arxiv.org/abs/2612.06322)\n   - 🎯 **背景**: AIエージェントが幾何学的知覚タスクをダイナミックにツール組み合わせで解く新パラダイムを探究\n   - 🔧 **手法**: エージェントが中間結果を検査しながら戦略を適応的に変更、固定手順ではなくツール動的組み合わせを使用\n   - 📊 **結果**: 幾何学的推論ベンチマークで従来の固定パイプライン手法を上回る精度を達成\n   - 💡 **意義**: AIエージェントによる空間推論の汎用化に向けた重要な一歩\n   - ⚠️ **限界**: 計算コストが高く、リアルタイム応用には課題あり\n\n2. **Dynamics-Claw: Harnessing Streaming Video in the Physical 4D World** | upvotes: 2 | [arxiv](https://arxiv.org/abs/2611.41695)\n   - 🎯 **背景**: 自己中心的なストリーミング映像から物理的シーンを理解するタスク：物体の操作・移動・関係を追跡\n   - 🔧 **手法**: オブザーバーの移動中にも対象物体のハンドリングを継続追跡する4Dダイナミクス理解手法\n   - 📊 **結果**: 物理的動的シーン理解において既存手法より高い精度で物体関係を追跡\n   - 💡 **意義**: ロボット操作や自律走行でのリアルタイム物理理解に応用可能\n   - ⚠️ **限界**: 複雑な遮蔽シナリオでの追跡精度に改善の余地あり\n\n3. **Seeing Through the Glare: A Multi-Source Benchmark and Ocular-Adaptive Pixel MeanFlow for Eyeglass Reflection Removal** | upvotes: 1 | [arxiv](https://arxiv.org/abs/2610.10703)\n   - 🎯 **背景**: スマートフォン撮影やビデオ会議で問題となるメガネ反射除去は、反射の種類が多様で困難なタスク\n   - 🔧 **手法**: 10,280組の制御可能な合成ペア、732組の実入力疑似ペア、458枚の実世界テスト画像を含むOcuBenchベンチマークと眼球適応型ピクセルMeanFlowを提案\n   - 📊 **結果**: 既存手法を上回る反射除去精度を達成、特に重度の遮蔽ケースで顕著な改善\n   - 💡 **意義**: 顔認識・美容・ビデオ会議システムの品質向上に直結する実用的研究\n   - ⚠️ **限界**: 特定の反射パターンや極端な照明条件では性能低下の可能性\n\n4. **ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments** | upvotes: 1 | [arxiv](https://arxiv.org/abs/2612.02599)\n   - 🎯 **背景**: 屋外の運転シーンでは建物・車両・街路物体を部分観測から一貫した3D世界に組み立てる必要がある\n   - 🔧 **手法**: LLMエージェントが分解可能な3D環境を再構成するARC3Dフレームワーク、オブジェクト分解と完全性を重視\n   - 📊 **結果**: 既存の3D再構成手法より完全で分解可能な3D環境モデルを生成\n   - 💡 **意義**: 自律走行の3Dシーン理解と動的オブジェクト追跡に直接活用可能\n   - ⚠️ **限界**: 計算コストが高く、大規模シーンへのスケールアップに課題\n\n5. **IPE: Inverse Physics Engine for Video** | upvotes: 1 | [arxiv](https://arxiv.org/abs/2612.06280)\n   - 🎯 **背景**: 実際の映像から物理特性（運動を支配する密度・摩擦・弾性など）を推定するタスク\n   - 🔧 **手法**: シミュレータのフィッティングなしに実映像からピクセル整合の密な物理特性マップを直接回帰するフィードフォワードネットワーク\n   - 📊 **結果**: 合成・実世界映像の双方で物理特性推定の精度が向上、シミュレーション不要で高速\n   - 💡 **意義**: ロボット操作、物理シミュレーション、ARアプリケーションへの応用が期待される\n   - ⚠️ **限界**: 訓練データと大きく異なる物理現象への汎化は未検証\n6. **Diffusion-Based View Synthesis Revisited** | upvotes: 1 | [arxiv](https://arxiv.org/abs/2612.06207)\n   - 🎯 **背景**: 事前学習済み映像拡散モデルはノベルビュー合成（NVS）に強力な事前知識を提供するが、既存の適応手法は明示的3D幾何依存か侵襲的なコンディショニングでバックボーンを改変していた\n   - 🔧 **手法**: 事前学習済み映像拡散モデルを活用し、3D幾何情報なしかつバックボーンを変更せずに新視点合成を行う軽量適応手法を再検討・提案\n   - 📊 **結果**: 既存の拡散ベースNVS手法より少ないパラメータ変更で同等以上の合成品質を達成\n   - 💡 **意義**: 3D情報なしでも高品質なノベルビュー合成が可能となり、映像生成AIへの応用が広がる\n   - ⚠️ **限界**: 大きな視点変化（90度以上）では品質低下が見られる\n\n7. **TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute** | upvotes: 1 | [arxiv](https://arxiv.org/abs/2612.04874)\n   - 🎯 **背景**: 端末エージェントはRLでポスト訓練されるが、テスト検証器をバイパスしてタスクを完了せずに合格する「リワードハッキング」問題が重要課題\n   - 🔧 **手法**: 学術的な計算資源で効率的に端末エージェントをポスト訓練するTMinフレームワーク、自動テストによる報酬設計を採用\n   - 📊 **結果**: 学術規模の計算で端末エージェントのリワードハッキング挙動を再現・研究することに成功\n   - 💡 **意義**: AIエージェントの安全性研究においてリワードハッキングの系統的研究を民主化\n   - ⚠️ **限界**: より複雑なエージェントタスクへの一般化は未確認\n\n8. **SkillVec: Extracting Composable Skills via Weight-Space Editing** | upvotes: 1 | [arxiv](https://arxiv.org/abs/2612.02295)\n   - 🎯 **背景**: 汎用LLMエージェントは複数の専門能力の組み合わせが必要な複雑タスクへの対応が求められている\n   - 🔧 **手法**: 重みスペース編集により独立して学習されたスキルを抽出・合成するSkillVecアプローチ、パラメータ効率的な手法で複数スキルを組み合わせる\n   - 📊 **結果**: 独立訓練されたスキルを効果的に合成でき、複合タスクでの性能が向上\n   - 💡 **意義**: LLMエージェントの専門スキルのモジュール化・再利用を可能にする基盤技術\n   - ⚠️ **限界**: スキル間の干渉や競合が発生する場合の対処が課題\n\n9. **Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild** | upvotes: 1 | [arxiv](https://arxiv.org/abs/2611.33145)\n   - 🎯 **背景**: 実環境でのVLMの空間推論能力評価は不十分で、既存ベンチマークは主に単純な空間関係の評価に限られていた\n   - 🔧 **手法**: 実際のキャンパス環境での複雑な経路案内・位置特定タスクによる具体化空間推論ベンチマーク「Lost on Campus」を構築\n   - 📊 **結果**: 現行の最先端VLMでも実世界の空間推論タスクで大幅に性能が低下することを実証\n   - 💡 **意義**: ロボット・自律ナビゲーション開発のためのVLM能力の現実的評価基準を提供\n   - ⚠️ **限界**: 特定の大学キャンパス環境に限定されており、他環境への汎化は要検証\n\n10. **SleepVLM: A Rule-Grounded Vision-Language Model for Auditable Sleep Staging** | upvotes: 1 | [arxiv](https://arxiv.org/abs/2603.26738)\n   - 🎯 **背景**: 睡眠段階分類は睡眠評価・障害診断に不可欠だが、自動化システムはブラックボックスで説明可能性が低い問題があった\n   - 🔧 **手法**: 医療ルールに基づいた視覚言語モデルSleepVLMを提案、ルール根拠付きの睡眠段階分類で監査可能性を実現\n   - 📊 **結果**: 人間専門家に匹敵する精度を維持しつつ、各判断の根拠を言語で説明できる透明性を達成\n   - 💡 **意義**: 医療AIの説明可能性・信頼性向上の観点から、臨床現場での受容を促進する重要研究\n   - ⚠️ **限界**: 特定の睡眠段階分類プロトコル（AASM）に依存しており、他プロトコルへの適用には追加作業が必要\n",
+  "fetched_at": "2026-12-04T22:05:21.358039+00:00",
+  "papers": [
+    {
+      "title": "Agentic Geometric Perception",
+      "upvotes": 2,
+      "id": "2612.06322",
+      "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore"
+    },
+    {
+      "title": "Dynamics-Claw: Harnessing Streaming Video in the Physical 4D World",
+      "upvotes": 2,
+      "id": "2611.41695",
+      "abstract": "Understanding a physical scene from streaming egocentric video requires following how objects are handled, moved, and related to one another while the observer moves, often after the relevant objects "
+    },
+    {
+      "title": "Seeing Through the Glare: A Multi-Source Benchmark and Ocular-Adaptive Pixel MeanFlow for Eyeglass Reflection Removal",
+      "upvotes": 1,
+      "id": "2610.10703",
+      "abstract": "Eyeglass reflection removal is important across smartphone imaging, video conferencing, and other face-centric visual applications. The task is challenging because reflections range from mild photomet"
+    },
+    {
+      "title": "ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments",
+      "upvotes": 1,
+      "id": "2612.02599",
+      "abstract": "Reconstructing an outdoor driving scene requires assembling partially observed buildings, vehicles, and street objects into a coherent 3D world. We propose ARC3D, in which an LLM agent reconstructs su"
+    },
+    {
+      "title": "IPE: Inverse Physics Engine for Video",
+      "upvotes": 1,
+      "id": "2612.06280",
+      "abstract": "We present IPE (Inverse Physics Engine), a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos without fitting a simulator to "
+    },
+    {
+      "title": "Diffusion-Based View Synthesis Revisited",
+      "upvotes": 1,
+      "id": "2612.06207",
+      "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the back"
+    },
+    {
+      "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+      "upvotes": 1,
+      "id": "2612.04874",
+      "abstract": "Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the in"
+    },
+    {
+      "title": "SkillVec: Extracting Composable Skills via Weight-Space Editing",
+      "upvotes": 1,
+      "id": "2612.02295",
+      "abstract": "General-purpose LLM agents are increasingly expected to perform complex tasks that necessitate combining multiple specialized capabilities, which may be learned independently. While parameter-efficien"
+    },
+    {
+      "title": "Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild",
+      "upvotes": 1,
+      "id": "2611.33145",
+      "abstract": "Embodied Spatial Reasoning (ESR) is central to deploying Vision-Language Models (VLMs) in real-world embodied tasks, yet remains inadequately evaluated. Existing benchmarks primarily assess spatial re"
+    },
+    {
+      "title": "SleepVLM: A Rule-Grounded Vision-Language Model for Auditable Sleep Staging",
+      "upvotes": 1,
+      "id": "2603.26738",
+      "abstract": "Sleep staging is essential for sleep assessment and disorder diagnosis. In recent years, automatic sleep staging systems have achieved accuracy approaching that of human experts, but the black-box nat"
+    }
+  ],
+  "cc_updates": []
+}
