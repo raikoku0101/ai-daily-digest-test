@@ -1,65 +1,15 @@
 {
   "papers": [
-    {
-      "title": "Agentic Geometric Perception",
-      "upvotes": 2,
-      "id": "2612.06322",
-      "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore"
-    },
-    {
-      "title": "Dynamics-Claw: Harnessing Streaming Video in the Physical 4D World",
-      "upvotes": 2,
-      "id": "2611.41695",
-      "abstract": "Understanding a physical scene from streaming egocentric video requires following how objects are handled, moved, and related to one another while the observer moves, often after the relevant objects "
-    },
-    {
-      "title": "Seeing Through the Glare: A Multi-Source Benchmark and Ocular-Adaptive Pixel MeanFlow for Eyeglass Reflection Removal",
-      "upvotes": 1,
-      "id": "2610.10703",
-      "abstract": "Eyeglass reflection removal is important across smartphone imaging, video conferencing, and other face-centric visual applications. The task is challenging because reflections range from mild photomet"
-    },
-    {
-      "title": "ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments",
-      "upvotes": 1,
-      "id": "2612.02599",
-      "abstract": "Reconstructing an outdoor driving scene requires assembling partially observed buildings, vehicles, and street objects into a coherent 3D world. We propose ARC3D, in which an LLM agent reconstructs su"
-    },
-    {
-      "title": "IPE: Inverse Physics Engine for Video",
-      "upvotes": 1,
-      "id": "2612.06280",
-      "abstract": "We present IPE (Inverse Physics Engine), a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos without fitting a simulator to "
-    },
-    {
-      "title": "Diffusion-Based View Synthesis Revisited",
-      "upvotes": 1,
-      "id": "2612.06207",
-      "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the back"
-    },
-    {
-      "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
-      "upvotes": 1,
-      "id": "2612.04874",
-      "abstract": "Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the in"
-    },
-    {
-      "title": "SkillVec: Extracting Composable Skills via Weight-Space Editing",
-      "upvotes": 1,
-      "id": "2612.02295",
-      "abstract": "General-purpose LLM agents are increasingly expected to perform complex tasks that necessitate combining multiple specialized capabilities, which may be learned independently. While parameter-efficien"
-    },
-    {
-      "title": "Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild",
-      "upvotes": 1,
-      "id": "2611.33145",
-      "abstract": "Embodied Spatial Reasoning (ESR) is central to deploying Vision-Language Models (VLMs) in real-world embodied tasks, yet remains inadequately evaluated. Existing benchmarks primarily assess spatial re"
-    },
-    {
-      "title": "SleepVLM: A Rule-Grounded Vision-Language Model for Auditable Sleep Staging",
-      "upvotes": 1,
-      "id": "2603.26738",
-      "abstract": "Sleep staging is essential for sleep assessment and disorder diagnosis. In recent years, automatic sleep staging systems have achieved accuracy approaching that of human experts, but the black-box nat"
-    }
+    {"title": "Agentic Geometric Perception", "upvotes": 77, "paper_id": "2612.06322", "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore"},
+    {"title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression", "upvotes": 48, "paper_id": "2612.05524", "abstract": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation met"},
+    {"title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training", "upvotes": 39, "paper_id": "2612.05163", "abstract": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when t"},
+    {"title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents", "upvotes": 37, "paper_id": "2612.06137", "abstract": "Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints"},
+    {"title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing", "upvotes": 32, "paper_id": "2612.06310", "abstract": "Modern video editing models are typically built upon pretrained video generation models, inheriting their substantial computational demands while introducing additional overhead to process the source "},
+    {"title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling", "upvotes": 23, "paper_id": "2612.05986", "abstract": "The next frontier for interactive world models is not visual realism, but worlds whose physical consequences can be relied upon - governed by an unbroken Chain of Causation (CoC) in which every action"},
+    {"title": "CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning", "upvotes": 21, "paper_id": "2611.40817", "abstract": "Representations matter. Frontier LLMs increasingly solve complex tasks by writing and executing code, raising the question of how visual inputs can be represented in the same medium. Reconstructing im"},
+    {"title": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding", "upvotes": 19, "paper_id": "2612.05210", "abstract": "In world action models (WAMs) with cached video features, an action expert still generates each action chunk with ten sequential denoising steps, which dominate the inference time. Speculative decodin"},
+    {"title": "Compatible Multimodal Continual Learning Across Model Upgrades", "upvotes": 18, "paper_id": "2612.05233", "abstract": "Continual learning systems are built to last, but their base models are not. As Multimodal Large Language Models improve, deployed systems must transfer acquired capabilities to new models without ori"},
+    {"title": "RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine", "upvotes": 15, "paper_id": "2612.05501", "abstract": "Generative simulators for driving produce mostly camera video, leaving out radar, which measures range and radial velocity directly, even in darkness and glare, where cameras degrade. Existing radar g"}
   ],
   "cc_updates": []
 }
