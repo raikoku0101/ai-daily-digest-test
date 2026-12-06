@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-07",
+  "content": "# AI Daily Digest — 2026-12-07\n\n## 今日のハイライト\n- **エージェントAIの幾何学知覚が急加速**: 「Agentic Geometric Perception」(80 upvotes)がトップ。AIエージェントがツールを動的に組み合わせて空間認識・幾何推論を行う新パラダイムを提示し、ロボティクスとCAD自動化への波及が期待される\n- **AIエージェントのセキュリティ実装が焦点に**: 「Signals, Not Verdicts」(39 upvotes)がステートフルなランタイム保護フレームワークを提案。ツール使用エージェントの安全な実運用を実現する実践的アーキテクチャとして注目\n- **動画生成・編集の推論高速化が相次ぐ**: AnyFlow 2.0（50 upvotes）とSpecWAM（19 upvotes）が独立した手法でビデオ拡散モデルの高速化を実現。リアルタイム動画AI応用が現実的になりつつある\n\n\n## 注目論文 TOP 10\n\n### 1. Agentic Geometric Perception | 80 upvotes\n**ArXiv**: https://arxiv.org/abs/2612.06322\n\n- 🎯 **背景**: AIエージェントがツールを動的に組み合わせて問題解決する新パラダイムの中で、幾何学的知覚能力がまだ体系的に研究されていなかった\n- 🔧 **手法**: エージェントが幾何学ツール（測定・変換・可視化など）を動的に選択・活用し、中間結果を検査しながら戦略を適応させるフレームワークを提案\n- 📊 **結果**: 従来の固定手順型アプローチを大幅に上回るパフォーマンスを幾何学タスクで達成\n- 💡 **意義**: AIエージェントによる空間推論・幾何認識の新たな可能性を示し、ロボティクスやCAD自動化等への応用期待\n- ⚠️ **限界**: 実環境での評価や、より複雑な3Dシナリオでの検証が今後必要\n\n---\n\n### 2. AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression | 50 upvotes\n**ArXiv**: https://arxiv.org/abs/2612.05524\n\n- 🎯 **背景**: 少ステップ拡散モデルで教師モデルのダイナミクスと多様性を維持しつつ、分布ドリフトを修正する蒸留が課題だった\n- 🔧 **手法**: 分布軌跡回帰（DTR）という新手法で、軌跡と分布の同時蒸留問題を解決\n- 📊 **結果**: 大規模ビデオ拡散モデルで高品質・高速な生成を実現\n- 💡 **意義**: 動画生成AIの推論コストを大幅削減でき、リアルタイム応用への道を開く\n- ⚠️ **限界**: 大規模データでの学習コストや長尺動画での品質維持が課題\n\n---\n\n### 3. From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training | 42 upvotes\n**ArXiv**: https://arxiv.org/abs/2612.05163\n\n- 🎯 **背景**: 変化する環境で信頼性高く行動するため、エンボディードエージェントは視覚的証拠の取得・解釈が必要だが既存手法は不十分だった\n- 🔧 **手法**: 証拠に根ざしたアジェンティックポストトレーニングにより、知覚ツールの適切な使用タイミングと活用方法を学習\n- 📊 **結果**: 多様な環境での行動タスクで大幅な性能向上を達成\n- 💡 **意義**: ロボットやデジタルエージェントが現実的な複雑環境で自律的に動作できる重要な前進\n- ⚠️ **限界**: 訓練環境と異なる未知の環境への汎化性能についてさらなる検証が必要\n\n---\n\n### 4. Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents | 39 upvotes\n**ArXiv**: https://arxiv.org/abs/2612.06137\n\n- 🎯 **背景**: ツール使用エージェントがマルチステップワークフローを実行する中、既存のモニターがコンテキスト処理と判定を結合しているため早期制約が失われる問題があった\n- 🔧 **手法**: シグナルベースのステートフルなランタイム保護アーキテクチャで、判定ではなくシグナルを継続的に収集し文脈適応的に保護\n- 📊 **結果**: 多様なリスク許容度のシナリオで既存手法より優れた保護を実現\n- 💡 **意義**: AIエージェントのセキュリティ・安全性を高める実用的なフレームワークを提供\n- ⚠️ **限界**: シグナル収集のオーバーヘッドや敵対的操作への対応が今後の課題\n\n---\n\n### 5. Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing | 35 upvotes\n**ArXiv**: https://arxiv.org/abs/2612.06310\n\n- 🎯 **背景**: 動画編集モデルが事前学習済み動画生成モデルを継承し計算コストが高く、ソース・ターゲット処理の非対称性が十分活用されていなかった\n- 🔧 **手法**: ソースとターゲットの非対称性を利用した効率的な並列処理・計算分割戦略で推論を加速\n- 📊 **結果**: 品質を維持しながら動画編集の推論時間を大幅に短縮\n- 💡 **意義**: 高品質な動画編集を現実的な時間で可能にし、クリエイティブAIツールの実用化を加速\n- ⚠️ **限界**: 特定の動画編集シナリオや高解像度での検証が必要\n\n\n### 6. ABot-World-0.5: Reliable Physical Intelligence via Scaling | 24 upvotes\n**ArXiv**: https://arxiv.org/abs/2612.05986\n\n- 🎯 **背景**: インタラクティブなワールドモデルの次のフロンティアは視覚的リアリズムではなく、因果連鎖（CoC）によって支配された物理的に信頼できるシミュレーションだった\n- 🔧 **手法**: アクションから結果への途切れない因果連鎖を持つ物理知性モデルをスケーリングにより実現\n- 📊 **結果**: 物理シミュレーションにおいて高い信頼性と一貫性を達成\n- 💡 **意義**: ロボット訓練や物理AIシミュレーションの基盤となる信頼性の高いワールドモデルを提供\n- ⚠️ **限界**: 極端な物理条件やエッジケースでの挙動の検証が今後必要\n\n---\n\n### 7. CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning | 23 upvotes\n**ArXiv**: https://arxiv.org/abs/2611.40817\n\n- 🎯 **背景**: フロンティアLLMがコードを書いて実行することで複雑なタスクを解決する中、視覚入力をコードで表現する方法が問われていた\n- 🔧 **手法**: アジェンティック強化学習により、視覚入力をコードとして表現し再構築する能力を学習\n- 📊 **結果**: 視覚タスクでのコード生成品質と実行精度が大幅に向上\n- 💡 **意義**: 視覚とコードを統一した表現空間での推論が可能になり、マルチモーダルAIの新境地を開く\n- ⚠️ **限界**: 複雑な動的シーンや抽象的視覚概念のコード表現における課題が残る\n\n---\n\n### 8. Compatible Multimodal Continual Learning Across Model Upgrades | 19 upvotes\n**ArXiv**: https://arxiv.org/abs/2612.05233\n\n- 🎯 **背景**: 継続学習システムは長期運用を想定して構築されるが、基盤モデルは更新される。マルチモーダルLLMが改善される中、既存能力を新モデルに引き継ぐことが課題だった\n- 🔧 **手法**: モデルアップグレード時に獲得した能力を元のデータなしで新モデルに転送する互換的継続学習手法を提案\n- 📊 **結果**: 旧データ不要で新旧モデル間の能力互換性を高いレベルで維持\n- 💡 **意義**: AIシステムの更新コストを大幅に削減し、継続的改善サイクルを実現可能にする\n- ⚠️ **限界**: 大規模なアーキテクチャ変更を伴うモデルアップグレードへの対応は限定的\n\n---\n\n### 9. SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding | 19 upvotes\n**ArXiv**: https://arxiv.org/abs/2612.05210\n\n- 🎯 **背景**: ワールドアクションモデル（WAM）ではキャッシュされたビデオ特徴でも、アクションエキスパートが10回の逐次デノイジングステップで推論時間が支配されていた\n- 🔧 **手法**: Draft-and-Correctデコーディングによるスペキュラティブ推論で、並列化によりWAMの推論を劇的に高速化\n- 📊 **結果**: わずか1 GPU時間でリアルタイムワールドアクションモデルを実現\n- 💡 **意義**: ロボティクスや自律システムでのリアルタイム意思決定に不可欠な推論速度を達成\n- ⚠️ **限界**: ドラフトモデルの品質に依存するため、ドメイン外シナリオでの品質低下リスクがある\n\n---\n\n### 10. RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine | 15 upvotes\n**ArXiv**: https://arxiv.org/abs/2612.05501\n\n- 🎯 **背景**: 自動運転のジェネレーティブシミュレーターは主にカメラ映像を生成し、暗所・グレアでも有効なレーダーデータを含めていなかった\n- 🔧 **手法**: レーダーとRGBカメラの同時生成モデルで、雨天・晴天問わず両センサーデータを統合生成\n- 📊 **結果**: 多様な天候条件で高品質なレーダー+カメラデータ対を生成可能\n- 💡 **意義**: 自動運転の安全性向上に不可欠な悪天候シミュレーションデータ生成を実現\n- ⚠️ **限界**: 極端な天候（大雪・濃霧など）やナイトタイムシナリオでの検証が今後必要\n\n",
+  "fetched_at": "2026-12-06T22:05:10.594826+00:00",
+  "papers": [
+    {
+      "title": "Agentic Geometric Perception",
+      "upvotes": 80,
+      "paper_id": "2612.06322",
+      "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore"
+    },
+    {
+      "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+      "upvotes": 50,
+      "paper_id": "2612.05524",
+      "abstract": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation met"
+    },
+    {
+      "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
+      "upvotes": 42,
+      "paper_id": "2612.05163",
+      "abstract": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when t"
+    },
+    {
+      "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
+      "upvotes": 39,
+      "paper_id": "2612.06137",
+      "abstract": "Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints"
+    },
+    {
+      "title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing",
+      "upvotes": 35,
+      "paper_id": "2612.06310",
+      "abstract": "Modern video editing models are typically built upon pretrained video generation models, inheriting their substantial computational demands while introducing additional overhead to process the source "
+    },
+    {
+      "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "upvotes": 24,
+      "paper_id": "2612.05986",
+      "abstract": "The next frontier for interactive world models is not visual realism, but worlds whose physical consequences can be relied upon - governed by an unbroken Chain of Causation (CoC) in which every action"
+    },
+    {
+      "title": "CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning",
+      "upvotes": 23,
+      "paper_id": "2611.40817",
+      "abstract": "Representations matter. Frontier LLMs increasingly solve complex tasks by writing and executing code, raising the question of how visual inputs can be represented in the same medium. Reconstructing im"
+    },
+    {
+      "title": "Compatible Multimodal Continual Learning Across Model Upgrades",
+      "upvotes": 19,
+      "paper_id": "2612.05233",
+      "abstract": "Continual learning systems are built to last, but their base models are not. As Multimodal Large Language Models improve, deployed systems must transfer acquired capabilities to new models without ori"
+    },
+    {
+      "title": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding",
+      "upvotes": 19,
+      "paper_id": "2612.05210",
+      "abstract": "In world action models (WAMs) with cached video features, an action expert still generates each action chunk with ten sequential denoising steps, which dominate the inference time. Speculative decodin"
+    },
+    {
+      "title": "RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine",
+      "upvotes": 15,
+      "paper_id": "2612.05501",
+      "abstract": "Generative simulators for driving produce mostly camera video, leaving out radar, which measures range and radial velocity directly, even in darkness and glare, where cameras degrade. Existing radar g"
+    }
+  ],
+  "cc_updates": []
+}
