@@ -1,15 +1,65 @@
 {
   "papers": [
-    {"title": "Agentic Geometric Perception", "upvotes": 77, "paper_id": "2612.06322", "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore"},
-    {"title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression", "upvotes": 48, "paper_id": "2612.05524", "abstract": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation met"},
-    {"title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training", "upvotes": 39, "paper_id": "2612.05163", "abstract": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when t"},
-    {"title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents", "upvotes": 37, "paper_id": "2612.06137", "abstract": "Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints"},
-    {"title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing", "upvotes": 32, "paper_id": "2612.06310", "abstract": "Modern video editing models are typically built upon pretrained video generation models, inheriting their substantial computational demands while introducing additional overhead to process the source "},
-    {"title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling", "upvotes": 23, "paper_id": "2612.05986", "abstract": "The next frontier for interactive world models is not visual realism, but worlds whose physical consequences can be relied upon - governed by an unbroken Chain of Causation (CoC) in which every action"},
-    {"title": "CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning", "upvotes": 21, "paper_id": "2611.40817", "abstract": "Representations matter. Frontier LLMs increasingly solve complex tasks by writing and executing code, raising the question of how visual inputs can be represented in the same medium. Reconstructing im"},
-    {"title": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding", "upvotes": 19, "paper_id": "2612.05210", "abstract": "In world action models (WAMs) with cached video features, an action expert still generates each action chunk with ten sequential denoising steps, which dominate the inference time. Speculative decodin"},
-    {"title": "Compatible Multimodal Continual Learning Across Model Upgrades", "upvotes": 18, "paper_id": "2612.05233", "abstract": "Continual learning systems are built to last, but their base models are not. As Multimodal Large Language Models improve, deployed systems must transfer acquired capabilities to new models without ori"},
-    {"title": "RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine", "upvotes": 15, "paper_id": "2612.05501", "abstract": "Generative simulators for driving produce mostly camera video, leaving out radar, which measures range and radial velocity directly, even in darkness and glare, where cameras degrade. Existing radar g"}
+    {
+      "title": "Agentic Geometric Perception",
+      "upvotes": 80,
+      "paper_id": "2612.06322",
+      "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore"
+    },
+    {
+      "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+      "upvotes": 50,
+      "paper_id": "2612.05524",
+      "abstract": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation met"
+    },
+    {
+      "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
+      "upvotes": 42,
+      "paper_id": "2612.05163",
+      "abstract": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when t"
+    },
+    {
+      "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
+      "upvotes": 39,
+      "paper_id": "2612.06137",
+      "abstract": "Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints"
+    },
+    {
+      "title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing",
+      "upvotes": 35,
+      "paper_id": "2612.06310",
+      "abstract": "Modern video editing models are typically built upon pretrained video generation models, inheriting their substantial computational demands while introducing additional overhead to process the source "
+    },
+    {
+      "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "upvotes": 24,
+      "paper_id": "2612.05986",
+      "abstract": "The next frontier for interactive world models is not visual realism, but worlds whose physical consequences can be relied upon - governed by an unbroken Chain of Causation (CoC) in which every action"
+    },
+    {
+      "title": "CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning",
+      "upvotes": 23,
+      "paper_id": "2611.40817",
+      "abstract": "Representations matter. Frontier LLMs increasingly solve complex tasks by writing and executing code, raising the question of how visual inputs can be represented in the same medium. Reconstructing im"
+    },
+    {
+      "title": "Compatible Multimodal Continual Learning Across Model Upgrades",
+      "upvotes": 19,
+      "paper_id": "2612.05233",
+      "abstract": "Continual learning systems are built to last, but their base models are not. As Multimodal Large Language Models improve, deployed systems must transfer acquired capabilities to new models without ori"
+    },
+    {
+      "title": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding",
+      "upvotes": 19,
+      "paper_id": "2612.05210",
+      "abstract": "In world action models (WAMs) with cached video features, an action expert still generates each action chunk with ten sequential denoising steps, which dominate the inference time. Speculative decodin"
+    },
+    {
+      "title": "RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine",
+      "upvotes": 15,
+      "paper_id": "2612.05501",
+      "abstract": "Generative simulators for driving produce mostly camera video, leaving out radar, which measures range and radial velocity directly, even in darkness and glare, where cameras degrade. Existing radar g"
+    }
   ],
   "cc_updates": []
 }
