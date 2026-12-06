@@ -1,5 +1,11 @@
 # AI Daily Digest — 2026-12-07
 
+## 今日のハイライト
+- **エージェントAIの幾何学知覚が急加速**: 「Agentic Geometric Perception」(80 upvotes)がトップ。AIエージェントがツールを動的に組み合わせて空間認識・幾何推論を行う新パラダイムを提示し、ロボティクスとCAD自動化への波及が期待される
+- **AIエージェントのセキュリティ実装が焦点に**: 「Signals, Not Verdicts」(39 upvotes)がステートフルなランタイム保護フレームワークを提案。ツール使用エージェントの安全な実運用を実現する実践的アーキテクチャとして注目
+- **動画生成・編集の推論高速化が相次ぐ**: AnyFlow 2.0（50 upvotes）とSpecWAM（19 upvotes）が独立した手法でビデオ拡散モデルの高速化を実現。リアルタイム動画AI応用が現実的になりつつある
+
+
 ## 注目論文 TOP 10
 
 ### 1. Agentic Geometric Perception | 80 upvotes
