@@ -1,64 +1,64 @@
 {
   "papers": [
     {
-      "title": "Agentic Geometric Perception",
-      "upvotes": 80,
-      "paper_id": "2612.06322",
-      "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore"
+      "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+      "upvotes": 82,
+      "id": "2612.04464",
+      "abstract": "Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate"
     },
     {
-      "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
-      "upvotes": 50,
-      "paper_id": "2612.05524",
-      "abstract": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation met"
+      "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+      "upvotes": 46,
+      "id": "2612.07395",
+      "abstract": "Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is gov"
     },
     {
-      "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
-      "upvotes": 42,
-      "paper_id": "2612.05163",
-      "abstract": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when t"
+      "title": "CodeV: Taming Video Generation via Agentic Coding",
+      "upvotes": 37,
+      "id": "2612.07890",
+      "abstract": "Recent advances in video generation are shifting the paradigm from coarse-grained synthesis toward fine-grained directorial control. However, existing models still struggle to satisfy complex, composi"
     },
     {
-      "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
-      "upvotes": 39,
-      "paper_id": "2612.06137",
-      "abstract": "Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints"
+      "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
+      "upvotes": 30,
+      "id": "2611.35062",
+      "abstract": "We envision social world models that sustain persistent, evolving virtual societies, where autonomous characters accumulate experiences, develop relationships, and create stories that people can watch"
     },
     {
-      "title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing",
-      "upvotes": 35,
-      "paper_id": "2612.06310",
-      "abstract": "Modern video editing models are typically built upon pretrained video generation models, inheriting their substantial computational demands while introducing additional overhead to process the source "
+      "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+      "upvotes": 29,
+      "id": "2612.07628",
+      "abstract": "Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history. To our knowledge, we are the first to study this gap over hours of play"
     },
     {
-      "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "title": "Inverse VFX: Recovering Executable Effect Trees from Text and Video",
       "upvotes": 24,
-      "paper_id": "2612.05986",
-      "abstract": "The next frontier for interactive world models is not visual realism, but worlds whose physical consequences can be relied upon - governed by an unbroken Chain of Causation (CoC) in which every action"
+      "id": "2612.03822",
+      "abstract": "Generative models now produce convincing 3D assets and 4D dynamics, yet the real-time visual effects (VFX) used throughout games and film remain challenging. Video generators output pixels that cannot"
     },
     {
-      "title": "CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning",
-      "upvotes": 23,
-      "paper_id": "2611.40817",
-      "abstract": "Representations matter. Frontier LLMs increasingly solve complex tasks by writing and executing code, raising the question of how visual inputs can be represented in the same medium. Reconstructing im"
+      "title": "EasySwitch: Flexible Reference Switching for Long-Horizon Consistent Streaming Avatars",
+      "upvotes": 22,
+      "id": "2612.05000",
+      "abstract": "Although existing streaming avatar methods support continuous audio-visual generation, they still face challenges in applications such as e-commerce advertising. These applications require avatars to "
     },
     {
-      "title": "Compatible Multimodal Continual Learning Across Model Upgrades",
+      "title": "The True Teacher Is Data: Matching Diffusion Rollouts to Data Distributions",
+      "upvotes": 22,
+      "id": "2612.05783",
+      "abstract": "Diffusion post-training typically relies on teacher scores or intermediate predictions, which are inaccessible for black-box generators and constrain the student to the teacher's distribution. Direct "
+    },
+    {
+      "title": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
+      "upvotes": 21,
+      "id": "2612.05699",
+      "abstract": "Robotic manipulation requires generalization across diverse tasks, objects, and scenes. To develop policies that generalize across these settings, researchers have sought to leverage world priors lear"
+    },
+    {
+      "title": "VideoPkg: Bringing Code-as-Action to Small Video Agents",
       "upvotes": 19,
-      "paper_id": "2612.05233",
-      "abstract": "Continual learning systems are built to last, but their base models are not. As Multimodal Large Language Models improve, deployed systems must transfer acquired capabilities to new models without ori"
-    },
-    {
-      "title": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding",
-      "upvotes": 19,
-      "paper_id": "2612.05210",
-      "abstract": "In world action models (WAMs) with cached video features, an action expert still generates each action chunk with ten sequential denoising steps, which dominate the inference time. Speculative decodin"
-    },
-    {
-      "title": "RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine",
-      "upvotes": 15,
-      "paper_id": "2612.05501",
-      "abstract": "Generative simulators for driving produce mostly camera video, leaving out radar, which measures range and radial velocity directly, even in darkness and glare, where cameras degrade. Existing radar g"
+      "id": "2612.06392",
+      "abstract": "Code-as-Action enables video agents to gather evidence and perform computations through executable Python code. Small vision-language models offer faster inference and enable deployment on memory-cons"
     }
   ],
   "cc_updates": []
