@@ -1,64 +1,64 @@
 {
   "papers": [
     {
-      "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
-      "upvotes": 82,
-      "id": "2612.04464",
-      "abstract": "Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate"
+      "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
+      "upvotes": 104,
+      "paper_id": "2612.11222",
+      "abstract": "For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images. Yet signal changes, traffic flows, and the reactions of drivers t"
     },
     {
-      "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
-      "upvotes": 46,
-      "id": "2612.07395",
-      "abstract": "Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is gov"
+      "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+      "upvotes": 63,
+      "paper_id": "2612.11533",
+      "abstract": "Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, this recurrence incurs higher "
     },
     {
-      "title": "CodeV: Taming Video Generation via Agentic Coding",
-      "upvotes": 37,
-      "id": "2612.07890",
-      "abstract": "Recent advances in video generation are shifting the paradigm from coarse-grained synthesis toward fine-grained directorial control. However, existing models still struggle to satisfy complex, composi"
+      "title": "ManyUp: Multi-View Any Feature Upsampling",
+      "upvotes": 45,
+      "paper_id": "2612.10935",
+      "abstract": "Lifting 2D features from pretrained visual foundation models (VFMs) onto reconstructed 3D geometry is a compelling paradigm for open-world 3D scene understanding, yet it faces two tightly coupled chal"
     },
     {
-      "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
+      "title": "Unified Continuous Diffusion for Multimodal Modeling",
+      "upvotes": 32,
+      "paper_id": "2612.06732",
+      "abstract": "Recent unified multimodal models (UMMs) unify the modalities but not how they are generated: they model language with autoregressive next-token prediction and vision with continuous diffusion, two dis"
+    },
+    {
+      "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+      "upvotes": 32,
+      "paper_id": "2612.11007",
+      "abstract": "Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations "
+    },
+    {
+      "title": "GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots",
       "upvotes": 30,
-      "id": "2611.35062",
-      "abstract": "We envision social world models that sustain persistent, evolving virtual societies, where autonomous characters accumulate experiences, develop relationships, and create stories that people can watch"
+      "paper_id": "2612.02290",
+      "abstract": "Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robo"
     },
     {
-      "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
-      "upvotes": 29,
-      "id": "2612.07628",
-      "abstract": "Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history. To our knowledge, we are the first to study this gap over hours of play"
+      "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
+      "upvotes": 20,
+      "paper_id": "2612.10884",
+      "abstract": "We present a large-scale study of agentic memory on DejaVuBench, our new benchmark of six ultra-long-horizon task suites spanning data science, financial and API workflows, operational ticketing, algo"
     },
     {
-      "title": "Inverse VFX: Recovering Executable Effect Trees from Text and Video",
-      "upvotes": 24,
-      "id": "2612.03822",
-      "abstract": "Generative models now produce convincing 3D assets and 4D dynamics, yet the real-time visual effects (VFX) used throughout games and film remain challenging. Video generators output pixels that cannot"
-    },
-    {
-      "title": "EasySwitch: Flexible Reference Switching for Long-Horizon Consistent Streaming Avatars",
-      "upvotes": 22,
-      "id": "2612.05000",
-      "abstract": "Although existing streaming avatar methods support continuous audio-visual generation, they still face challenges in applications such as e-commerce advertising. These applications require avatars to "
-    },
-    {
-      "title": "The True Teacher Is Data: Matching Diffusion Rollouts to Data Distributions",
-      "upvotes": 22,
-      "id": "2612.05783",
-      "abstract": "Diffusion post-training typically relies on teacher scores or intermediate predictions, which are inaccessible for black-box generators and constrain the student to the teacher's distribution. Direct "
-    },
-    {
-      "title": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
-      "upvotes": 21,
-      "id": "2612.05699",
-      "abstract": "Robotic manipulation requires generalization across diverse tasks, objects, and scenes. To develop policies that generalize across these settings, researchers have sought to leverage world priors lear"
-    },
-    {
-      "title": "VideoPkg: Bringing Code-as-Action to Small Video Agents",
+      "title": "WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild",
       "upvotes": 19,
-      "id": "2612.06392",
-      "abstract": "Code-as-Action enables video agents to gather evidence and perform computations through executable Python code. Small vision-language models offer faster inference and enable deployment on memory-cons"
+      "paper_id": "2612.11709",
+      "abstract": "Driven by large-scale, multi-domain 3D data, recent monocular 3D detectors generalize across novel categories, scenes, and cameras. However, most only support simple, direct prompts (e.g., category na"
+    },
+    {
+      "title": "Knowledge Circuits for Knowledge Manipulation in Large Language Models",
+      "upvotes": 13,
+      "paper_id": "2612.09775",
+      "abstract": "Knowledge editing aims to update the factual knowledge of large language models (LLMs) without full retraining, while preserving unrelated knowledge and general capabilities. Recent methods inspired b"
+    },
+    {
+      "title": "Three Types of Cost-Aware LLM Routing",
+      "upvotes": 11,
+      "paper_id": "2612.07500",
+      "abstract": "Achieving comparable or higher levels of intelligence with fewer resources is a central goal of cost-aware artificial intelligence. Large language model (LLM) routing offers a simple and economical wa"
     }
   ],
   "cc_updates": []
