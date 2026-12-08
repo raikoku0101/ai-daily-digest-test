@@ -1,5 +1,11 @@
 # AI Daily Digest — 2026-12-09
 
+## 今日のハイライト
+- **Seoul Drive Model (104 upvotes)**: ソウル市の実街路を使ったドライビングワールドモデルが最多注目。信号・交通流を含む制御可能なシミュレーション環境を実現し、自動運転研究の現実性を大幅向上。
+- **LoopMax — ループ型Transformerの高速推論 (63 upvotes)**: アグレッシブな投機的デコーディングでループ型Transformerの推論を加速。小型・高効率モデルのエッジデプロイに直結する実用的成果。
+- **ReEmbody & GigaEvo-Robotics — ロボット学習の効率化 (各32/30 upvotes)**: ロボット形態間のゼロショットデータ転送と失敗経験からのスキル再利用が同日登場。汎用ロボット知識共有の潮流を示す。
+
+
 ## 注目論文 TOP 10
 
 1. **Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds** | 104 upvotes | https://arxiv.org/abs/2612.11222
