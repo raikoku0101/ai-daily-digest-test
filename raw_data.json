@@ -1,65 +1,81 @@
 {
   "papers": [
     {
-      "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
-      "upvotes": 104,
-      "paper_id": "2612.11222",
-      "abstract": "For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images. Yet signal changes, traffic flows, and the reactions of drivers t"
+      "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+      "upvotes": 78,
+      "paper_id": "2612.09310",
+      "abstract": "On-policy self-distillation (OPSD) provides dense token-level supervision on a student's own trajectories. Reward extrapolation strengthens this supervision by amplifying teacher--student log-probabil"
     },
     {
-      "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
-      "upvotes": 63,
-      "paper_id": "2612.11533",
-      "abstract": "Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, this recurrence incurs higher "
+      "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
+      "upvotes": 70,
+      "paper_id": "2612.11567",
+      "abstract": "Large language models can now optimize the kernels and runtimes that execute them, enabling an optimizer to accelerate its own infrastructure across rounds. Yet when a model runs on and inherits its o"
     },
     {
-      "title": "ManyUp: Multi-View Any Feature Upsampling",
-      "upvotes": 45,
-      "paper_id": "2612.10935",
-      "abstract": "Lifting 2D features from pretrained visual foundation models (VFMs) onto reconstructed 3D geometry is a compelling paradigm for open-world 3D scene understanding, yet it faces two tightly coupled chal"
+      "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+      "upvotes": 68,
+      "paper_id": "2612.12838",
+      "abstract": "Large language model (LLM) agents can autonomously perform the research loop for hours, revising code, running experiments, and incorporating the results into the next revision. However, a loop that r"
     },
     {
-      "title": "Unified Continuous Diffusion for Multimodal Modeling",
-      "upvotes": 32,
-      "paper_id": "2612.06732",
-      "abstract": "Recent unified multimodal models (UMMs) unify the modalities but not how they are generated: they model language with autoregressive next-token prediction and vision with continuous diffusion, two dis"
+      "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+      "upvotes": 64,
+      "paper_id": "2612.05657",
+      "abstract": "Every coding agent runs a model inside a harness, yet we lack a principled understanding of what the harness adds and which of its components matter. We present the first systematic study of how produ"
     },
     {
-      "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
-      "upvotes": 32,
-      "paper_id": "2612.11007",
-      "abstract": "Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations "
+      "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+      "upvotes": 50,
+      "paper_id": "2612.12517",
+      "abstract": "A voice assistant must start replying within a second, but a hard question needs seconds of reasoning. A live news anchor faces the same constraint: the anchor keeps the programme flowing without dead"
     },
     {
-      "title": "GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots",
-      "upvotes": 30,
-      "paper_id": "2612.02290",
-      "abstract": "Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robo"
+      "title": "MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion",
+      "upvotes": 40,
+      "paper_id": "2612.13005",
+      "abstract": "Reconstructing city meshes from aerial images typically relies on per-scene optimization, which requires dense observations and is repeated for every new city. 3D generative models learn a prior that"
     },
     {
-      "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
-      "upvotes": 20,
-      "paper_id": "2612.10884",
-      "abstract": "We present a large-scale study of agentic memory on DejaVuBench, our new benchmark of six ultra-long-horizon task suites spanning data science, financial and API workflows, operational ticketing, algo"
+      "title": "EdenLive: Real-Time Generative Rendering from Any Visual Reference",
+      "upvotes": 31,
+      "paper_id": "2612.11880",
+      "abstract": "We present EdenLive, a real-time generative video renderer for interactive applications in the Project Eden series. EdenLive continuously renders enhanced and stylized video from reference videos of d"
     },
     {
-      "title": "WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild",
-      "upvotes": 19,
-      "paper_id": "2612.11709",
-      "abstract": "Driven by large-scale, multi-domain 3D data, recent monocular 3D detectors generalize across novel categories, scenes, and cameras. However, most only support simple, direct prompts (e.g., category na"
+      "title": "LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation",
+      "upvotes": 28,
+      "paper_id": "2612.07734",
+      "abstract": "Generalist vision-language-action (VLA) models scale to billions of parameters to support open-ended language grounding and cross-task transfer. In industrial workcells, however, an upstream scheduler"
     },
     {
-      "title": "Knowledge Circuits for Knowledge Manipulation in Large Language Models",
-      "upvotes": 13,
-      "paper_id": "2612.09775",
-      "abstract": "Knowledge editing aims to update the factual knowledge of large language models (LLMs) without full retraining, while preserving unrelated knowledge and general capabilities. Recent methods inspired b"
+      "title": "DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data",
+      "upvotes": 27,
+      "paper_id": "2612.09718",
+      "abstract": "Learning generalist dexterous policies requires large and diverse manipulation data, yet collecting real-robot demonstrations at scale remains expensive and difficult. In contrast, egocentric human de"
     },
     {
-      "title": "Three Types of Cost-Aware LLM Routing",
-      "upvotes": 11,
-      "paper_id": "2612.07500",
-      "abstract": "Achieving comparable or higher levels of intelligence with fewer resources is a central goal of cost-aware artificial intelligence. Large language model (LLM) routing offers a simple and economical wa"
+      "title": "WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On",
+      "upvotes": 24,
+      "paper_id": "2612.13700",
+      "abstract": "Beyond low latency and high-fidelity garment rendering, a streaming virtual try-on framework also requires modeling user-garment interaction (e.g., jacket opening, hood lifting) to better reflect how"
     }
   ],
-  "cc_updates": []
+  "cc_updates": [
+    {
+      "tag_name": "v2.1.341",
+      "published_at": "2026-12-09",
+      "body": "## What's changed\n\n* Added `customHeadersHelper`, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token\n* Fixed sessions starting in auto mode when `\"defaultMode\": \"default\"` is at the top level of your managed or user settings; they now start in manual mode\n* Fixed plugins and skills from your claude.ai account not syncing when `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set, or when your editor's telemetry is off in VS Code\n* Fixed remote MCP servers asking you to sign in again after several sessions used them at once"
+    },
+    {
+      "tag_name": "v2.1.340",
+      "published_at": "2026-12-08",
+      "body": "## What's changed\n\n* Added `lockedEffortLevel` to managed settings, so admins can lock the effort level for their organization\n* Added Google sign-in in `/login` for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials\n* Added warnings when a plugin that your organization set up can't be installed, and when `claude -p` can't save its transcript\n* Gateway: Added `managed.require_loaded_settings`, which refuses requests from people whose Claude Code hasn't loaded your organization's settings"
+    },
+    {
+      "tag_name": "v2.1.339",
+      "published_at": "2026-12-07",
+      "body": "## What's changed\n\n* Added Haiku 5.5 to `/model` on Bedrock, Vertex and Foundry\n* Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy\n* Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` to turn the dialog off\n* Added Remote Control, `/background` and `/fork` to Code Mode"
+    }
+  ]
 }
