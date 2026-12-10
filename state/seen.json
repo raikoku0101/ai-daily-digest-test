@@ -1,0 +1,24 @@
+{
+  "changelog_seen": [
+    "claude-duet-out-of-research-preview",
+    "unified-claude-works-with-cmek",
+    "async-tools-keep-claude-working",
+    "auto-mode-for-custom-tools",
+    "ip-allowlist-api-beta",
+    "explore-is-now-in-beta",
+    "admins-can-now-audit-connectors",
+    "security-center-is-generally-available",
+    "compliance-api-sensitivity-labels-beta",
+    "microsoft-365-write-tools-turning-on",
+    "claude-tag-in-slack-is-generally-available",
+    "workload-authorization-grant-beta",
+    "centralized-management-is-generally-available",
+    "intuit-quickbooks-in-claude",
+    "cyber-safeguards-cryptanalysis",
+    "usage-tags-desktop-third-party-clouds-beta",
+    "lock-effort-level",
+    "plugins-page-on-enterprise-plans",
+    "claude-tag-read-only-github-access",
+    "vs-code-new-look"
+  ]
+}

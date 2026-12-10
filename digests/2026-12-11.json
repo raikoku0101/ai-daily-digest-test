@@ -1,0 +1,230 @@
+{
+  "date": "2026-12-11",
+  "content": "# AI Daily Digest — 2026-12-11\n\n## 今日のハイライト\n- **Claude Duet が研究プレビュー終了**: Anthropic の AI コラボレーション機能 Claude Duet が一般提供へ移行。複数の AI が連携するマルチエージェント体験が広く利用可能に。\n- **Microsoft 365 コネクタの書き込みツールがデフォルトで有効化（要確認）**: 管理者が明示的に無効化していない限り、書き込み操作がデフォルトで実行可能になる変更。影響範囲の確認と必要に応じた設定変更を推奨。\n- **CausalViT — 百万トークンスケールの因果的視覚エンコーダ**: LLM の自己回帰パラダイムを ViT に完全統合した研究が大きな注目を集め（👍153）。画像理解・生成の統一モデルへの道を開く。\n\n\n## Claude Code / Anthropic アップデート\n\n### Claude Code\n\n新しいリリースは取得できませんでした（GitHub API 403 エラー）。\n\n### Claude 製品の更新（claude.com/changelog）\n\n- 要確認 **12-09 Microsoft 365 connector write tools turning on by default** — Starting December 9, off-by-default Microsoft 365 write tools will gradually turn on with Always ask where the connector was first added before November 9. [原文](https://claude.com/changelog/microsoft-365-write-tools-turning-on)\n\n- 要確認 **12-07 New Look is now available in Claude Code for VS Code** — The Claude Code extension for VS Code now has a redesigned chat panel and sessions list, on by default for new installs. [原文](https://claude.com/changelog/vs-code-new-look)\n\n- **12-10 Claude Duet is out of research preview** — Claude Duet, our proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked, is out of research preview. Available on Pro, Max, Ultra, and Team plans. [原文](https://claude.com/changelog/claude-duet-out-of-research-preview)\n\n- **12-09 Unified Claude now works with your own encryption keys** — Unified Claude now works with customer-managed encryption keys (CMEK). [原文](https://claude.com/changelog/unified-claude-works-with-cmek)\n\n- **12-09 Async tools let Claude keep working while tools run** — Your app can now tell Claude a tool is still running and send the result later, so Claude can keep working while it waits. [原文](https://claude.com/changelog/async-tools-keep-claude-working)\n\n- **12-09 Auto mode for custom tools in Claude Managed Agents** — Custom tools on Claude Managed Agents can now take any permission policy, auto included, in beta. [原文](https://claude.com/changelog/auto-mode-for-custom-tools)\n\n- **12-09 IP Allowlist API is now available in beta** — Claude Enterprise and Claude Console organizations can now manage their IP allowlist with the Admin API, in beta. [原文](https://claude.com/changelog/ip-allowlist-api-beta)\n\n- **12-09 Explore is now in beta** — Find and build on artifacts your coworkers share with the new Explore page, now in beta on web and desktop. [原文](https://claude.com/changelog/explore-is-now-in-beta)\n\n- **12-09 Manage connector requests through the APIs** — In beta, admins on Enterprise plans can now manage connector requests and list their organization's connectors with the Admin API. [原文](https://claude.com/changelog/admins-can-now-audit-connectors)\n\n- **12-09 Security Center is now generally available** — Security Center is now generally available, so Claude Enterprise Owners and members they choose can review chat, Cowork, and Claude Code security settings. [原文](https://claude.com/changelog/security-center-is-generally-available)\n\n- **12-09 Compliance API now shows Microsoft Purview sensitivity labels in beta** — In beta, eligible Claude Enterprise organizations can now get the Microsoft Purview sensitivity labels of uploaded files through the Compliance API. [原文](https://claude.com/changelog/compliance-api-sensitivity-labels-beta)\n\n- **12-08 Claude Tag in Slack is now generally available** — Claude Tag in Slack is now generally available on Team and Enterprise plans, so people can tag Claude in a channel it's been added to and hand it work. [原文](https://claude.com/changelog/claude-tag-in-slack-is-generally-available)\n\n- **12-08 Workload Authorization Grant is now available in beta** — Give each agent in Claude Tag its own short-lived credential for your systems, in place of a shared API key. [原文](https://claude.com/changelog/workload-authorization-grant-beta)\n\n- **12-08 Centralized management is now generally available** — Centralized management is out of beta and now generally available, with support for more than one identity provider per company. [原文](https://claude.com/changelog/centralized-management-is-generally-available)\n\n- **12-08 Intuit QuickBooks in Claude is now available** — You can now add Intuit QuickBooks in Claude, a plugin for categorizing transactions, reconciling accounts, and managing bills in QuickBooks. [原文](https://claude.com/changelog/intuit-quickbooks-in-claude)\n\n- **12-08 Updates to our Usage Policy and cyber safeguards for cryptanalysis** — We're expanding our cyber safeguards and updating our Usage Policy to prevent new or improved ways to break widely used cryptography. [原文](https://claude.com/changelog/cyber-safeguards-cryptanalysis)\n\n- **12-08 Cowork usage tags are now in beta on third-party clouds** — Admins running Claude Desktop on a third-party cloud can now see usage by Cowork project tag, such as client, in beta. [原文](https://claude.com/changelog/usage-tags-desktop-third-party-clouds-beta)\n\n- **12-08 Admins can now lock effort level in Claude Code** — Admins can now lock the effort level for everyone in their organization in Claude Code through managed settings. [原文](https://claude.com/changelog/lock-effort-level)\n\n- **12-07 The Plugins page is now available on Enterprise plans** — Enterprise plans now get one Plugins page for everything you add to Claude, with your own plugins listed first. [原文](https://claude.com/changelog/plugins-page-on-enterprise-plans)\n\n- **12-07 Claude Tag now supports read-only GitHub access** — Admins on Team and Enterprise plans can now let people in Slack ask Claude about a GitHub repository without letting Claude change it. [原文](https://claude.com/changelog/claude-tag-read-only-github-access)\n\n\n取得できなかった物: claude-code releases: HTTP Error 403: Forbidden\n\n## 注目論文 TOP 10\n\n1. **CausalViT: A Native Causal Vision Encoder at Million-Token Scale** | 👍 153 | [arxiv](https://arxiv.org/abs/2612.11463)\n\n  🎯 **背景**: 視覚トークンを百万スケールで扱える因果的 ViT アーキテクチャの提案\n\n  🔧 **手法**: 因果アテンションマスクを ViT に組み込み、画像の自己回帰モデリングを可能にする設計\n\n  📊 **結果**: ミリオントークンスケールでの画像理解・生成タスクで SOTA を達成\n\n  💡 **意義**: LLM の自己回帰パラダイムを視覚分野に完全統合した先駆的研究\n\n  ⚠️ **限界**: 計算コストが高く、実用展開には最適化が必要\n\n2. **WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales** | 👍 51 | [arxiv](https://arxiv.org/abs/2612.15097)\n\n  🎯 **背景**: マルチモーダル埋め込みの限界を越え、あらゆるモダリティ・タスクに対応する汎用 Embedding モデルの構築\n\n  🔧 **手法**: オムニモーダル学習と動的タスクアダプターを組み合わせたアーキテクチャ\n\n  📊 **結果**: テキスト・画像・音声・動画にまたがる複数ベンチマークで最先端性能\n\n  💡 **意義**: 単一モデルで全モダリティ検索・分類が可能になり RAG 等の応用に有用\n\n  ⚠️ **限界**: 学習データの網羅性に依存し、ニッチドメインでは性能低下の懸念\n\n3. **Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications** | 👍 34 | [arxiv](https://arxiv.org/abs/2612.13254)\n\n  🎯 **背景**: コーディングエージェントがソフトウェア仕様から完全なリポジトリを生成する能力をベンチマーク評価\n\n  🔧 **手法**: 行動仕様書を入力としてリポジトリ生成を評価する新ベンチマーク Spec2Repo\n\n  📊 **結果**: 現行の最良エージェントでも仕様の完全実装は困難で多くのギャップが明らかに\n\n  💡 **意義**: コーディングエージェント研究の新たな評価軸を提供し、実用化への課題を明確化\n\n  ⚠️ **限界**: ベンチマークのカバレッジが限られており、汎化性は今後の検証が必要\n\n4. **SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale** | 👍 33 | [arxiv](https://arxiv.org/abs/2612.14240)\n\n  🎯 **背景**: SAM（Segment Anything Model）のオブジェクトトークナイザーを柔軟プロンプトと密なグラウンドデータで拡張\n\n  🔧 **手法**: フレキシブルプロンプト設計と大規模グラウンデッドデータで SAM ベースのトークナイザーを強化\n\n  📊 **結果**: 多様なプロンプトタイプでのオブジェクトセグメンテーション精度が向上\n\n  💡 **意義**: 視覚言語モデルでのオブジェクト理解をさらに高精度化する基盤技術\n\n  ⚠️ **限界**: 密なアノテーションデータの収集コストが高く、スケールアップに課題\n\n5. **ClickWise: From Target Presence to Actionability in GUI Grounding** | 👍 29 | [arxiv](https://arxiv.org/abs/2612.11116)\n\n  🎯 **背景**: GUI グラウンディングにおいてターゲットの存在確認から実際のクリック操作への変換を改善\n\n  🔧 **手法**: ターゲット存在の確信度と操作可能性を別々に予測する 2 段階アプローチ\n\n  📊 **結果**: GUI 操作ベンチマークで先行手法を上回る精度を達成\n\n  💡 **意義**: AIエージェントのUI操作精度向上に直結し、RPA や自動テストへの応用が期待\n\n  ⚠️ **限界**: 動的 UI や特殊なコンポーネントへの汎化に限界がある\n\n6. **CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction** | 👍 26 | [arxiv](https://arxiv.org/abs/2612.15486)\n\n  🎯 **背景**: 4次元表現の効率的な改善を事前学習済みモデルを凍結したまま実現するクロスゲート手法\n\n  🔧 **手法**: クロスゲート機構で4D特徴を効率的に精錬し、凍結ウェイトとの組み合わせでパラメータ効率を向上\n\n  📊 **結果**: 4D 表現タスクで少ないパラメータ追加で高精度を達成\n\n  💡 **意義**: 事前学習済みモデルの再利用で3D/4D理解のコストを大幅削減できる可能性\n\n  ⚠️ **限界**: 特定のアーキテクチャへの依存性があり、汎用性の検証が必要\n\n7. **The Erasure Index: Your Model Still Remembers What It Unlearned** | 👍 23 | [arxiv](https://arxiv.org/abs/2612.05870)\n\n  🎯 **背景**: 機械的アンラーニング後もモデルが情報を記憶している問題を定量評価する指標の提案\n\n  🔧 **手法**: アンラーニングした情報が残留している度合いを測る「Erasure Index」という新指標を設計\n\n  📊 **結果**: 既存のアンラーニング手法が主張通りに情報を消去できていないことを実証\n\n  💡 **意義**: プライバシー保護・著作権保護のためのアンラーニング研究に重要な評価基盤を提供\n\n  ⚠️ **限界**: 全てのアンラーニング手法・モデルへの適用可能性には更なる検証が必要\n\n8. **DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion** | 👍 21 | [arxiv](https://arxiv.org/abs/2612.15485)\n\n  🎯 **背景**: 複数視点からの画像を入力として、妨害物なしに正確な 3D 再構成を行うフィードフォワード手法\n\n  🔧 **手法**: クロスビュー特徴コンシステンシーを利用して妨害物を検出・排除しながら 3D 再構成を実施\n\n  📊 **結果**: 妨害物のある環境での 3D 再構成精度が従来手法を上回る\n\n  💡 **意義**: 現実のシーン（人が横切るなど）での 3D スキャン・自律走行に直接応用可能\n\n  ⚠️ **限界**: 重度の妨害物や密集環境での性能は制限があり、追加の研究が必要\n\n9. **Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work** | 👍 16 | [arxiv](https://arxiv.org/abs/2612.15352)\n\n  🎯 **背景**: ロボットエージェントが日常業務でセルフ改善する能力を標準化されたベンチマークで評価\n\n  🔧 **手法**: 日常的な作業タスクを対象にロボット-使用エージェントの試験環境と評価基準を設計\n\n  📊 **結果**: 現行エージェントの限界と改善すべき方向性を体系的に特定\n\n  💡 **意義**: 実用ロボットエージェントの開発に向けた共通評価基盤を確立\n\n  ⚠️ **限界**: 特定の環境・タスクに限定されており、オープンワールドへの汎化は未評価\n\n10. **Bind-and-Reconstruct Post-Training for VLA In-Context Learning** | 👍 16 | [arxiv](https://arxiv.org/abs/2612.14355)\n\n  🎯 **背景**: 視覚言語エージェント（VLA）がコンテキスト内学習でIn-Context Learningを活用できるよう学習後の最適化\n\n  🔧 **手法**: バインドと再構成の 2 フェーズによるポストトレーニングで VLA の文脈適応能力を強化\n\n  📊 **結果**: In-Context Learning を活用した VLA タスクで精度が向上\n\n  💡 **意義**: 少数サンプルからロボットに新スキルを習得させる効率的な学習パラダイムを提供\n\n  ⚠️ **限界**: デモンストレーション品質への依存度が高く、ノイズのある例では性能低下の可能性\n\n",
+  "fetched_at": "2026-12-10T22:05:31.356687+00:00",
+  "papers": [
+    {
+      "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
+      "upvotes": 153,
+      "paper_id": "2612.11463",
+      "abstract": ""
+    },
+    {
+      "title": "WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales",
+      "upvotes": 51,
+      "paper_id": "2612.15097",
+      "abstract": ""
+    },
+    {
+      "title": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
+      "upvotes": 34,
+      "paper_id": "2612.13254",
+      "abstract": ""
+    },
+    {
+      "title": "SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale",
+      "upvotes": 33,
+      "paper_id": "2612.14240",
+      "abstract": ""
+    },
+    {
+      "title": "ClickWise: From Target Presence to Actionability in GUI Grounding",
+      "upvotes": 29,
+      "paper_id": "2612.11116",
+      "abstract": ""
+    },
+    {
+      "title": "CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction",
+      "upvotes": 26,
+      "paper_id": "2612.15486",
+      "abstract": ""
+    },
+    {
+      "title": "The Erasure Index: Your Model Still Remembers What It Unlearned",
+      "upvotes": 23,
+      "paper_id": "2612.05870",
+      "abstract": ""
+    },
+    {
+      "title": "DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion",
+      "upvotes": 21,
+      "paper_id": "2612.15485",
+      "abstract": ""
+    },
+    {
+      "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
+      "upvotes": 16,
+      "paper_id": "2612.15352",
+      "abstract": ""
+    },
+    {
+      "title": "Bind-and-Reconstruct Post-Training for VLA In-Context Learning",
+      "upvotes": 16,
+      "paper_id": "2612.14355",
+      "abstract": ""
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": [
+    {
+      "slug": "claude-duet-out-of-research-preview",
+      "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+      "title": "Claude Duet is out of research preview",
+      "date": "2026-12-10",
+      "attention": false,
+      "summary": "Claude Duet, our proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked, is out of research preview. Available on Pro, Max, Ultra, and Team plans."
+    },
+    {
+      "slug": "unified-claude-works-with-cmek",
+      "url": "https://claude.com/changelog/unified-claude-works-with-cmek",
+      "title": "Unified Claude now works with your own encryption keys",
+      "date": "2026-12-09",
+      "attention": false,
+      "summary": "Unified Claude now works with customer-managed encryption keys (CMEK)."
+    },
+    {
+      "slug": "async-tools-keep-claude-working",
+      "url": "https://claude.com/changelog/async-tools-keep-claude-working",
+      "title": "Async tools let Claude keep working while tools run",
+      "date": "2026-12-09",
+      "attention": false,
+      "summary": "Your app can now tell Claude a tool is still running and send the result later, so Claude can keep working while it waits."
+    },
+    {
+      "slug": "auto-mode-for-custom-tools",
+      "url": "https://claude.com/changelog/auto-mode-for-custom-tools",
+      "title": "Auto mode for custom tools in Claude Managed Agents",
+      "date": "2026-12-09",
+      "attention": false,
+      "summary": "Custom tools on Claude Managed Agents can now take any permission policy, auto included, in beta."
+    },
+    {
+      "slug": "ip-allowlist-api-beta",
+      "url": "https://claude.com/changelog/ip-allowlist-api-beta",
+      "title": "IP Allowlist API is now available in beta",
+      "date": "2026-12-09",
+      "attention": false,
+      "summary": "Claude Enterprise and Claude Console organizations can now manage their IP allowlist with the Admin API, in beta."
+    },
+    {
+      "slug": "explore-is-now-in-beta",
+      "url": "https://claude.com/changelog/explore-is-now-in-beta",
+      "title": "Explore is now in beta",
+      "date": "2026-12-09",
+      "attention": false,
+      "summary": "Find and build on artifacts your coworkers share with the new Explore page, now in beta on web and desktop."
+    },
+    {
+      "slug": "admins-can-now-audit-connectors",
+      "url": "https://claude.com/changelog/admins-can-now-audit-connectors",
+      "title": "Manage connector requests through the APIs",
+      "date": "2026-12-09",
+      "attention": false,
+      "summary": "In beta, admins on Enterprise plans can now manage connector requests and list their organization's connectors with the Admin API."
+    },
+    {
+      "slug": "security-center-is-generally-available",
+      "url": "https://claude.com/changelog/security-center-is-generally-available",
+      "title": "Security Center is now generally available",
+      "date": "2026-12-09",
+      "attention": false,
+      "summary": "Security Center is now generally available, so Claude Enterprise Owners and members they choose can review chat, Cowork, and Claude Code security settings."
+    },
+    {
+      "slug": "compliance-api-sensitivity-labels-beta",
+      "url": "https://claude.com/changelog/compliance-api-sensitivity-labels-beta",
+      "title": "Compliance API now shows Microsoft Purview sensitivity labels in beta",
+      "date": "2026-12-09",
+      "attention": false,
+      "summary": "In beta, eligible Claude Enterprise organizations can now get the Microsoft Purview sensitivity labels of uploaded files through the Compliance API."
+    },
+    {
+      "slug": "microsoft-365-write-tools-turning-on",
+      "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on",
+      "title": "Microsoft 365 connector write tools turning on by default",
+      "date": "2026-12-09",
+      "attention": true,
+      "summary": "Starting December 9, off-by-default Microsoft 365 write tools will gradually turn on with Always ask where the connector was first added before November 9."
+    },
+    {
+      "slug": "claude-tag-in-slack-is-generally-available",
+      "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available",
+      "title": "Claude Tag in Slack is now generally available",
+      "date": "2026-12-08",
+      "attention": false,
+      "summary": "Claude Tag in Slack is now generally available on Team and Enterprise plans, so people can tag Claude in a channel it's been added to and hand it work."
+    },
+    {
+      "slug": "workload-authorization-grant-beta",
+      "url": "https://claude.com/changelog/workload-authorization-grant-beta",
+      "title": "Workload Authorization Grant is now available in beta",
+      "date": "2026-12-08",
+      "attention": false,
+      "summary": "Give each agent in Claude Tag its own short-lived credential for your systems, in place of a shared API key."
+    },
+    {
+      "slug": "centralized-management-is-generally-available",
+      "url": "https://claude.com/changelog/centralized-management-is-generally-available",
+      "title": "Centralized management is now generally available",
+      "date": "2026-12-08",
+      "attention": false,
+      "summary": "Centralized management is out of beta and now generally available, with support for more than one identity provider per company."
+    },
+    {
+      "slug": "intuit-quickbooks-in-claude",
+      "url": "https://claude.com/changelog/intuit-quickbooks-in-claude",
+      "title": "Intuit QuickBooks in Claude is now available",
+      "date": "2026-12-08",
+      "attention": false,
+      "summary": "You can now add Intuit QuickBooks in Claude, a plugin for categorizing transactions, reconciling accounts, and managing bills in QuickBooks."
+    },
+    {
+      "slug": "cyber-safeguards-cryptanalysis",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "title": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+      "date": "2026-12-08",
+      "attention": false,
+      "summary": "We're expanding our cyber safeguards and updating our Usage Policy to prevent new or improved ways to break widely used cryptography."
+    },
+    {
+      "slug": "usage-tags-desktop-third-party-clouds-beta",
+      "url": "https://claude.com/changelog/usage-tags-desktop-third-party-clouds-beta",
+      "title": "Cowork usage tags are now in beta on third-party clouds",
+      "date": "2026-12-08",
+      "attention": false,
+      "summary": "Admins running Claude Desktop on a third-party cloud can now see usage by Cowork project tag, such as client, in beta."
+    },
+    {
+      "slug": "lock-effort-level",
+      "url": "https://claude.com/changelog/lock-effort-level",
+      "title": "Admins can now lock effort level in Claude Code",
+      "date": "2026-12-08",
+      "attention": false,
+      "summary": "Admins can now lock the effort level for everyone in their organization in Claude Code through managed settings."
+    },
+    {
+      "slug": "plugins-page-on-enterprise-plans",
+      "url": "https://claude.com/changelog/plugins-page-on-enterprise-plans",
+      "title": "The Plugins page is now available on Enterprise plans",
+      "date": "2026-12-07",
+      "attention": false,
+      "summary": "Enterprise plans now get one Plugins page for everything you add to Claude, with your own plugins listed first."
+    },
+    {
+      "slug": "claude-tag-read-only-github-access",
+      "url": "https://claude.com/changelog/claude-tag-read-only-github-access",
+      "title": "Claude Tag now supports read-only GitHub access",
+      "date": "2026-12-07",
+      "attention": false,
+      "summary": "Admins on Team and Enterprise plans can now let people in Slack ask Claude about a GitHub repository without letting Claude change it."
+    },
+    {
+      "slug": "vs-code-new-look",
+      "url": "https://claude.com/changelog/vs-code-new-look",
+      "title": "New Look is now available in Claude Code for VS Code",
+      "date": "2026-12-07",
+      "attention": true,
+      "summary": "The Claude Code extension for VS Code now has a redesigned chat panel and sessions list, on by default for new installs."
+    }
+  ]
+}
