@@ -1,119 +1,181 @@
-# AI Daily Digest — 2026-12-10
+# AI Daily Digest — 2026-12-11
 
 ## 今日のハイライト
-- **再帰的自己改善 AI が急加速**: ECOS・Armil・RSI-Exam の3論文が同日登場。LLM が自分自身を最適化・検証・ベンチマークする研究が一気に具体化し、AI 安全性・性能向上の両面で今週最重要トレンド。
-- **Claude Code v2.1.341リリース**: ゲートウェイ向け `customHeadersHelper` 追加とテレメトリ無効環境でのプラグイン同期バグ修正。エンタープライズ利用者にとって実運用上の痛点が解消される内容。
-- **コーディングエージェントの「ハーネス」問題が可視化**: HarnessTax 研究がモデルではなくハーネス設計がエージェント性能を左右することを実証。エージェント評価の再設計を業界に迫る問題提起。
+- **Claude Duet が研究プレビュー終了**: Anthropic の AI コラボレーション機能 Claude Duet が一般提供へ移行。複数の AI が連携するマルチエージェント体験が広く利用可能に。
+- **Microsoft 365 コネクタの書き込みツールがデフォルトで有効化（要確認）**: 管理者が明示的に無効化していない限り、書き込み操作がデフォルトで実行可能になる変更。影響範囲の確認と必要に応じた設定変更を推奨。
+- **CausalViT — 百万トークンスケールの因果的視覚エンコーダ**: LLM の自己回帰パラダイムを ViT に完全統合した研究が大きな注目を集め（👍153）。画像理解・生成の統一モデルへの道を開く。
 
 
 ## Claude Code / Anthropic アップデート
 
-### v2.1.341（2026-12-09）
-**主要機能**
-- `customHeadersHelper` 設定を追加：モデルリクエストに HTTP ヘッダーを付加するコマンドを設定可能。短命トークンが必要なゲートウェイ向け。
+### Claude Code
 
-**バグ修正**
-- 管理/ユーザー設定のトップレベルに `"defaultMode": "default"` がある場合に auto モードで起動していた問題を修正（手動モードで起動するよう修正）。
-- `DISABLE_TELEMETRY` / `DO_NOT_TRACK` 設定時やエディタのテレメトリが無効な場合に、claude.ai アカウントのプラグイン・スキルが同期されなかった問題を修正。
-- 複数セッションで同時利用した際にリモート MCP サーバーへの再サインインを求められた問題を修正。
+新しいリリースは取得できませんでした（GitHub API 403 エラー）。
 
-**ユーザーへの影響**: ゲートウェイ利用者は認証周りが改善される。セキュリティポリシーでテレメトリ無効化している環境でもスキル同期が復活。
+### Claude 製品の更新（claude.com/changelog）
 
----
+- 要確認 **12-09 Microsoft 365 connector write tools turning on by default** — Starting December 9, off-by-default Microsoft 365 write tools will gradually turn on with Always ask where the connector was first added before November 9. [原文](https://claude.com/changelog/microsoft-365-write-tools-turning-on)
 
-### v2.1.340（2026-12-08）
-**主要機能**
-- `lockedEffortLevel` を管理設定に追加：組織の管理者がエフォートレベルをロック可能。
-- Vertex AI + Anthropic Enterprise Admin Console 環境向けに `/login` で Google サインインをサポート（gcloud 資格情報の代替）。
+- 要確認 **12-07 New Look is now available in Claude Code for VS Code** — The Claude Code extension for VS Code now has a redesigned chat panel and sessions list, on by default for new installs. [原文](https://claude.com/changelog/vs-code-new-look)
 
-**バグ修正**
-- 組織設定のプラグインがインストール不可な場合の警告を追加。
-- `claude -p` でトランスクリプト保存不可の場合の警告を追加。
+- **12-10 Claude Duet is out of research preview** — Claude Duet, our proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked, is out of research preview. Available on Pro, Max, Ultra, and Team plans. [原文](https://claude.com/changelog/claude-duet-out-of-research-preview)
 
-**ユーザーへの影響**: 大規模組織での一元管理が強化。Vertex AI ユーザーは SSO 経由でよりシームレスに認証できるように。
+- **12-09 Unified Claude now works with your own encryption keys** — Unified Claude now works with customer-managed encryption keys (CMEK). [原文](https://claude.com/changelog/unified-claude-works-with-cmek)
 
----
+- **12-09 Async tools let Claude keep working while tools run** — Your app can now tell Claude a tool is still running and send the result later, so Claude can keep working while it waits. [原文](https://claude.com/changelog/async-tools-keep-claude-working)
 
-### v2.1.339（2026-12-07）
-**主要機能**
-- Bedrock・Vertex・Foundry の `/model` に Haiku 5.5 を追加。
-- 別アカウント/組織でセッション継続を試みる際の確認プロンプトを追加（終了/ログイン変更/コピーで続行の選択肢）。
-- Remote Control・`/background`・`/fork` を Code Mode に追加。
+- **12-09 Auto mode for custom tools in Claude Managed Agents** — Custom tools on Claude Managed Agents can now take any permission policy, auto included, in beta. [原文](https://claude.com/changelog/auto-mode-for-custom-tools)
 
-**バグ修正**
-- 「This session belongs to another account」ダイアログへ「次回から表示しない」選択肢を追加。`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` で非表示化も可能。
+- **12-09 IP Allowlist API is now available in beta** — Claude Enterprise and Claude Console organizations can now manage their IP allowlist with the Admin API, in beta. [原文](https://claude.com/changelog/ip-allowlist-api-beta)
 
-**ユーザーへの影響**: Haiku 5.5 が主要クラウド全対応。マルチアカウント環境での誤操作リスクが低減。
+- **12-09 Explore is now in beta** — Find and build on artifacts your coworkers share with the new Explore page, now in beta on web and desktop. [原文](https://claude.com/changelog/explore-is-now-in-beta)
+
+- **12-09 Manage connector requests through the APIs** — In beta, admins on Enterprise plans can now manage connector requests and list their organization's connectors with the Admin API. [原文](https://claude.com/changelog/admins-can-now-audit-connectors)
+
+- **12-09 Security Center is now generally available** — Security Center is now generally available, so Claude Enterprise Owners and members they choose can review chat, Cowork, and Claude Code security settings. [原文](https://claude.com/changelog/security-center-is-generally-available)
+
+- **12-09 Compliance API now shows Microsoft Purview sensitivity labels in beta** — In beta, eligible Claude Enterprise organizations can now get the Microsoft Purview sensitivity labels of uploaded files through the Compliance API. [原文](https://claude.com/changelog/compliance-api-sensitivity-labels-beta)
+
+- **12-08 Claude Tag in Slack is now generally available** — Claude Tag in Slack is now generally available on Team and Enterprise plans, so people can tag Claude in a channel it's been added to and hand it work. [原文](https://claude.com/changelog/claude-tag-in-slack-is-generally-available)
+
+- **12-08 Workload Authorization Grant is now available in beta** — Give each agent in Claude Tag its own short-lived credential for your systems, in place of a shared API key. [原文](https://claude.com/changelog/workload-authorization-grant-beta)
+
+- **12-08 Centralized management is now generally available** — Centralized management is out of beta and now generally available, with support for more than one identity provider per company. [原文](https://claude.com/changelog/centralized-management-is-generally-available)
+
+- **12-08 Intuit QuickBooks in Claude is now available** — You can now add Intuit QuickBooks in Claude, a plugin for categorizing transactions, reconciling accounts, and managing bills in QuickBooks. [原文](https://claude.com/changelog/intuit-quickbooks-in-claude)
+
+- **12-08 Updates to our Usage Policy and cyber safeguards for cryptanalysis** — We're expanding our cyber safeguards and updating our Usage Policy to prevent new or improved ways to break widely used cryptography. [原文](https://claude.com/changelog/cyber-safeguards-cryptanalysis)
+
+- **12-08 Cowork usage tags are now in beta on third-party clouds** — Admins running Claude Desktop on a third-party cloud can now see usage by Cowork project tag, such as client, in beta. [原文](https://claude.com/changelog/usage-tags-desktop-third-party-clouds-beta)
+
+- **12-08 Admins can now lock effort level in Claude Code** — Admins can now lock the effort level for everyone in their organization in Claude Code through managed settings. [原文](https://claude.com/changelog/lock-effort-level)
+
+- **12-07 The Plugins page is now available on Enterprise plans** — Enterprise plans now get one Plugins page for everything you add to Claude, with your own plugins listed first. [原文](https://claude.com/changelog/plugins-page-on-enterprise-plans)
+
+- **12-07 Claude Tag now supports read-only GitHub access** — Admins on Team and Enterprise plans can now let people in Slack ask Claude about a GitHub repository without letting Claude change it. [原文](https://claude.com/changelog/claude-tag-read-only-github-access)
+
+
+取得できなかった物: claude-code releases: HTTP Error 403: Forbidden
 
 ## 注目論文 TOP 10
 
-1. **ECOS: Exploration-Calibrated On-Policy Self-Distillation** | ⬆️ 78 | https://arxiv.org/abs/2612.09310
-   - 🎯**背景**: オンポリシー自己蒸留（OPSD）はモデル自身の生成経路に密なトークンレベル教師を与えるが、強化と探索のトレードオフが未解決。
-   - 🔧**手法**: 教師・生徒の対数確率差を増幅する報酬外挿と、探索を較正する新損失を組み合わせた ECOS フレームワークを提案。
-   - 📊**結果**: 標準 OPSD ベースラインより推論ベンチマーク全般でスコア向上、探索多様性を維持しながら過学習を抑制。
-   - 💡**意義**: LLM の自己改善ループにおける探索-活用バランスの定式化に新たな視点。
-   - ⚠️**限界**: 大規模モデル（70B+）での検証が限定的で、計算コストの評価が不十分。
+1. **CausalViT: A Native Causal Vision Encoder at Million-Token Scale** | 👍 153 | [arxiv](https://arxiv.org/abs/2612.11463)
 
-2. **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure** | ⬆️ 70 | https://arxiv.org/abs/2612.11567
-   - 🎯**背景**: LLM が自分自身の実行カーネルやランタイムを最適化する再帰的自己改善は、安全性・検証可能性が担保されない課題がある。
-   - 🔧**手法**: モデルがインフラを修正する際に形式的検証を組み込み、変更の正確さを数学的に保証する Armil システムを構築。
-   - 📊**結果**: 複数ラウンドを経て実行速度が向上し、改善の正確性が検証済み。バグ混入率を従来手法より大幅に削減。
-   - 💡**意義**: AI が自分自身のインフラを安全に改善できることを示した先駆的研究。AI 安全性の実用的アプローチ。
-   - ⚠️**限界**: 検証可能な変更範囲が限定的。大規模システムへのスケールアップの困難さが残る。
+  🎯 **背景**: 視覚トークンを百万スケールで扱える因果的 ViT アーキテクチャの提案
 
-3. **RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research** | ⬆️ 68 | https://arxiv.org/abs/2612.12838
-   - 🎯**背景**: LLM エージェントが研究ループを何時間も自律的に回すことができるが、そのループが実際に進歩しているかの評価基準が存在しない。
-   - 🔧**手法**: 実行可能な研究タスク群からなるベンチマーク RSI-Exam 1.0 を構築。コード実行・実験結果取り込み・次ステップ改訂の各段階を評価。
-   - 📊**結果**: 現行の最先端エージェントでも RSI-Exam で有意義なスコアを出すのは困難で、自己改善能力の限界を明確化。
-   - 💡**意義**: 再帰的自己改善 AI の進捗を客観的に測る標準指標の提供。研究の方向性を導く役割。
-   - ⚠️**限界**: ベンチマーク自体が特定ドメイン（CS・ML）に偏っており、汎用自己改善の全体像を反映していない可能性。
+  🔧 **手法**: 因果アテンションマスクを ViT に組み込み、画像の自己回帰モデリングを可能にする設計
 
-4. **HarnessTax: How Much Does the Harness Matter for Coding Agents?** | ⬆️ 64 | https://arxiv.org/abs/2612.05657
-   - 🎯**背景**: コーディングエージェントはモデル+ハーネスで動くが、ハーネスがパフォーマンスにどう影響するかの体系的研究がなかった。
-   - 🔧**手法**: 複数のハーネス構成（ツールセット・プロンプト・実行環境）を制御実験し、各要素の「税」（性能コスト）を定量化する HarnessTax フレームワーク。
-   - 📊**結果**: ハーネスの設計がモデル能力と同等かそれ以上の影響を持つケースが存在。特定のツール構成が大幅な性能差を生む。
-   - 💡**意義**: エージェント評価においてモデルだけでなくハーネスの標準化が不可欠であることを実証。
-   - ⚠️**限界**: テスト対象のハーネスと問題セットが限定的。産業用プロダクションハーネスへの適用可否は未検証。
+  📊 **結果**: ミリオントークンスケールでの画像理解・生成タスクで SOTA を達成
 
-5. **Speak Early, Commit Late: Anchor-Producer Architecture for Thinking While Speaking** | ⬆️ 50 | https://arxiv.org/abs/2612.12517
-   - 🎯**背景**: 音声アシスタントは1秒以内に応答開始が必要だが、難しい質問には数秒の推論が必要—相反する制約を同時に満たす必要がある。
-   - 🔧**手法**: アンカー（話し始めの音声）を先に生成しながら、裏側でプロデューサーが推論を継続し、確定した内容で後続発話を差し替える二重アーキテクチャ。
-   - 📊**結果**: 応答遅延を従来の全二重音声モデル比で大幅削減しつつ、複雑な質問への回答精度も維持。
-   - 💡**意義**: 音声 AI のリアルタイム性と推論品質を両立する実用的アーキテクチャを提示。
-   - ⚠️**限界**: アンカーと最終応答の不一致が生じるエッジケースの処理がまだ課題。
+  💡 **意義**: LLM の自己回帰パラダイムを視覚分野に完全統合した先駆的研究
 
-6. **MetroMesh: City Mesh Generation from Sparse Aerial Views** | ⬆️ 40 | https://arxiv.org/abs/2612.13005
-   - 🎯**背景**: 航空写真から都市メッシュを再構成する従来手法は密な画像群と場面ごとの最適化が必要で、新都市のたびに計算コストが発生する。
-   - 🔧**手法**: 疎な航空ビューから形状アンカー付きマスク Voxel 補完で都市3Dメッシュを生成する MetroMesh を提案。事前学習済み3D生成モデルを活用。
-   - 📊**結果**: 従来の逐次最適化手法と比較して生成速度が大幅向上、疎な入力でも高品質な都市メッシュを再現。
-   - 💡**意義**: 自動運転・都市計画・ゲーム地形生成向けの高速スケーラブルな都市3D生成パイプラインを実現。
-   - ⚠️**限界**: 細部構造（窓・小看板など）の再現精度が密な手法に劣る。夜間・悪天候への対応が未評価。
+  ⚠️ **限界**: 計算コストが高く、実用展開には最適化が必要
 
-7. **EdenLive: Real-Time Generative Rendering from Any Visual Reference** | ⬆️ 31 | https://arxiv.org/abs/2612.11880
-   - 🎯**背景**: インタラクティブアプリでリアルタイムに高品質なスタイル変換映像を生成する手法が存在しなかった。
-   - 🔧**手法**: 参照映像を入力として受け取り、拡散モデルベースのパイプラインでリアルタイムにスタイル・テクスチャを適用して連続描画するシステム。
-   - 📊**結果**: インタラクティブフレームレートを維持しながら高忠実度のスタイル変換を実現。Project Eden シリーズに実装済み。
-   - 💡**意義**: ゲームや XR 向けに生成 AI がリアルタイムレンダリングに実用投入できることを示した事例。
-   - ⚠️**限界**: 特定ゲームエンジン依存のアーキテクチャであり、汎用化のための工数が大きい。
+2. **WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales** | 👍 51 | [arxiv](https://arxiv.org/abs/2612.15097)
 
-8. **LiteVA: A Compact Task-Conditioned Vision-Action Policy for Industrial Manipulation** | ⬆️ 28 | https://arxiv.org/abs/2612.07734
-   - 🎯**背景**: 汎用 VLA（Vision-Language-Action）モデルは数十億パラメータで産業ロボットのリアルタイム要件を満たせない。
-   - 🔧**手法**: タスク条件付き軽量 Vision-Action ポリシー LiteVA を提案。産業用ワークセルの上流スケジューラーと連携する設計。
-   - 📊**結果**: 大規模 VLA モデルと同等の操作精度を維持しつつ推論速度を大幅改善。産業用デプロイ要件を達成。
-   - 💡**意義**: 製造現場に AI ロボットを実用展開するうえでのモデル効率化指針を提供。
-   - ⚠️**限界**: 汎用言語指示への対応が限定的で、事前定義タスクセット外の指示への頑健性が低い。
+  🎯 **背景**: マルチモーダル埋め込みの限界を越え、あらゆるモダリティ・タスクに対応する汎用 Embedding モデルの構築
 
-9. **DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data** | ⬆️ 27 | https://arxiv.org/abs/2612.09718
-   - 🎯**背景**: 器用なロボットポリシーの学習には大量の実機デモが必要で、収集コストが障壁となっている。
-   - 🔧**手法**: 自己中心視点の人間の手動作データから汎用的な器用動作モデルを学習し、ロボットへ転移する DexWAM フレームワーク。
-   - 📊**結果**: 実機デモなしで複数の操作タスクで高い成功率を達成。エゴセントリックデータの豊富さが学習に有効に機能。
-   - 💡**意義**: 人間の日常動作データをロボット器用動作の学習源として活用する新パラダイムを示す。
-   - ⚠️**限界**: 人間の手形状とロボットハンドの形状差が大きいタスクでは転移精度が低下。
+  🔧 **手法**: オムニモーダル学習と動的タスクアダプターを組み合わせたアーキテクチャ
 
-10. **WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On** | ⬆️ 24 | https://arxiv.org/abs/2612.13700
-    - 🎯**背景**: 仮想試着は低レイテンシ・高品質・インタラクション（ジャケットの開閉など）を同時に満たすことが求められるが、既存手法はいずれかが犠牲になっていた。
-    - 🔧**手法**: ストリーミング動画を対象とした仮想試着フレームワーク WearAct を構築。ユーザーと衣服のインタラクションをモデル化する新モジュールを導入。
-    - 📊**結果**: 低レイテンシかつ高忠実度の衣服レンダリングを達成し、動作変化への追従精度も向上。
-    - 💡**意義**: EC や XR 向けリアルタイム仮想試着の実用化に向けた大きな前進。
-    - ⚠️**限界**: 衣服の複雑な変形（深い折り畳みなど）の表現精度はまだ改善余地あり。
+  📊 **結果**: テキスト・画像・音声・動画にまたがる複数ベンチマークで最先端性能
+
+  💡 **意義**: 単一モデルで全モダリティ検索・分類が可能になり RAG 等の応用に有用
+
+  ⚠️ **限界**: 学習データの網羅性に依存し、ニッチドメインでは性能低下の懸念
+
+3. **Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications** | 👍 34 | [arxiv](https://arxiv.org/abs/2612.13254)
+
+  🎯 **背景**: コーディングエージェントがソフトウェア仕様から完全なリポジトリを生成する能力をベンチマーク評価
+
+  🔧 **手法**: 行動仕様書を入力としてリポジトリ生成を評価する新ベンチマーク Spec2Repo
+
+  📊 **結果**: 現行の最良エージェントでも仕様の完全実装は困難で多くのギャップが明らかに
+
+  💡 **意義**: コーディングエージェント研究の新たな評価軸を提供し、実用化への課題を明確化
+
+  ⚠️ **限界**: ベンチマークのカバレッジが限られており、汎化性は今後の検証が必要
+
+4. **SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale** | 👍 33 | [arxiv](https://arxiv.org/abs/2612.14240)
+
+  🎯 **背景**: SAM（Segment Anything Model）のオブジェクトトークナイザーを柔軟プロンプトと密なグラウンドデータで拡張
+
+  🔧 **手法**: フレキシブルプロンプト設計と大規模グラウンデッドデータで SAM ベースのトークナイザーを強化
+
+  📊 **結果**: 多様なプロンプトタイプでのオブジェクトセグメンテーション精度が向上
+
+  💡 **意義**: 視覚言語モデルでのオブジェクト理解をさらに高精度化する基盤技術
+
+  ⚠️ **限界**: 密なアノテーションデータの収集コストが高く、スケールアップに課題
+
+5. **ClickWise: From Target Presence to Actionability in GUI Grounding** | 👍 29 | [arxiv](https://arxiv.org/abs/2612.11116)
+
+  🎯 **背景**: GUI グラウンディングにおいてターゲットの存在確認から実際のクリック操作への変換を改善
+
+  🔧 **手法**: ターゲット存在の確信度と操作可能性を別々に予測する 2 段階アプローチ
+
+  📊 **結果**: GUI 操作ベンチマークで先行手法を上回る精度を達成
+
+  💡 **意義**: AIエージェントのUI操作精度向上に直結し、RPA や自動テストへの応用が期待
+
+  ⚠️ **限界**: 動的 UI や特殊なコンポーネントへの汎化に限界がある
+
+6. **CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction** | 👍 26 | [arxiv](https://arxiv.org/abs/2612.15486)
+
+  🎯 **背景**: 4次元表現の効率的な改善を事前学習済みモデルを凍結したまま実現するクロスゲート手法
+
+  🔧 **手法**: クロスゲート機構で4D特徴を効率的に精錬し、凍結ウェイトとの組み合わせでパラメータ効率を向上
+
+  📊 **結果**: 4D 表現タスクで少ないパラメータ追加で高精度を達成
+
+  💡 **意義**: 事前学習済みモデルの再利用で3D/4D理解のコストを大幅削減できる可能性
+
+  ⚠️ **限界**: 特定のアーキテクチャへの依存性があり、汎用性の検証が必要
+
+7. **The Erasure Index: Your Model Still Remembers What It Unlearned** | 👍 23 | [arxiv](https://arxiv.org/abs/2612.05870)
+
+  🎯 **背景**: 機械的アンラーニング後もモデルが情報を記憶している問題を定量評価する指標の提案
+
+  🔧 **手法**: アンラーニングした情報が残留している度合いを測る「Erasure Index」という新指標を設計
+
+  📊 **結果**: 既存のアンラーニング手法が主張通りに情報を消去できていないことを実証
+
+  💡 **意義**: プライバシー保護・著作権保護のためのアンラーニング研究に重要な評価基盤を提供
+
+  ⚠️ **限界**: 全てのアンラーニング手法・モデルへの適用可能性には更なる検証が必要
+
+8. **DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion** | 👍 21 | [arxiv](https://arxiv.org/abs/2612.15485)
+
+  🎯 **背景**: 複数視点からの画像を入力として、妨害物なしに正確な 3D 再構成を行うフィードフォワード手法
+
+  🔧 **手法**: クロスビュー特徴コンシステンシーを利用して妨害物を検出・排除しながら 3D 再構成を実施
+
+  📊 **結果**: 妨害物のある環境での 3D 再構成精度が従来手法を上回る
+
+  💡 **意義**: 現実のシーン（人が横切るなど）での 3D スキャン・自律走行に直接応用可能
+
+  ⚠️ **限界**: 重度の妨害物や密集環境での性能は制限があり、追加の研究が必要
+
+9. **Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work** | 👍 16 | [arxiv](https://arxiv.org/abs/2612.15352)
+
+  🎯 **背景**: ロボットエージェントが日常業務でセルフ改善する能力を標準化されたベンチマークで評価
+
+  🔧 **手法**: 日常的な作業タスクを対象にロボット-使用エージェントの試験環境と評価基準を設計
+
+  📊 **結果**: 現行エージェントの限界と改善すべき方向性を体系的に特定
+
+  💡 **意義**: 実用ロボットエージェントの開発に向けた共通評価基盤を確立
+
+  ⚠️ **限界**: 特定の環境・タスクに限定されており、オープンワールドへの汎化は未評価
+
+10. **Bind-and-Reconstruct Post-Training for VLA In-Context Learning** | 👍 16 | [arxiv](https://arxiv.org/abs/2612.14355)
+
+  🎯 **背景**: 視覚言語エージェント（VLA）がコンテキスト内学習でIn-Context Learningを活用できるよう学習後の最適化
+
+  🔧 **手法**: バインドと再構成の 2 フェーズによるポストトレーニングで VLA の文脈適応能力を強化
+
+  📊 **結果**: In-Context Learning を活用した VLA タスクで精度が向上
+
+  💡 **意義**: 少数サンプルからロボットに新スキルを習得させる効率的な学習パラダイムを提供
+
+  ⚠️ **限界**: デモンストレーション品質への依存度が高く、ノイズのある例では性能低下の可能性
 
