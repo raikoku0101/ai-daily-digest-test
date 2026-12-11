@@ -1,5 +1,9 @@
 {
   "changelog_seen": [
+    "dispatch-is-now-retired",
+    "status-page-uptime-from-requests",
+    "accept-artifact-invites-existing-account",
+    "project-tags-admin-api-beta",
     "claude-duet-out-of-research-preview",
     "unified-claude-works-with-cmek",
     "async-tools-keep-claude-working",
