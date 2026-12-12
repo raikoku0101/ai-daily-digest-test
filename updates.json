@@ -1,45 +1,7 @@
 {
   "cc_updates": [],
-  "claude_changelog": [
-    {
-      "slug": "dispatch-is-now-retired",
-      "url": "https://claude.com/changelog/dispatch-is-now-retired",
-      "title": "Dispatch in Claude Cowork is now retired",
-      "date": "2026-12-11",
-      "attention": true,
-      "summary": "Dispatch in Claude Cowork is now retired, and you can still save your Dispatch data from the Claude Desktop app for a limited time."
-    },
-    {
-      "slug": "status-page-uptime-from-requests",
-      "url": "https://claude.com/changelog/status-page-uptime-from-requests",
-      "title": "Claude status page uptime now measured by successful requests",
-      "date": "2026-12-11",
-      "attention": false,
-      "summary": "Uptime on the Claude status page is now calculated from the share of requests that succeed, reported separately for each Claude API model class, claude.ai, and Claude Code."
-    },
-    {
-      "slug": "accept-artifact-invites-existing-account",
-      "url": "https://claude.com/changelog/accept-artifact-invites-existing-account",
-      "title": "Accept artifact invites with your existing Claude account",
-      "date": "2026-12-10",
-      "attention": false,
-      "summary": "You can now accept an artifact invite with your existing Claude account, even if it was sent to an email address you don't use with Claude."
-    },
-    {
-      "slug": "project-tags-admin-api-beta",
-      "url": "https://claude.com/changelog/project-tags-admin-api-beta",
-      "title": "Admin API for project tags is now available",
-      "date": "2026-12-10",
-      "attention": false,
-      "summary": "Claude Enterprise organizations can now set project tags from their own systems, in beta, so usage and cost reports group by the codes they already track."
-    }
-  ],
-  "changelog_done_slugs": [
-    "dispatch-is-now-retired",
-    "status-page-uptime-from-requests",
-    "accept-artifact-invites-existing-account",
-    "project-tags-admin-api-beta"
-  ],
+  "claude_changelog": [],
+  "changelog_done_slugs": [],
   "errors": [
     "claude-code releases API: HTTP Error 403: Forbidden(Atom フィードで代用)",
     "claude-code releases: HTTP Error 403: Forbidden"

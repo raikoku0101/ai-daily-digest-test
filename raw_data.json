@@ -1,1 +1,70 @@
-{"papers": [{"title": "Edit What Matters: Context-Aware Sparse Inference for Visual Editing", "upvotes": 23, "paper_id": "2612.16694", "abstract": "Pretrained image editors process every image token at every denoising step. As a result, a local edit costs as much as a full redraw. We present SLICE (Sparse Localized Inference for Context-Aware Edi"}, {"title": "B-MEM: Belief-Grounded Procedural Knowledge Use for LLM Agents", "upvotes": 5, "paper_id": "2612.16400", "abstract": "LLM agents can act more reliably and efficiently by reusing procedural knowledge from past experience or expert demonstrations. This knowledge is distilled into skills and retrieved at inference time "}, {"title": "Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead", "upvotes": 4, "paper_id": "2612.17284", "abstract": "Telling whether a video plays forward or backward, the Arrow of Time (AoT), is a natural test of temporal understanding in video and world models. We revisit evaluations of AoT and reveal that asymmet"}, {"title": "TokenBrush: Feed-Forward Gaussian Avatar Stylization via Token Modulation", "upvotes": 4, "paper_id": "2612.13194", "abstract": "As photorealistic 3D Gaussian avatars become easy to obtain, there is a growing demand to present them in diverse artistic styles for games, film and telepresence. Most existing 3D style transfer meth"}, {"title": "Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation", "upvotes": 2, "paper_id": "2611.38678", "abstract": "Current few-step autoregressive video world models are predominantly distilled with Distribution Matching Distillation (DMD) from bidirectional teachers, which are architecturally mismatched with thei"}, {"title": "How to Train a Frontier LLM-based ASR Model", "upvotes": 2, "paper_id": "2612.15931", "abstract": "Public Automatic Speech Recognition (ASR) leaderboards are dominated by systems that attach an acoustic encoder to a pre-trained large language model (LLM). These models' training stages mirror those "}, {"title": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews", "upvotes": 2, "paper_id": "2612.07307", "abstract": "LLMs increasingly write production code, yet most benchmarks only check expected test outputs. Selected on test pass rates, models grow strong at passing tests while code maintainability goes unmeasur"}, {"title": "EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization", "upvotes": 1, "paper_id": "2612.08451", "abstract": "Multimodal agents rely on historical visual observations to support long-horizon decisions, yet retaining such evidence incurs growing context, key-value (KV) cache, and execution costs. Effective mem"}, {"title": "Preserving Task Principles in Recursive Self-Play", "upvotes": 1, "paper_id": "2612.14114", "abstract": "Task-generating recursive self-play enables language models to improve through iterative task generation and learning. However, its learning objective primarily focuses on performance over evolving cu"}, {"title": "Flow Model Post-Training as Representation Distribution Matching", "upvotes": 1, "paper_id": "2612.16508", "abstract": "Flow models are often post-trained with non-differentiable rewards. Most methods weight samples independently or move a group along one mean direction, ignoring the relations among samples. We propose"}], "fetch_date": "2026-12-12", "cc_updates": [], "claude_changelog": [{"slug": "dispatch-is-now-retired", "url": "https://claude.com/changelog/dispatch-is-now-retired", "title": "Dispatch in Claude Cowork is now retired", "date": "2026-12-11", "attention": true, "summary": "Dispatch in Claude Cowork is now retired, and you can still save your Dispatch data from the Claude Desktop app for a limited time."}, {"slug": "status-page-uptime-from-requests", "url": "https://claude.com/changelog/status-page-uptime-from-requests", "title": "Claude status page uptime now measured by successful requests", "date": "2026-12-11", "attention": false, "summary": "Uptime on the Claude status page is now calculated from the share of requests that succeed, reported separately for each Claude API model class, claude.ai, and Claude Code."}, {"slug": "accept-artifact-invites-existing-account", "url": "https://claude.com/changelog/accept-artifact-invites-existing-account", "title": "Accept artifact invites with your existing Claude account", "date": "2026-12-10", "attention": false, "summary": "You can now accept an artifact invite with your existing Claude account, even if it was sent to an email address you don't use with Claude."}, {"slug": "project-tags-admin-api-beta", "url": "https://claude.com/changelog/project-tags-admin-api-beta", "title": "Admin API for project tags is now available", "date": "2026-12-10", "attention": false, "summary": "Claude Enterprise organizations can now set project tags from their own systems, in beta, so usage and cost reports group by the codes they already track."}], "update_errors": ["claude-code releases API: HTTP Error 403: Forbidden(Atom フィードで代用)", "claude-code releases: HTTP Error 403: Forbidden"]}
+{
+  "papers": [
+    {
+      "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+      "upvotes": 128,
+      "paper_id": "2612.17181",
+      "abstract": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with "
+    },
+    {
+      "title": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
+      "upvotes": 93,
+      "paper_id": "2612.14777",
+      "abstract": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model. However, geometric conditioning controls where objects appear but does not explicitly establish correspondence across views and time, leading to inconsistent object appearances under motion and scene revisits. W"
+    },
+    {
+      "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+      "upvotes": 86,
+      "paper_id": "2612.17246",
+      "abstract": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. To study this gap, we define latent knowledge as learned information and regularities whose expression or use is limited under specified task and access conditio"
+    },
+    {
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "upvotes": 56,
+      "paper_id": "2612.15631",
+      "abstract": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semanti"
+    },
+    {
+      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "upvotes": 52,
+      "paper_id": "2612.17172",
+      "abstract": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation. While conventional end-effector (EEF) actions encode isolated motions, executable code inherently c"
+    },
+    {
+      "title": "Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast",
+      "upvotes": 42,
+      "paper_id": "2612.15464",
+      "abstract": "Character image animation aims to animate a character in a still image using the motion from a reference video, and existing methods are designed to reproduce this motion faithfully. However, creators often need to modify specific motion attributes in real-world videos, such as the direction of movement or the pose of a limb, while preserving the rest of the motion. We present EditAnimate, a metho"
+    },
+    {
+      "title": "StruC: Structured SVG Generation via Contour Latent Flow",
+      "upvotes": 40,
+      "paper_id": "2612.15910",
+      "abstract": "Recovering editable vector graphics from a raster image requires inferring the shapes, paint assignments, and drawing order underlying its flattened appearance. We present StruC, an image-conditioned SVG generation method that couples the learning of these properties within a spatially structured contour representation. An SVG is represented by coarse contour occupancy across ordered layers, toget"
+    },
+    {
+      "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+      "upvotes": 36,
+      "paper_id": "2612.16918",
+      "abstract": "Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their reliance on large-scale teleoperated trajectories limits scalability. We propose MiDiVLA, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling. The framework is motivated by two empirical observations: (1) action information is dist"
+    },
+    {
+      "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+      "upvotes": 36,
+      "paper_id": "2612.17346",
+      "abstract": "Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity e"
+    },
+    {
+      "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
+      "upvotes": 33,
+      "paper_id": "2612.15230",
+      "abstract": "A search agent's open-web capabilities depend not only on model weights but also on its harness, motivating test-time Harness Recursive Self-Improvement (Harness RSI). However, applying existing methods to open-web search presents challenges in verification, attribution, and editing: silent retrieval failures and noisy judge scores undermine verification, coupled layers without a causal ordering c"
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": [],
+  "update_errors": [
+    "claude-code releases API: HTTP Error 403: Forbidden(Atom フィードで代用)",
+    "claude-code releases: HTTP Error 403: Forbidden"
+  ]
+}
