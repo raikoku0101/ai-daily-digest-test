@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-13",
+  "content": "# AI Daily Digest — 2026-12-13\n\n## 今日のハイライト\n- **3Dコーディングの体系化**: 3D表現をプログラムとして扱う「3Dコーディング」がサーベイ論文として登場（128 upvotes）。メッシュ・NeRF・Gaussianを超えた次世代3D生成パラダイムを示しており、ゲーム・シミュレーション業界への影響が大きい。\n- **基盤モデルの潜在知識活用**: LLMが持つが表出しない「潜在知識」を引き出す手法の体系化（86 upvotes）。AIの信頼性・一貫性向上に直結する基礎研究であり、プロダクトへの応用が期待される。\n- **コード表現によるマルチモーダル統一**: Qwen-SVGがテキスト・画像・音声を全てコードとして扱う統一生成モデルを提案（56 upvotes）。マルチモーダルAIの新しいアーキテクチャ設計のヒントになる。\n\n\n## Claude Code / Anthropic アップデート\n\n本日は新しいアップデートはありません。\n\n取得できなかった物: GitHub Claude Code リリース情報（GitHub API および Atom フィード 403 エラー）\n\n## 注目論文 TOP 10\n\n1. **3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications** | 128 upvotes | [arxiv 2612.17181](https://arxiv.org/abs/2612.17181)\n   - 🎯**背景**: 既存の3D生成モデル（メッシュ・NeRF・Gaussianなど）は編集・シミュレーション・製造に不向きな非構造的出力を生む\n   - 🔧**手法**: 空間・動的コンテンツを実行可能なプログラムとして表現する「3Dコーディング」の基礎・表現・手法・ベンチマーク・応用を体系的に整理\n   - 📊**結果**: 編集可能かつシミュレーション対応な3D表現のためのサーベイ論文としてまとめられた\n   - 💡**意義**: LLM時代の3D生成に向けた新しいパラダイムを提示し、プログラム的3D表現の重要性を示す\n   - ⚠️**限界**: サーベイ論文であり新規手法の提案ではなく、実装や性能比較は既存研究に依存\n\n2. **Object Anchor: Scaling Instance-Centric Generative Video Rendering** | 93 upvotes | [arxiv 2612.14777](https://arxiv.org/abs/2612.14777)\n   - 🎯**背景**: 生成レンダリングは3Dグラフィクスの空間・動き制御と動画生成のリアリズムを組み合わせるが、既存手法はオブジェクトレベルの一貫性を維持できない\n   - 🔧**手法**: インスタンス中心のアンカー機構で各オブジェクトを個別に追跡・生成し、シーン全体に統合するスケーラブルなフレームワーク\n   - 📊**結果**: 複数オブジェクトシーンでの一貫した外観と動きの生成精度が向上\n   - 💡**意義**: ゲーム・映像制作での高品質な動画合成への応用が期待される\n   - ⚠️**限界**: 複雑なオクルージョンや多数オブジェクト場面での課題が残る可能性\n\n3. **Understanding and Harnessing Latent Knowledge in Large Foundation Models** | 86 upvotes | [arxiv 2612.17246](https://arxiv.org/abs/2612.17246)\n   - 🎯**背景**: 大規模基盤モデルは知識を持っていても必ずしも信頼性高く表現・活用しない（質問の言い換えで回答が変わるなど）\n   - 🔧**手法**: 潜在的知識の存在・表現・活用のギャップを分析し、それを引き出すための手法を体系化\n   - 📊**結果**: モデルの潜在知識をより確実に活用できるよう誘導する手法群が示された\n   - 💡**意義**: モデルの信頼性向上と知識抽出の改善に直結する基礎研究\n   - ⚠️**限界**: 特定のモデルアーキテクチャへの依存や汎化性の確認が今後の課題\n\n4. **Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation** | 56 upvotes | [arxiv 2612.15631](https://arxiv.org/abs/2612.15631)\n   - 🎯**背景**: テキスト・画像・動画・音声は異なる表現形式を持ち、統一的に扱うことが困難\n   - 🔧**手法**: すべてのモダリティをコード（プログラム）として表現し、単一LLMで統合生成するアプローチ\n   - 📊**結果**: SVGなどのコード表現を通じて視覚・言語・音声を統一的に生成可能\n   - 💡**意義**: マルチモーダル生成の新たなパラダイムとして、コードを共通表現とする統一モデルの可能性を示す\n   - ⚠️**限界**: コード表現での音声・動画生成の品質や表現力に制約がある可能性\n\n5. **PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent** | 52 upvotes | [arxiv 2612.17172](https://arxiv.org/abs/2612.17172)\n   - 🎯**背景**: ロボット用エージェントはリアルタイム実行とオープンワールド汎化という相反する目標を達成する必要がある\n   - 🔧**手法**: テキストベースの明示的推論の必要性とリアルタイム制約を観察し、効率的なコード生成アーキテクチャを設計\n   - 📊**結果**: 実世界タスクでのリアルタイム実行と汎化性能を両立\n   - 💡**意義**: 実用的なロボット制御AIへの重要な一歩\n   - ⚠️**限界**: シミュレーション環境との実世界転移ギャップや安全性確保の課題\n\n\n6. **Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast** | 42 upvotes | [arxiv 2612.15464](https://arxiv.org/abs/2612.15464)\n   - 🎯**背景**: キャラクター画像アニメーションは参照動画の動きを忠実に再現するが、クリエイターは参照動作を「参考」に独自表現をしたい\n   - 🔧**手法**: テキスト指示によるコントラスト学習でモーションを指示に沿って変形させるInstruction Contrastアプローチ\n   - 📊**結果**: 参照動画の動きを超えた指示ガイドによるアニメーション生成が可能に\n   - 💡**意義**: 映像・ゲーム制作での創造的なキャラクター表現の自由度が大幅に向上\n   - ⚠️**限界**: 自然言語指示の解釈精度や大幅な動き変更への対応に課題\n\n7. **StruC: Structured SVG Generation via Contour Latent Flow** | 40 upvotes | [arxiv 2612.15910](https://arxiv.org/abs/2612.15910)\n   - 🎯**背景**: ラスター画像から編集可能なベクターグラフィクス（SVG）を復元するには形状・色・描画順序の推定が必要\n   - 🔧**手法**: 輪郭の潜在フローモデルを用いて構造化SVGを生成するimage-conditionedアプローチ\n   - 📊**結果**: 高品質で編集可能なSVGの生成精度が向上\n   - 💡**意義**: デザイン・印刷・スケーラブルグラフィクス分野でのAI活用が進む\n   - ⚠️**限界**: 複雑なシーンや写実的な画像からの変換には精度の限界がある\n\n8. **MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos** | 36 upvotes | [arxiv 2612.16918](https://arxiv.org/abs/2612.16918)\n   - 🎯**背景**: Vision-Language-Action（VLA）モデルは汎用ロボット制御に有望だが、大規模な遠隔操作データへの依存がスケーラビリティを制限\n   - 🔧**手法**: インターネット動画からマルチスケール分離潜在行動を抽出し、VLAモデルを事前学習するMiDiVLAフレームワーク\n   - 📊**結果**: 遠隔操作データ不要で汎用ロボット操作タスクの性能を向上\n   - 💡**意義**: 大規模Web動画をロボット学習に活用する新たな扉を開く\n   - ⚠️**限界**: ドメインギャップや実世界ロボットへの転移精度に課題\n\n9. **Code as Pixels: Language Model Programs for Better Image Diffusion** | 36 upvotes | [arxiv 2612.17346](https://arxiv.org/abs/2612.17346)\n   - 🎯**背景**: 従来のCGはシーンのレイアウト・形状の構築とピクセルへのレンダリングを分離するが、拡散モデルはこれを統合\n   - 🔧**手法**: LLMがシーン構造をコードとして記述し、それをガイダンスとして拡散モデルが画像生成\n   - 📊**結果**: 構造的制御が向上した高品質画像生成を実現\n   - 💡**意義**: LLMの論理的推論と拡散モデルの生成品質を組み合わせた新しいパイプライン\n   - ⚠️**限界**: LLMのコード生成品質に依存するため複雑シーンでの整合性確保が課題\n\n10. **Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement** | 33 upvotes | [arxiv 2612.15230](https://arxiv.org/abs/2612.15230)\n    - 🎯**背景**: 検索エージェントの性能はモデルの重みだけでなく実行ハーネス（フレームワーク）にも依存する\n    - 🔧**手法**: テスト時にハーネス自体を再帰的自己改善（Harness RSI）させることでエージェント性能を向上\n    - 📊**結果**: 既存の重み最適化手法と組み合わせることでWeb検索タスクの性能が向上\n    - 💡**意義**: モデル重みの学習に頼らないエージェント改善の新視点を提供\n    - ⚠️**限界**: 自己改善の安全性・整合性の担保と、ハーネス変更による予期しない副作用のリスク\n\n",
+  "fetched_at": "2026-12-12T22:05:44.021287+00:00",
+  "papers": [
+    {
+      "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+      "upvotes": 128,
+      "paper_id": "2612.17181",
+      "abstract": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with "
+    },
+    {
+      "title": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
+      "upvotes": 93,
+      "paper_id": "2612.14777",
+      "abstract": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model. However, geometric conditioning controls where objects appear but does not explicitly establish correspondence across views and time, leading to inconsistent object appearances under motion and scene revisits. W"
+    },
+    {
+      "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+      "upvotes": 86,
+      "paper_id": "2612.17246",
+      "abstract": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. To study this gap, we define latent knowledge as learned information and regularities whose expression or use is limited under specified task and access conditio"
+    },
+    {
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "upvotes": 56,
+      "paper_id": "2612.15631",
+      "abstract": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semanti"
+    },
+    {
+      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "upvotes": 52,
+      "paper_id": "2612.17172",
+      "abstract": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation. While conventional end-effector (EEF) actions encode isolated motions, executable code inherently c"
+    },
+    {
+      "title": "Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast",
+      "upvotes": 42,
+      "paper_id": "2612.15464",
+      "abstract": "Character image animation aims to animate a character in a still image using the motion from a reference video, and existing methods are designed to reproduce this motion faithfully. However, creators often need to modify specific motion attributes in real-world videos, such as the direction of movement or the pose of a limb, while preserving the rest of the motion. We present EditAnimate, a metho"
+    },
+    {
+      "title": "StruC: Structured SVG Generation via Contour Latent Flow",
+      "upvotes": 40,
+      "paper_id": "2612.15910",
+      "abstract": "Recovering editable vector graphics from a raster image requires inferring the shapes, paint assignments, and drawing order underlying its flattened appearance. We present StruC, an image-conditioned SVG generation method that couples the learning of these properties within a spatially structured contour representation. An SVG is represented by coarse contour occupancy across ordered layers, toget"
+    },
+    {
+      "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+      "upvotes": 36,
+      "paper_id": "2612.16918",
+      "abstract": "Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their reliance on large-scale teleoperated trajectories limits scalability. We propose MiDiVLA, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling. The framework is motivated by two empirical observations: (1) action information is dist"
+    },
+    {
+      "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+      "upvotes": 36,
+      "paper_id": "2612.17346",
+      "abstract": "Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity e"
+    },
+    {
+      "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
+      "upvotes": 33,
+      "paper_id": "2612.15230",
+      "abstract": "A search agent's open-web capabilities depend not only on model weights but also on its harness, motivating test-time Harness Recursive Self-Improvement (Harness RSI). However, applying existing methods to open-web search presents challenges in verification, attribution, and editing: silent retrieval failures and noisy judge scores undermine verification, coupled layers without a causal ordering c"
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": []
+}
