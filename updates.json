@@ -3,7 +3,6 @@
   "claude_changelog": [],
   "changelog_done_slugs": [],
   "errors": [
-    "claude-code releases API: HTTP Error 403: Forbidden(Atom フィードで代用)",
-    "claude-code releases: HTTP Error 403: Forbidden"
+    "claude-code releases: GitHub API と Atom フィード両方 403 Forbidden (クラウド環境からブロック)"
   ]
 }
