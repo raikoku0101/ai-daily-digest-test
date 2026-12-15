@@ -1,5 +1,11 @@
 {
   "changelog_seen": [
+    "claude-profiles-on-max-plans",
+    "buddy-is-now-available-in-claude-code",
+    "salesforce-in-claude-is-generally-available",
+    "ssh-sessions-in-claude-desktop-are-generally-available",
+    "mcp-event-subscriptions-in-claude-code",
+    "claude-design-built-into-claude",
     "home-in-organization-settings",
     "plugins-api-is-generally-available",
     "move-chats-into-projects",
