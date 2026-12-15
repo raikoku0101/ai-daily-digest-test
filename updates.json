@@ -2,115 +2,61 @@
   "cc_updates": [],
   "claude_changelog": [
     {
-      "slug": "home-in-organization-settings",
-      "url": "https://claude.com/changelog/home-in-organization-settings",
-      "title": "Home is now available in Organization settings",
+      "slug": "claude-profiles-on-max-plans",
+      "url": "https://claude.com/changelog/claude-profiles-on-max-plans",
+      "title": "Claude profiles now available on Max plans",
+      "date": "2026-12-15",
+      "attention": false,
+      "summary": "Claude profiles and usernames, in beta, now come with Max plans as well as Ultra, so Max subscribers can set up their own profile."
+    },
+    {
+      "slug": "buddy-is-now-available-in-claude-code",
+      "url": "https://claude.com/changelog/buddy-is-now-available-in-claude-code",
+      "title": "/buddy is back",
+      "date": "2026-12-15",
+      "attention": false,
+      "summary": "Now hatching on Pro, Max, and Ultra accounts through Jan 3."
+    },
+    {
+      "slug": "salesforce-in-claude-is-generally-available",
+      "url": "https://claude.com/changelog/salesforce-in-claude-is-generally-available",
+      "title": "Salesforce in Claude is now generally available",
+      "date": "2026-12-15",
+      "attention": false,
+      "summary": "Salesforce in Claude is now generally available on Team and Enterprise plans, with new skills for Marketing, Revenue Cloud, and B2B Commerce."
+    },
+    {
+      "slug": "ssh-sessions-in-claude-desktop-are-generally-available",
+      "url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available",
+      "title": "SSH sessions in Claude Desktop are now generally available",
+      "date": "2026-12-15",
+      "attention": false,
+      "summary": "SSH sessions in Claude Desktop's Code tab are now generally available, so you can run Claude Code on a remote machine you manage."
+    },
+    {
+      "slug": "mcp-event-subscriptions-in-claude-code",
+      "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+      "title": "MCP events are now in beta in Claude Code",
+      "date": "2026-12-15",
+      "attention": false,
+      "summary": "We’re testing a way for Claude Code to react to events from MCP servers, and we’d like your feedback."
+    },
+    {
+      "slug": "claude-design-built-into-claude",
+      "url": "https://claude.com/changelog/claude-design-built-into-claude",
+      "title": "Claude Design is now built into Claude",
       "date": "2026-12-14",
       "attention": false,
-      "summary": "Home puts next steps for your organization on one page."
-    },
-    {
-      "slug": "plugins-api-is-generally-available",
-      "url": "https://claude.com/changelog/plugins-api-is-generally-available",
-      "title": "Plugins API is now generally available",
-      "date": "2026-12-14",
-      "attention": false,
-      "summary": "Claude Enterprise admins can now manage their organization's plugins from their own tools and release pipelines with the generally available Plugins API."
-    },
-    {
-      "slug": "move-chats-into-projects",
-      "url": "https://claude.com/changelog/move-chats-into-projects",
-      "title": "Move chats into projects",
-      "date": "2026-12-14",
-      "attention": false,
-      "summary": "You can now move your own chats into your private projects, in beta on Pro, Max, and Ultra plans."
-    },
-    {
-      "slug": "home-screen-widgets-from-claude",
-      "url": "https://claude.com/changelog/home-screen-widgets-from-claude",
-      "title": "Ask Claude for a Home Screen widget",
-      "date": "2026-12-14",
-      "attention": false,
-      "summary": "In the Claude app for iPhone, iPad, and Android, you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans."
-    },
-    {
-      "slug": "auto-model-router-beta",
-      "url": "https://claude.com/changelog/auto-model-router-beta",
-      "title": "Model router now available in beta",
-      "date": "2026-12-14",
-      "attention": false,
-      "summary": "Admins at eligible Claude Enterprise organizations can now turn on Auto, a model router in beta that picks the model and effort level for each new chat in the unified Claude experience."
-    },
-    {
-      "slug": "vs-code-reads-terminal-and-tabs",
-      "url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs",
-      "title": "Ask about your VS Code terminal",
-      "date": "2026-12-13",
-      "attention": false,
-      "summary": "You can now ask Claude why a build failed in VS Code without copying the terminal output into your prompt."
-    },
-    {
-      "slug": "also-shipped-december-7-2026",
-      "url": "https://claude.com/changelog/also-shipped-december-7-2026",
-      "title": "Also shipped this week: December 7–11",
-      "date": "2026-12-12",
-      "attention": false,
-      "summary": "Developers can now pick up where they left off in Claude Code, and admins get new controls for Claude Code and Claude Desktop on third-party (3P)."
-    },
-    {
-      "slug": "request-full-microsoft-365-files",
-      "url": "https://claude.com/changelog/request-full-microsoft-365-files",
-      "title": "Request full Microsoft 365 files",
-      "date": "2026-12-11",
-      "attention": false,
-      "summary": "In Claude apps that can save files, Claude can now ask for the full file from Microsoft 365, not just its text."
-    },
-    {
-      "slug": "tags-on-chats-and-sessions-beta",
-      "url": "https://claude.com/changelog/tags-on-chats-and-sessions-beta",
-      "title": "Tags on chats and sessions are now in beta",
-      "date": "2026-12-11",
-      "attention": false,
-      "summary": "Claude Enterprise users can now tag a chat, Claude Code session, or Cowork task with a cost code, in beta."
-    },
-    {
-      "slug": "new-menu-in-organization-settings",
-      "url": "https://claude.com/changelog/new-menu-in-organization-settings",
-      "title": "Organization settings has a new menu",
-      "date": "2026-12-10",
-      "attention": false,
-      "summary": "On Team and Enterprise plans, the Organization settings menu now has collapsible sections, with search and a notifications bell at the top of the page."
-    },
-    {
-      "slug": "desktop-sharepoint-onenote",
-      "url": "https://claude.com/changelog/desktop-sharepoint-onenote",
-      "title": "SharePoint lists and OneNote now in Claude Desktop on third-party (3P)",
-      "date": "2026-12-10",
-      "attention": false,
-      "summary": "For organizations that route Claude Desktop through their own inference provider, the built-in Microsoft 365 connector now works with SharePoint lists and HTML pages, OneNote, and sharing links, as its permission settings allow."
-    },
-    {
-      "slug": "desktop-two-new-inference-providers",
-      "url": "https://claude.com/changelog/desktop-two-new-inference-providers",
-      "title": "Claude Desktop adds new AWS and Google Cloud providers",
-      "date": "2026-12-10",
-      "attention": false,
-      "summary": "Organizations that run Claude Desktop on third-party (3P) can now choose Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed) as their inference provider."
+      "summary": "You can now go from an idea to a design in the same Claude conversation, so we closed the separate site at claude.ai/design on December 14, 2026."
     }
   ],
   "changelog_done_slugs": [
-    "home-in-organization-settings",
-    "plugins-api-is-generally-available",
-    "move-chats-into-projects",
-    "home-screen-widgets-from-claude",
-    "auto-model-router-beta",
-    "vs-code-reads-terminal-and-tabs",
-    "also-shipped-december-7-2026",
-    "request-full-microsoft-365-files",
-    "tags-on-chats-and-sessions-beta",
-    "new-menu-in-organization-settings",
-    "desktop-sharepoint-onenote",
-    "desktop-two-new-inference-providers"
+    "claude-profiles-on-max-plans",
+    "buddy-is-now-available-in-claude-code",
+    "salesforce-in-claude-is-generally-available",
+    "ssh-sessions-in-claude-desktop-are-generally-available",
+    "mcp-event-subscriptions-in-claude-code",
+    "claude-design-built-into-claude"
   ],
   "errors": [
     "claude-code releases API: HTTP Error 403: Forbidden(Atom フィードで代用)",
