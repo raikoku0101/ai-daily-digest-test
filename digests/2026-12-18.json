@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-18",
+  "content": "# AI Daily Digest — 2026-12-18\n\n## 今日のハイライト\n- **要確認: Enterprise の Web 検索が 2027/1/15 に既定オン、auto mode は 2027/2/16 までに更新が必要**: 設定を保存していない既存 Enterprise 組織では Web 検索が自動で有効になり、auto mode は製品の更新とゲートウェイの確認をしないと使えなくなる。管理者は期限前に確認したい。\n- **Claude Sheets・Whiteboards・Motion が一般提供に**: 共同編集できるシートや共有ボード、アニメーション作成が正式版になり、チームでの Claude 利用の幅が広がる。ブラウザタスクにも保存済みログインや安全な PIN/API キー入力が加わった。\n- **音声ディープフェイク検出 AASIST4 とローカル大型モデル ESPA**: AASIST4 は統合 EER 4.05%(従来の最良 16.3%)で、検出の汎化を大きく改善した。ESPA は 24GB GPU のノート PC で 1.6T パラメータのモデルを動かし、端末内で大規模モデルを使う道を示した。\n\n\n## Claude Code / Anthropic アップデート\n\n### Claude 製品の更新(claude.com/changelog)\n- **要確認 12/16 Web 検索が既定でオンに** — 2027年1月15日、Web 検索の設定を保存していない既存の Enterprise 組織で Web 検索が自動的にオンになる。 [原文](https://claude.com/changelog/web-search-on-by-default)\n- **12/18 Auto mode の変更(2027年2月16日)** — auto mode を使い続けるには、2027年2月16日までに Claude 製品を更新し、利用中のゲートウェイを確認する必要がある。 [原文](https://claude.com/changelog/auto-mode-changes-february-16)\n- **12/18 Claude Code 用セルフホスト Agent Proxy がベータ公開** — セルフホストランナー上のセッションが、サービスの認証情報を渡さずに社内 API やツールを使える。 [原文](https://claude.com/changelog/proxy-for-self-hosted-claude-code)\n- **12/18 ブラウザタスク用の保存済みログイン** — 一度ログインを保存すると、以後 Claude のクラウドブラウザがそのサイトに自動でサインインできる。 [原文](https://claude.com/changelog/saved-logins-for-browser-tasks)\n- **12/18 PIN と API キーを安全なフォームで入力** — ブラウザタスク中、チャットではなく専用の安全なフォームで入力できる。 [原文](https://claude.com/changelog/secure-form-pins-and-api-keys)\n- **12/18 Team プランで認証コードの検索** — ブラウザタスク中に二段階認証コードを Claude が探し、OK を出すと入力する。 [原文](https://claude.com/changelog/claude-finds-verification-codes)\n- **12/18 Project tags が一般提供** — 対象の Enterprise 組織で、プロジェクト・チャット・セッションに組織のコードでタグ付けし、タグ別に支出を確認できる。 [原文](https://claude.com/changelog/project-tags-is-now-generally-available)\n- **12/17 Claude Sheets が一般提供** — トラッカーや予算、財務モデルを依頼すると、チームと Claude が共同編集できるシートが作られる。 [原文](https://claude.com/changelog/claude-sheets-is-generally-available)\n- **12/17 Claude Whiteboards が一般提供** — チームが共有ボード上で Claude とブレインストーミングできる。 [原文](https://claude.com/changelog/claude-whiteboards-is-now-generally-available)\n- **12/17 Claude Motion が一般提供** — Team/Enterprise で、グラフ・テキスト・図形・画像をアニメーション化し、文言・数値・タイミングを後から変更できる。 [原文](https://claude.com/changelog/claude-motion-is-now-generally-available)\n- **12/17 Claude Data の certified queries と live sharing が一般提供** — ベータが外れた。 [原文](https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga)\n- **12/17 Smart Reports MCP がベータ公開** — Enterprise 管理者がチャットで自組織の Claude 利用状況を尋ねられる。 [原文](https://claude.com/changelog/smart-reports-mcp)\n- **12/17 プラットフォーム向け Enterprise Frontier Safeguards(ゼロデータ保持)ベータ** — Claude 上で製品を作る企業が、対象顧客にゼロデータ保持を提供できる。 [原文](https://claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta)\n- **12/17 Quick write でディクテーション** — macOS/Windows/Linux(X11) の他アプリで音声入力し、カーソル位置に文字が入る(ベータ展開中)。 [原文](https://claude.com/changelog/dictate-with-quick-write)\n- **12/17 Claude が会話を声に出して翻訳** — ライブ翻訳(ベータ)。1台のスマホを共有し、双方の言語を声で翻訳する。 [原文](https://claude.com/changelog/claude-translates-face-to-face-conversations)\n- **12/17 Claude for Government で利用量・推定支出ビュー** — 組織オーナーが利用量と推定支出を確認でき、Analytics API でも取得可能(ベータ)。 [原文](https://claude.com/changelog/government-usage-and-spend-views)\n- **12/17 音声・ディクテーションの対応言語を追加** — 全プランでベータ。 [原文](https://claude.com/changelog/more-voice-and-dictation-languages)\n- **12/16 Claude アカウントでプラグインにサインイン** — 対応プラグインへ Claude アカウントでサインアップ/サインインできる(ベータ)。 [原文](https://claude.com/changelog/sign-in-with-claude-is-now-available)\n- **12/16 Claude Platform の OpenTelemetry が一般提供** — 既存の可観測性基盤で Claude へのリクエストをトレースできる。 [原文](https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available)\n- **12/16 複数の Google アカウントを接続** — Gmail・カレンダー・Drive を複数アカウント分つなぎ、1つのチャットで横断検索できる。 [原文](https://claude.com/changelog/connect-multiple-google-accounts)\n- **12/16 Claude API の Rust SDK が公開ベータ** — 型付きのリクエスト/レスポンスで Rust から利用できる。 [原文](https://claude.com/changelog/rust-sdk-for-claude-api)\n- **12/16 Claude for PowerPoint がスライドを並列生成** — 複数枚を同時に作り、デッキ全体が早く返ってくる。 [原文](https://claude.com/changelog/claude-for-powerpoint-parallel-slides)\n- **12/16 セキュリティセンターが Microsoft 365 版 Claude に対応** — Excel・Word・PowerPoint・Outlook 版のセキュリティ設定を管理者が確認できる。 [原文](https://claude.com/changelog/security-center-covers-microsoft-365)\n- **12/16 MCP トンネルが Enterprise で一般提供** — 社内ネットワーク内の MCP サーバーへ Claude を接続できる。 [原文](https://claude.com/changelog/mcp-tunnels-is-generally-available)\n- **12/16 Claude for Word が修正履歴を一覧表示** — 相手方のマークアップへの編集を追跡変更として一か所にまとめ、個別に承諾/却下できる。 [原文](https://claude.com/changelog/claude-for-word-redlining)\n- **12/16 マネージド MCP サーバーでファイル送受信** — Claude Desktop 3P で、HTTP の MCP サーバーへファイルを送り、返ってきたファイルを保存できる。 [原文](https://claude.com/changelog/desktop-3p-mcp-file-transfers)\n- **12/15 Desktop 3P で Design と Slides が一般提供** — デザインとスライド作成が使える。 [原文](https://claude.com/changelog/design-and-slides-desktop-3p-generally-available)\n- **12/15 Claude Code で音声会話** — web とデスクトップで音声会話が可能(Pro/Max/Ultra/Team、ベータ)。 [原文](https://claude.com/changelog/voice-conversations-in-claude-code)\n- **12/14 Claude Docs のリンクがアカウント無しで開ける** — 新しく共有する Docs の多くが、Claude アカウントのない人にも開ける。 [原文](https://claude.com/changelog/claude-docs-links-open-without-an-account)\n\n取得できなかった物: Claude Code のリリース情報(GitHub API と Atom フィードが 403 で取得不可。版の更新は今回なし扱い)\n\n## 注目論文 TOP 10\n\n### 1. AASIST4: 基盤モデル・データ・ベンチマークにわたる音声ディープフェイク検出の大規模研究 | 👍334 | https://arxiv.org/abs/2612.23279\n- 🎯背景: 音声ディープフェイク検出器は自前のベンチマークでは良好でも、新しい生成器・言語・回線の音声では性能が崩れる。\n- 🔧手法: W2V-BERT 2.0 のフロントエンドと、より深く大型化した AASIST グラフのバックエンド。42 コーパス・40 以上の言語・2.6 万時間で学習。\n- 📊結果: 15 の公開ベンチマークで統合 EER 4.05%(公開済みの最良検出器は 16.3%)。20 のテストセット中 16 で最良。80 以上のモデルを調べ、フロントエンドが最重要で、差の主因は構造でなく学習データだと示した。\n- 💡意義: 76 システム・34 データセットのオープンなリーダーボード(Speech Anti-Spoofing Arena)と新ベンチマーク 3 種を、モデルやコードとともに公開した。\n- ⚠️限界: 未知の生成器ファミリー、敵対的フィルタリング、ユニット選択方式、商用音声は依然として難しい。\n\n### 2. ARC-AGI-3D: 3D シミュレーション環境で抽象的な目標からタスクを実行するベンチマーク | 👍69 | https://arxiv.org/abs/2612.28817\n- 🎯背景: エージェントが視覚的な操作だけで、抽象的な目標から 3D 環境のタスクを実行できるかは十分に測られていない。\n- 🔧手法: 12 シーン・5 領域・48 タスクを、指示の抽象度とロボット制御の 2 軸で評価する物理ベースのベンチマーク(96 変種)。\n- 📊結果: 高レベル評価で最良のエージェントは独立変種の 45.8%(44/96)を解いたが、人間は 88.1%。緊急事態への対応はほぼ解けない(4/240)。\n- 💡意義: ルール発見・計画・記憶・緊急対応を切り分けて測れ、視覚探索で抽象指示の差が縮まる一方、実行段階での損失が残ることが分かった。\n- ⚠️限界: ネイティブ制御トラックは特権状態での再生確認にとどまり、自律的な視覚運動の評価は未着手。\n\n### 3. ESPA: 一般消費者向け端末で兆パラメータ級モデルを動かす効率的で安全な個人アシスタント | 👍61 | https://arxiv.org/abs/2612.29160\n- 🎯背景: クラウド推論はプライバシーの懸念があり、フロンティア級モデルをノート PC やスマホで動かすのは難しい。\n- 🔧手法: 入力トークンの分割と重みのメモリ階層全体への配置。階層的エキスパートキャッシュ(LUMI)、Log-Structured Context、検索を 1 回にまとめる FusedSearch を組み合わせ、サンドボックスでアクセスを制御。\n- 📊結果: 24GB GPU のノート PC で 1.6T パラメータ、12GB のスマホで 748B パラメータのモデルを実行(従来比 2.1 倍・16 倍の規模)。oMLX 比で最大 15 倍高速なデコード、追加質問の初回トークン時間は 3 秒から 0.1 秒未満に。\n- 💡意義: 大規模な個人 AI を、データの管理権をユーザーに残したまま端末内で動かせることを示した。\n- ⚠️限界: 概要からは、実機での長時間運用や品質の劣化の有無までは読み取れない。\n\n### 4. WorldAtlas: 世界生成のための統一的な大規模ベンチマーク | 👍56 | https://arxiv.org/abs/2612.29238\n- 🎯背景: 動画生成・3D/4D 生成・インタラクティブ世界モデルは評価基準がばらばらで、見た目の質が一貫した世界を意味するのか不明。\n- 🔧手法: 5,000 の仕様と共通の次状態プロトコルで、全出力を動画として比較。品質・時空間の一貫性・物理的妥当性・制御性、長期の再訪問テストを測る。\n- 📊結果: 44 モデル/変種・113 回の評価で、見た目の忠実度と世界の一貫性の間に緊張関係があった。30 秒と 60 秒の両方を測った 19 モデルのうち、18 で行動の厳密な正確さが低下。\n- 💡意義: パラダイムをまたいだ能力レベルの比較ができ、既存指標の弁別力や人間の判断との一致も監査した。\n- ⚠️限界: 非対応の制御は記録されるのみで、モデルごとの条件差は残る。\n\n### 5. COOK-E: 単独作業を超え、長期的な調理タスクでの人間とロボットの協働へ | 👍47 | https://arxiv.org/abs/2612.27404\n- 🎯背景: 既存ベンチマークは人間がいない環境や台本どおりの相手が前提で、推論の遅延も無視しており、実際の協働能力が不明。\n- 🔧手法: 5 つの長期キッチンタスクと、VLM と状態エンジンを組み合わせた適応型の人間パートナー。完了度・チーム効率・人間の負担などを測る。\n- 📊結果: 汎用エージェントと VLA モデルを評価した結果、シミュレーションでも実機でも、人間とロボットのチームは人間単独より平均して成績が悪かった。\n- 💡意義: 失敗は単一の弱点でなく、不正確な操作・計画不足・高い推論遅延が重なって共有作業空間を妨げることが原因だと分かった。\n- ⚠️限界: 適応型パートナーは VLM ベースの模擬で、実際の人間の多様性を完全には再現しない可能性がある。\n\n### 6. Recurva: 入れ子ループによる明示的な再帰的自己改善 | 👍46 | https://arxiv.org/abs/2612.29132\n- 🎯背景: 再帰的自己改善では、タスク性能の向上と改善機構自体の向上が区別できず、評価の漏れも見えにくい。\n- 🔧手法: 内側の改善ループを外側が最適化する入れ子プロトコル。手法に見えるフィードバックと封印した保留評価を分離し、資源会計・不変スナップショット・イベントログを備える。\n- 📊結果: 事例の Harness^2 は CyberGym の再現率を 28.47% から 42.87% に改善したが、Harvey LAB では有意な改善なし。内側ループの更新は見えているフィードバックに過学習していた。\n- 💡意義: 再帰的自己改善を、診断できる明示的な実験として扱えるようにした。オープンソース化予定。\n- ⚠️限界: 客観的なオンライン・フィードバックがなく、ベースラインの余地が小さい課題では効果が出なかった。\n\n### 7. PEAR-Go: ロボットを効率よく使うことを学習する | 👍40 | https://arxiv.org/abs/2612.29072\n- 🎯背景: 二値の成功報酬による強化学習は、惜しい失敗と無進展を区別できず、短い推論と長い推論の成功も区別できないため高コスト。\n- 🔧手法: デモを短く検証可能なタスクに分ける Atomic-Task Training、考えすぎだけを割り引く Thinking Allowance Reward、完了済みサブタスクの推論と画像を捨てる Action-aware Context Dropping。\n- 📊結果: LIBERO で学習コスト 80% 超減、推論トークンコスト 78% 減、成功率 73.4% → 76.5%。ゼロショットの RoboLab では推論トークン 80% 減、成功率 20.4% → 26.8%。\n- 💡意義: コストを大きく削りつつ成功率も上げた。\n- ⚠️限界: RoboLab の成功率はなお 26.8% と低い。\n\n### 8. SubtleLens: 対話中の非言語的な変化を捉える、ハーネスを進化させるエージェント型行動知覚 | 👍38 | https://arxiv.org/abs/2612.29005\n- 🎯背景: 従来は行動を固定ラベルの分類や一般的な動画 QA として扱い、二者間のやり取りの文脈を捉えていない。\n- 🔧手法: 二者対話動画の抽出・問い合わせエンジン DyadKit と、制御されたテストベッド SubtleLens。エディタが簡潔な指針と Python ツールを共進化させる。\n- 📊結果: ガイドなしのエージェントは人間よりエージェント同士で一致し、人間が見つけた変化の多くを見逃した。1 つのモデルで進化させたハーネスは、他のモデル群にもゼロショットで移った。\n- 💡意義: 進化したワークフローは検出器の利用と視覚バッチ処理を統合した。\n- ⚠️限界: 広い範囲の変化の発見と、少ない予算での重要度の順位付けは未解決。\n\n### 9. AutoCV-Bench: フロンティアモデルはコンピュータビジョンの問題を自律的に解けるか | 👍38 | https://arxiv.org/abs/2612.29408\n- 🎯背景: フロンティアモデルの直接の視覚推論は精度が要る課題で不安定でコストも高いため、予測器でなくビジョンシステムの開発者として使う。\n- 🔧手法: 6 領域・46 の応用レベルの問題。人間の専門家の基準と計算予算つきで、単独の CV エージェントと、固定のコーディングエージェントを導く CV エキスパートの 2 設定で評価。\n- 📊結果: フロンティアモデルはコーディングエージェントのベースラインを上回り、平均で人間の基準に達した。単独設定は Claude Fable 5.2、エキスパート設定は Gemini 4 Neon が最良で、委任はトークンコスト 59% 減でスコアを 68.9 から 69.5 に上げた。\n- 💡意義: 専用ビジョンモデルの代替でなく、より良いものを自律的に作る役割が見えた。\n- ⚠️限界: 隠れた分布シフト、ノイズのあるラベル、学習済み複数モデルのパイプラインは難しい。\n\n### 10. RoboForcing: 身体をまたぐストリーミング型の行動条件付き世界モデル | 👍21 | https://arxiv.org/abs/2612.28590\n- 🎯背景: 行動空間やカメラ構成の違いから、多様な物理インタラクションを 1 つの世界モデルで学ぶのは難しい。\n- 🔧手法: 人間とロボットの行動を 2D 軌道に統一し、30B(有効 2.9B)の MoE 拡散トランスフォーマーを 7,227 時間の動画で学習。ブロック因果学習と一貫性蒸留でストリーミング生成。\n- 📊結果: 99 件の保留ケースで、蒸留した 4 ステップ生成器が 40 ステップの教師を PSNR 中央値で 0.45 dB 上回った。一人称の人間動画ベンチマークでは、手のキーポイント誤差の中央値を Cosmos3 Nano と Super に対し 67.4%、69.4% 削減。\n- 💡意義: 人間とロボットの動画を共同で学習し、効率的な生成と行動の制御性を両立した。\n- ⚠️限界: 評価は主に動画予測と一人称の人間動画の制御性で、下流の方策学習での効果は概要では示されていない。\n\n",
+  "fetched_at": "2026-12-18T22:04:35.248464+00:00",
+  "papers": [
+    {
+      "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+      "upvotes": 334,
+      "id": "2612.23279",
+      "abstract": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech "
+    },
+    {
+      "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "upvotes": 69,
+      "id": "2612.28817",
+      "abstract": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks ("
+    },
+    {
+      "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+      "upvotes": 61,
+      "id": "2612.29160",
+      "abstract": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the "
+    },
+    {
+      "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+      "upvotes": 56,
+      "id": "2612.29238",
+      "abstract": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control. Y"
+    },
+    {
+      "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+      "upvotes": 47,
+      "id": "2612.27404",
+      "abstract": "Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and la"
+    },
+    {
+      "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+      "upvotes": 46,
+      "id": "2612.29132",
+      "abstract": "Recursive self-improvement (RSI) promises AI systems that strengthen not only their task performance, but also the mechanism that produces subsequent improvements. In practice, however, this recursive"
+    },
+    {
+      "title": "PEAR-Go: Learning to Use Robots Efficiently",
+      "upvotes": 40,
+      "id": "2612.29072",
+      "abstract": "Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost. We trace this cost to two limitat"
+    },
+    {
+      "title": "Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction",
+      "upvotes": 38,
+      "id": "2612.29005",
+      "abstract": "In face-to-face conversation, unspoken meaning often surfaces through fleeting nonverbal shifts: brief visual or vocal departures from personal baselines in dyadic context. Prior paradigms treat behav"
+    },
+    {
+      "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+      "upvotes": 38,
+      "id": "2612.29408",
+      "abstract": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study auton"
+    },
+    {
+      "title": "RoboForcing: Streaming Action-Conditioned World Models across Embodiments",
+      "upvotes": 21,
+      "id": "2612.28590",
+      "abstract": "Action-conditioned video world models offer a promising approach to simulating physical interactions for embodied AI. To support applications such as policy learning, evaluation, and planning, these m"
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": [
+    {
+      "slug": "proxy-for-self-hosted-claude-code",
+      "url": "https://claude.com/changelog/proxy-for-self-hosted-claude-code",
+      "title": "The self-hosted Agent Proxy for Claude Code is now available in beta",
+      "date": "2026-12-18",
+      "attention": false,
+      "summary": "The self-hosted Agent Proxy for Claude Code is now in beta, and it lets sessions on your self-hosted runners use your internal APIs and tools without being given your services' credentials."
+    },
+    {
+      "slug": "saved-logins-for-browser-tasks",
+      "url": "https://claude.com/changelog/saved-logins-for-browser-tasks",
+      "title": "Saved logins for Claude's browser tasks",
+      "date": "2026-12-18",
+      "attention": false,
+      "summary": "You can now save a login once, and on later visits Claude's cloud browser can sign in to that site for you."
+    },
+    {
+      "slug": "auto-mode-changes-february-16",
+      "url": "https://claude.com/changelog/auto-mode-changes-february-16",
+      "title": "Auto mode changes on February 16, 2027",
+      "date": "2026-12-18",
+      "attention": false,
+      "summary": "Update your Claude products and check any gateway you use before February 16, 2027, to keep using auto mode."
+    },
+    {
+      "slug": "secure-form-pins-and-api-keys",
+      "url": "https://claude.com/changelog/secure-form-pins-and-api-keys",
+      "title": "You can now enter PINs and API keys in a secure form",
+      "date": "2026-12-18",
+      "attention": false,
+      "summary": "During a browser task, you can now enter PINs and API keys in a secure form instead of the chat."
+    },
+    {
+      "slug": "claude-finds-verification-codes",
+      "url": "https://claude.com/changelog/claude-finds-verification-codes",
+      "title": "Have Claude find verification codes on Team plans",
+      "date": "2026-12-18",
+      "attention": false,
+      "summary": "On Team plans, Claude can now find a two-step verification code during a browser task and fill it once you give your OK."
+    },
+    {
+      "slug": "project-tags-is-now-generally-available",
+      "url": "https://claude.com/changelog/project-tags-is-now-generally-available",
+      "title": "Project tags is now generally available",
+      "date": "2026-12-18",
+      "attention": false,
+      "summary": "Project tags is now generally available for eligible Claude Enterprise organizations, so you can tag projects, chats, and sessions with codes your organization already uses and see most of their spend by tag."
+    },
+    {
+      "slug": "claude-sheets-is-generally-available",
+      "url": "https://claude.com/changelog/claude-sheets-is-generally-available",
+      "title": "Claude Sheets is now generally available",
+      "date": "2026-12-17",
+      "attention": false,
+      "summary": "Ask for a tracker, budget, or financial model, and Claude builds a working sheet that you, your team, and Claude can edit together."
+    },
+    {
+      "slug": "claude-whiteboards-is-now-generally-available",
+      "url": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available",
+      "title": "Claude Whiteboards is now generally available",
+      "date": "2026-12-17",
+      "attention": false,
+      "summary": "Claude Whiteboards, where your team brainstorms with Claude on a shared board, is now generally available."
+    },
+    {
+      "slug": "claude-motion-is-now-generally-available",
+      "url": "https://claude.com/changelog/claude-motion-is-now-generally-available",
+      "title": "Claude Motion is now generally available",
+      "date": "2026-12-17",
+      "attention": false,
+      "summary": "Claude Motion is now generally available on Team and Enterprise plans: animate your charts, text, shapes, and images, then change any word, number, or timing."
+    },
+    {
+      "slug": "claude-data-certified-queries-live-sharing-ga",
+      "url": "https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga",
+      "title": "Claude Data certified queries and live sharing now generally available",
+      "date": "2026-12-17",
+      "attention": false,
+      "summary": "Certified queries and live sharing in Claude Data are now out of beta."
+    },
+    {
+      "slug": "smart-reports-mcp",
+      "url": "https://claude.com/changelog/smart-reports-mcp",
+      "title": "Smart Reports MCP is now available in beta",
+      "date": "2026-12-17",
+      "attention": false,
+      "summary": "Smart Reports MCP lets Claude Enterprise admins ask Claude in a chat how their organization uses Claude."
+    },
+    {
+      "slug": "enterprise-frontier-safeguards-for-platforms-beta",
+      "url": "https://claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta",
+      "title": "Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers",
+      "date": "2026-12-17",
+      "attention": false,
+      "summary": "Companies building products on Claude can now offer their eligible customers zero data retention with Enterprise Frontier Safeguards, now in beta."
+    },
+    {
+      "slug": "dictate-with-quick-write",
+      "url": "https://claude.com/changelog/dictate-with-quick-write",
+      "title": "Dictate with quick write",
+      "date": "2026-12-17",
+      "attention": false,
+      "summary": "Quick write, now rolling out in beta, lets you dictate with Claude in other apps on macOS, Windows, and Linux (X11), and what you say is typed where your cursor is."
+    },
+    {
+      "slug": "claude-translates-face-to-face-conversations",
+      "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+      "title": "Claude can now translate conversations out loud",
+      "date": "2026-12-17",
+      "attention": false,
+      "summary": "With live translation, now in beta, you and someone who speaks another language can share one phone, and Claude translates out loud for both of you."
+    },
+    {
+      "slug": "government-usage-and-spend-views",
+      "url": "https://claude.com/changelog/government-usage-and-spend-views",
+      "title": "Usage and estimated spend views are now available in Claude for Government",
+      "date": "2026-12-17",
+      "attention": false,
+      "summary": "Organization Owners in Claude for Government can now see usage and estimated spend, and pull the same figures through the Analytics API, both in beta."
+    },
+    {
+      "slug": "more-voice-and-dictation-languages",
+      "url": "https://claude.com/changelog/more-voice-and-dictation-languages",
+      "title": "More voice and dictation languages",
+      "date": "2026-12-17",
+      "attention": false,
+      "summary": "Voice mode and dictation now work in more languages, in beta on all plans."
+    },
+    {
+      "slug": "sign-in-with-claude-is-now-available",
+      "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available",
+      "title": "Sign in to plugins with your Claude account",
+      "date": "2026-12-16",
+      "attention": false,
+      "summary": "Now in beta: sign up for or sign in to supported plugins with your Claude account, so you have one less login to manage."
+    },
+    {
+      "slug": "opentelemetry-for-claude-platform-is-generally-available",
+      "url": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
+      "title": "OpenTelemetry for the Claude Platform is generally available",
+      "date": "2026-12-16",
+      "attention": false,
+      "summary": "OpenTelemetry for the Claude Platform is now generally available, so you can trace Claude requests in the observability platform you already use."
+    },
+    {
+      "slug": "connect-multiple-google-accounts",
+      "url": "https://claude.com/changelog/connect-multiple-google-accounts",
+      "title": "Connect multiple Google accounts",
+      "date": "2026-12-16",
+      "attention": false,
+      "summary": "You can now connect more than one Gmail, Google Calendar, or Google Drive account, so you can search all your inboxes or find a time that works across your calendars in a single chat."
+    },
+    {
+      "slug": "rust-sdk-for-claude-api",
+      "url": "https://claude.com/changelog/rust-sdk-for-claude-api",
+      "title": "Rust SDK for the Claude API is now available",
+      "date": "2026-12-16",
+      "attention": false,
+      "summary": "The Rust SDK for the Claude API is now available in public beta, so you can build with Claude in Rust using typed requests and responses."
+    },
+    {
+      "slug": "claude-for-powerpoint-parallel-slides",
+      "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides",
+      "title": "Claude for PowerPoint now builds slides in parallel",
+      "date": "2026-12-16",
+      "attention": false,
+      "summary": "Claude for PowerPoint now builds several slides at once, so you can get a full deck back sooner."
+    },
+    {
+      "slug": "security-center-covers-microsoft-365",
+      "url": "https://claude.com/changelog/security-center-covers-microsoft-365",
+      "title": "Security center now covers Claude for Microsoft 365",
+      "date": "2026-12-16",
+      "attention": false,
+      "summary": "Claude Enterprise admins can now review the security controls for Claude in Excel, Word, PowerPoint, and Outlook in the security center."
+    },
+    {
+      "slug": "mcp-tunnels-is-generally-available",
+      "url": "https://claude.com/changelog/mcp-tunnels-is-generally-available",
+      "title": "MCP tunnels are now generally available on Claude Enterprise",
+      "date": "2026-12-16",
+      "attention": false,
+      "summary": "Connect Claude to MCP servers inside your private network with MCP tunnels, now generally available on Claude Enterprise."
+    },
+    {
+      "slug": "claude-for-word-redlining",
+      "url": "https://claude.com/changelog/claude-for-word-redlining",
+      "title": "Claude for Word now lists its redlines in one place",
+      "date": "2026-12-16",
+      "attention": false,
+      "summary": "Claude for Word now lists its edits to a counterparty's markup as tracked changes in one place, so you can accept or reject each one."
+    },
+    {
+      "slug": "desktop-3p-mcp-file-transfers",
+      "url": "https://claude.com/changelog/desktop-3p-mcp-file-transfers",
+      "title": "You can now send and save files with managed MCP servers",
+      "date": "2026-12-16",
+      "attention": false,
+      "summary": "In Claude Desktop on third-party (3P), you can now send files to the HTTP servers among your managed Model Context Protocol (MCP) servers and save the files they return."
+    },
+    {
+      "slug": "web-search-on-by-default",
+      "url": "https://claude.com/changelog/web-search-on-by-default",
+      "title": "Web search turns on by default",
+      "date": "2026-12-16",
+      "attention": true,
+      "summary": "On January 15, 2027, web search turns on for existing Enterprise organizations that haven't saved a setting for it."
+    },
+    {
+      "slug": "design-and-slides-desktop-3p-generally-available",
+      "url": "https://claude.com/changelog/design-and-slides-desktop-3p-generally-available",
+      "title": "Design and Slides are now generally available in Claude Desktop on 3P",
+      "date": "2026-12-15",
+      "attention": false,
+      "summary": "Design and Slides, for making designs and slide decks with Claude, are now generally available in Claude Desktop on third-party (3P)."
+    },
+    {
+      "slug": "voice-conversations-in-claude-code",
+      "url": "https://claude.com/changelog/voice-conversations-in-claude-code",
+      "title": "Voice conversations in Claude Code",
+      "date": "2026-12-15",
+      "attention": false,
+      "summary": "You can now have a voice conversation with Claude in Claude Code on web and desktop, in beta on Pro, Max, Ultra, and Team plans."
+    },
+    {
+      "slug": "claude-docs-links-open-without-an-account",
+      "url": "https://claude.com/changelog/claude-docs-links-open-without-an-account",
+      "title": "Claude Docs links can now open without an account",
+      "date": "2026-12-14",
+      "attention": false,
+      "summary": "Most new Claude Docs you share by link can now open for people who don't have a Claude account."
+    }
+  ]
+}
