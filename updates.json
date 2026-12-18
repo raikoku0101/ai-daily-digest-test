@@ -1,63 +1,7 @@
 {
   "cc_updates": [],
-  "claude_changelog": [
-    {
-      "slug": "claude-profiles-on-max-plans",
-      "url": "https://claude.com/changelog/claude-profiles-on-max-plans",
-      "title": "Claude profiles now available on Max plans",
-      "date": "2026-12-15",
-      "attention": false,
-      "summary": "Claude profiles and usernames, in beta, now come with Max plans as well as Ultra, so Max subscribers can set up their own profile."
-    },
-    {
-      "slug": "buddy-is-now-available-in-claude-code",
-      "url": "https://claude.com/changelog/buddy-is-now-available-in-claude-code",
-      "title": "/buddy is back",
-      "date": "2026-12-15",
-      "attention": false,
-      "summary": "Now hatching on Pro, Max, and Ultra accounts through Jan 3."
-    },
-    {
-      "slug": "salesforce-in-claude-is-generally-available",
-      "url": "https://claude.com/changelog/salesforce-in-claude-is-generally-available",
-      "title": "Salesforce in Claude is now generally available",
-      "date": "2026-12-15",
-      "attention": false,
-      "summary": "Salesforce in Claude is now generally available on Team and Enterprise plans, with new skills for Marketing, Revenue Cloud, and B2B Commerce."
-    },
-    {
-      "slug": "ssh-sessions-in-claude-desktop-are-generally-available",
-      "url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available",
-      "title": "SSH sessions in Claude Desktop are now generally available",
-      "date": "2026-12-15",
-      "attention": false,
-      "summary": "SSH sessions in Claude Desktop's Code tab are now generally available, so you can run Claude Code on a remote machine you manage."
-    },
-    {
-      "slug": "mcp-event-subscriptions-in-claude-code",
-      "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
-      "title": "MCP events are now in beta in Claude Code",
-      "date": "2026-12-15",
-      "attention": false,
-      "summary": "We’re testing a way for Claude Code to react to events from MCP servers, and we’d like your feedback."
-    },
-    {
-      "slug": "claude-design-built-into-claude",
-      "url": "https://claude.com/changelog/claude-design-built-into-claude",
-      "title": "Claude Design is now built into Claude",
-      "date": "2026-12-14",
-      "attention": false,
-      "summary": "You can now go from an idea to a design in the same Claude conversation, so we closed the separate site at claude.ai/design on December 14, 2026."
-    }
-  ],
-  "changelog_done_slugs": [
-    "claude-profiles-on-max-plans",
-    "buddy-is-now-available-in-claude-code",
-    "salesforce-in-claude-is-generally-available",
-    "ssh-sessions-in-claude-desktop-are-generally-available",
-    "mcp-event-subscriptions-in-claude-code",
-    "claude-design-built-into-claude"
-  ],
+  "claude_changelog": [],
+  "changelog_done_slugs": [],
   "errors": [
     "claude-code releases API: HTTP Error 403: Forbidden(Atom フィードで代用)",
     "claude-code releases: HTTP Error 403: Forbidden"
