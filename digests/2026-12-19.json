@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-19",
+  "content": "# AI Daily Digest — 2026-12-19\n\n## 今日のハイライト\n- **要確認: MCP サーバー由来のスキルが一般提供に**: Pro・Max・Ultra で既定オンになるため、利用中の MCP サーバーが配るスキルが自動で有効になる点を確認したい。\n- **コネクタ経由のファイル転送が一般提供**: 連携アプリへの送信・保存を Claude に頼めるようになり、作業の受け渡しが楽になる。\n- **MCP ツールの画像を Messages API で認識(ベータ)**: ツールが返した画像を実物のまま扱え、画像を返す MCP ツールの活用が広がる。\n\n## Claude Code / Anthropic アップデート\n\n### Claude 製品の更新(claude.com/changelog)\n- **要確認 12/18 MCP サーバー由来のスキルが一般提供に** — MCP サーバーがツールと一緒に配信するスキルが一般提供になり、Pro・Max・Ultra プランでは既定でオンになる。 [原文](https://claude.com/changelog/skills-from-mcp-servers-are-generally-available)\n- **12/18 Personal Finance にプライバシーモード** — ベータの Personal Finance を、周囲に残高を見せずに開ける。 [原文](https://claude.com/changelog/personal-finance-privacy-mode)\n- **12/18 コネクタでファイル転送が一般提供に** — Claude に頼んで、対応する連携アプリへファイルを送ったり、アプリからファイルを保存したりできる。 [原文](https://claude.com/changelog/files-now-work-with-connectors)\n- **12/18 MCP コネクタ経由の画像を Claude が認識** — Messages API(ベータ)で、リモート MCP サーバーのツールが画像を返すと、文字列ではなく実際の画像を Claude が受け取る。 [原文](https://claude.com/changelog/mcp-tool-images-on-the-messages-api)\n\n取得できなかった物: Claude Code のリリース情報(GitHub API/Atom が 403 で拒否)\n\n## 注目論文 TOP 10\n\nこの日は HuggingFace Daily Papers に掲載された論文がありませんでした(土曜で配信なし)。\n",
+  "fetched_at": "2026-12-19T22:03:30.180649+00:00",
+  "papers": [],
+  "cc_updates": [],
+  "claude_changelog": [
+    {
+      "slug": "personal-finance-privacy-mode",
+      "url": "https://claude.com/changelog/personal-finance-privacy-mode",
+      "title": "Privacy mode for Personal Finance is now available",
+      "date": "2026-12-18",
+      "attention": false,
+      "summary": "You can now open Personal Finance, in beta, without showing your balances to everyone nearby."
+    },
+    {
+      "slug": "files-now-work-with-connectors",
+      "url": "https://claude.com/changelog/files-now-work-with-connectors",
+      "title": "Transfer files with connectors",
+      "date": "2026-12-18",
+      "attention": false,
+      "summary": "Now generally available, you can ask Claude to send your files to supported connected apps and save files from those apps."
+    },
+    {
+      "slug": "mcp-tool-images-on-the-messages-api",
+      "url": "https://claude.com/changelog/mcp-tool-images-on-the-messages-api",
+      "title": "Claude can now see images returned through the MCP connector",
+      "date": "2026-12-18",
+      "attention": false,
+      "summary": "In beta on the Messages API, Claude now gets the actual image when a tool on a remote MCP server returns one, instead of a line of text."
+    },
+    {
+      "slug": "skills-from-mcp-servers-are-generally-available",
+      "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available",
+      "title": "Skills from MCP servers are now generally available",
+      "date": "2026-12-18",
+      "attention": true,
+      "summary": "Skills that MCP servers deliver alongside their tools are now generally available, on by default for Pro, Max, and Ultra plans."
+    }
+  ]
+}
