@@ -1,7 +1,18 @@
 {
   "cc_updates": [],
-  "claude_changelog": [],
-  "changelog_done_slugs": [],
+  "claude_changelog": [
+    {
+      "slug": "also-shipped-december-14-2026",
+      "url": "https://claude.com/changelog/also-shipped-december-14-2026",
+      "title": "Also shipped this week: December 14–18",
+      "date": "2026-12-19",
+      "attention": false,
+      "summary": "Developers can now use the keyboard to select text and open links in Claude Code's fullscreen mode and bring back older messages in VS Code, and admins can set up company sign-in for Claude Code through their LLM gateway."
+    }
+  ],
+  "changelog_done_slugs": [
+    "also-shipped-december-14-2026"
+  ],
   "errors": [
     "claude-code releases API: HTTP Error 403: Forbidden(Atom フィードで代用)",
     "claude-code releases: HTTP Error 403: Forbidden"
