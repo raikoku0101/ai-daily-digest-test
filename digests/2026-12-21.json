@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-21",
+  "content": "# AI Daily Digest — 2026-12-21\n\n## 今日のハイライト\n- **音声ディープフェイク検出の汎化 (AASIST4)**: 15 の公開ベンチマークでプール EER 4.05% と、最良の既存検出器(16.3%)を大きく下回りました。未知の生成器・言語での頑健性が実運用の鍵になるため重要です。\n- **自律エージェントの評価が広がる (FEAL / AutoCV-Bench / ARC-AGI-3D)**: 実験室・CV 開発・3D 環境で、エージェントが自律的に作業できるかを測るベンチマークが並びました。失敗に気づく能力の評価が焦点になっています。\n- **Claude Code の使い勝手更新**: フルスクリーンモードのキーボード操作、VS Code での過去メッセージの呼び出し、LLM ゲートウェイ経由の社内サインインが追加されました。なお Claude Code のリリース情報は今回 403 で取得できませんでした。\n\n\n## Claude Code / Anthropic アップデート\n\n### Claude Code\n- 今回は取得できませんでした(GitHub のリリース API・Atom フィードがともに 403)。前回の記録は据え置きのため、次回以降にまとめて拾います。\n\n### Claude 製品の更新(claude.com/changelog)\n- **12/19 今週のその他の更新(12/14〜18)** — Claude Code のフルスクリーンモードでキーボードによるテキスト選択とリンクを開く操作が可能になり、VS Code では過去のメッセージを呼び出せるようになりました。管理者は LLM ゲートウェイ経由で Claude Code の社内サインインを設定できます。 [原文](https://claude.com/changelog/also-shipped-december-14-2026)\n\n取得できなかった物: Claude Code のリリース情報(GitHub API / Atom フィードが 403)\n\n## 注目論文 TOP 10\n\n1. AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks | 👍97 | https://arxiv.org/abs/2612.23279\n   - 🎯背景: 自社ベンチマークでは解けて見える音声ディープフェイク検出器が、新しい生成器・言語・回線では性能が崩れる。\n   - 🔧手法: W2V-BERT 2.0 のフロントエンドと深く拡張した AASIST グラフ後段を、40 以上の言語・42 コーパス・2.6 万時間で学習。\n   - 📊結果: 公開 15 ベンチマークのプール EER は 4.05% で、全てで評価できた最良の公開検出器(16.3%)の約 1/4。\n   - 💡意義: 未知の生成器や言語へ汎化する検出器の現実的な基準点になる。\n   - ⚠️限界: 新しい生成器は今後も出続けるため、継続的な再評価が必要。\n\n2. ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments | 👍88 | https://arxiv.org/abs/2612.28817\n   - 🎯背景: 抽象的な目標から 3D 環境で視覚的に作業を実行する能力の評価が不足している。\n   - 🔧手法: 12 シーン・5 領域・48 タスクの物理ベースのベンチマーク。指示の抽象度と制御レベルの 2 軸で 96 の変種を用意。\n   - 📊結果: 要旨の範囲では各モデルの具体的な数値は未確認。\n   - 💡意義: ルール発見・計画・記憶・緊急対応をまとめて測れる。\n   - ⚠️限界: シミュレーション環境のため、実機への転移は別途検証が必要。\n\n3. ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices | 👍68 | https://arxiv.org/abs/2612.29160\n   - 🎯背景: クラウド推論はプライバシー懸念があり、ノート PC やスマホで最先端モデルを動かすのは難しい。\n   - 🔧手法: 入力トークンを分割し、モデルの重みをメモリ階層全体に分散。計算とメモリアクセスを共同最適化し、データ移動と計算を重ねる。\n   - 📊結果: 兆パラメータ級モデルを一般端末で動かすことを狙う。具体的な速度は要旨からは未確認。\n   - 💡意義: 個人向けアシスタントをローカルで安全に動かす道筋を示す。\n   - ⚠️限界: 実用的な速度・消費電力は端末構成に依存すると考えられる。\n\n4. WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence | 👍59 | https://arxiv.org/abs/2612.29238\n   - 🎯背景: 動画・3D/4D 生成・世界モデルは評価の課題や指標がばらばらで、世界としての一貫性が見えにくい。\n   - 🔧手法: 5,000 件の画像条件付き世界仕様、960 件の長さ別メモリ入力などを備えた統一ベンチマーク。\n   - 📊結果: 要旨の範囲では各モデルの具体的な数値は未確認。\n   - 💡意義: 視点・時間を超えた持続性や物理的な妥当性を共通の尺度で比較できる。\n   - ⚠️限界: ベンチマーク設計への依存があり、指標の妥当性は今後の検証が必要。\n\n5. FEAL: The First Exam for Agentic Laboratories | 👍53 | https://arxiv.org/abs/2612.25628\n   - 🎯背景: 実験装置を操作する AI エージェントは、測定の失敗に気づけないと誤った結果を報告しうる(例: 空の顕微鏡画像で細胞数 0 と報告)。\n   - 🔧手法: エージェントが自律的に実験を行う際の信頼性と安全性を測る試験 FEAL を導入。\n   - 📊結果: 要旨の範囲では具体的な数値は未確認。\n   - 💡意義: 自律ラボ向けエージェントの失敗検知能力を評価する出発点になる。\n   - ⚠️限界: 実際の実験室環境の多様さを網羅できるかは不明。\n\n6. Recurva: Explicit Recursive Self-Improvement via Nested Loops | 👍51 | https://arxiv.org/abs/2612.29132\n   - 🎯背景: 再帰的自己改善は、タスク性能の向上だけでは改善する仕組み自体が良くなったのか区別できず、効果の帰属や汎化の確認も難しい。\n   - 🔧手法: 入れ子ループにより RSI アルゴリズムを設計・実行・デバッグ・監査する基盤 Recurva を提案。\n   - 📊結果: 要旨の範囲では具体的な数値は未確認。\n   - 💡意義: 自己改善の効果を明示的に切り分けて検証できる。\n   - ⚠️限界: 基盤であり、改善手法そのものの優劣は別の評価が必要。\n\n7. PEAR-Go: Learning to Use Robots Efficiently | 👍49 | https://arxiv.org/abs/2612.29072\n   - 🎯背景: ロボット操作エージェントの強化学習で、成功/失敗だけの報酬ではおしい失敗と無進捗の失敗、短い推論と長い推論を区別できずコストが高い。\n   - 🔧手法: Atomic-Task Training などを組み合わせた効率的な後学習手法 PEAR-Go。\n   - 📊結果: 能力を高めつつ学習コストを大きく下げるとされる。具体的な数値は要旨からは未確認。\n   - 💡意義: 報酬設計の工夫でロボットエージェントの学習を安く回せる。\n   - ⚠️限界: 対象のロボットやタスクの範囲に依存する可能性がある。\n\n8. AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems? | 👍48 | https://arxiv.org/abs/2612.29408\n   - 🎯背景: 最先端モデルは意味理解に強いが、精密さが要る視覚推論は不安定でコストも高い。\n   - 🔧手法: モデルを予測器ではなく CV システムの開発者として使い、6 領域 46 問題(人間の専門家の基準解と計算予算つき)で評価。\n   - 📊結果: 4 つの最先端モデルを独立エージェントと専門家支援の形で評価。具体的な数値は要旨からは未確認。\n   - 💡意義: 自律的な CV エンジニアリング能力を測る指標になる。\n   - ⚠️限界: 問題数が 46 と限られる。\n\n9. Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction | 👍43 | https://arxiv.org/abs/2612.29005\n   - 🎯背景: 対面会話の言外の意味は一瞬の非言語的な変化に現れるが、従来はクリップ分類や汎用の動画 QA にとどまっていた。\n   - 🔧手法: 2 者間の動画を能動的に調べる枠組みを提案し、抽出・クエリ基盤 DyadKit と、ハーネス進化の試験環境 SubtleLens を構築。\n   - 📊結果: 要旨の範囲では具体的な数値は未確認。\n   - 💡意義: 非言語シグナルの観察をエージェント的な調査として扱う新しい見方。\n   - ⚠️限界: 対象が 2 者間の対話に限られる。\n\n10. StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching | 👍24 | https://arxiv.org/abs/2612.29130\n   - 🎯背景: ステレオ動画生成では、両眼で一致する面と片眼にしか見えない領域を両立させる必要がある。\n   - 🔧手法: 学習不要。サンプリング途中の深度が早い段階で安定する点を利用し、左視点の軌跡から深度誘導の潜在ワープで右視点を分岐させる。\n   - 📊結果: 凍結した text-to-video モデルをそのままステレオ生成器にできる。具体的な数値は要旨からは未確認。\n   - 💡意義: 追加学習なしで既存モデルを 3D 対応にできる。\n   - ⚠️限界: 深度推定の精度に依存する。\n\n",
+  "fetched_at": "2026-12-20T22:03:46.462918+00:00",
+  "papers": [
+    {
+      "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+      "upvotes": 97,
+      "id": "2612.23279",
+      "abstract": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech "
+    },
+    {
+      "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "upvotes": 88,
+      "id": "2612.28817",
+      "abstract": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks ("
+    },
+    {
+      "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+      "upvotes": 68,
+      "id": "2612.29160",
+      "abstract": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the "
+    },
+    {
+      "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+      "upvotes": 59,
+      "id": "2612.29238",
+      "abstract": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control. Y"
+    },
+    {
+      "title": "FEAL: The First Exam for Agentic Laboratories",
+      "upvotes": 53,
+      "id": "2612.25628",
+      "abstract": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to me"
+    },
+    {
+      "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+      "upvotes": 51,
+      "id": "2612.29132",
+      "abstract": "Recursive self-improvement (RSI) promises AI systems that strengthen not only their task performance, but also the mechanism that produces subsequent improvements. In practice, however, this recursive"
+    },
+    {
+      "title": "PEAR-Go: Learning to Use Robots Efficiently",
+      "upvotes": 49,
+      "id": "2612.29072",
+      "abstract": "Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost. We trace this cost to two limitat"
+    },
+    {
+      "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+      "upvotes": 48,
+      "id": "2612.29408",
+      "abstract": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study auton"
+    },
+    {
+      "title": "Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction",
+      "upvotes": 43,
+      "id": "2612.29005",
+      "abstract": "In face-to-face conversation, unspoken meaning often surfaces through fleeting nonverbal shifts: brief visual or vocal departures from personal baselines in dyadic context. Prior paradigms treat behav"
+    },
+    {
+      "title": "StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching",
+      "upvotes": 24,
+      "id": "2612.29130",
+      "abstract": "Stereoscopic video generation requires two views that agree on shared surfaces while coherently synthesizing regions visible to only one eye. We present StereoGraft, a training-free method that turns "
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": [
+    {
+      "slug": "also-shipped-december-14-2026",
+      "url": "https://claude.com/changelog/also-shipped-december-14-2026",
+      "title": "Also shipped this week: December 14–18",
+      "date": "2026-12-19",
+      "attention": false,
+      "summary": "Developers can now use the keyboard to select text and open links in Claude Code's fullscreen mode and bring back older messages in VS Code, and admins can set up company sign-in for Claude Code through their LLM gateway."
+    }
+  ]
+}
