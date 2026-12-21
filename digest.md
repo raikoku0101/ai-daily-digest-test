@@ -1,90 +1,95 @@
-# AI Daily Digest — 2026-12-21
+# AI Daily Digest — 2026-12-22
 
 ## 今日のハイライト
-- **音声ディープフェイク検出の汎化 (AASIST4)**: 15 の公開ベンチマークでプール EER 4.05% と、最良の既存検出器(16.3%)を大きく下回りました。未知の生成器・言語での頑健性が実運用の鍵になるため重要です。
-- **自律エージェントの評価が広がる (FEAL / AutoCV-Bench / ARC-AGI-3D)**: 実験室・CV 開発・3D 環境で、エージェントが自律的に作業できるかを測るベンチマークが並びました。失敗に気づく能力の評価が焦点になっています。
-- **Claude Code の使い勝手更新**: フルスクリーンモードのキーボード操作、VS Code での過去メッセージの呼び出し、LLM ゲートウェイ経由の社内サインインが追加されました。なお Claude Code のリリース情報は今回 403 で取得できませんでした。
-
+- **Claude Opus 5.6 / Sonnet 5.6 が登場**: 日常のコーディングや業務向けの新モデル。切り替え時は thinking 常時オン(Sonnet)や、thinking 要約のストリーム廃止など挙動の変更点を確認したい。
+- **要確認の変更が複数**: Opus 5.6 はデータ保持が既定で必須(ZDR 利用者は要確認)、Structured outputs はスキーマ一致が保証されなくなった。API 利用アプリは切り替え前の見直しが必要。
+- **エージェント評価が活発**: ARC-AGI-3D、FEAL、TwinEnv-Bench、PrimePCB など、エージェントの実環境での能力を測る論文が上位に並んだ。
 
 ## Claude Code / Anthropic アップデート
 
-### Claude Code
-- 今回は取得できませんでした(GitHub のリリース API・Atom フィードがともに 403)。前回の記録は据え置きのため、次回以降にまとめて拾います。
-
 ### Claude 製品の更新(claude.com/changelog)
-- **12/19 今週のその他の更新(12/14〜18)** — Claude Code のフルスクリーンモードでキーボードによるテキスト選択とリンクを開く操作が可能になり、VS Code では過去のメッセージを呼び出せるようになりました。管理者は LLM ゲートウェイ経由で Claude Code の社内サインインを設定できます。 [原文](https://claude.com/changelog/also-shipped-december-14-2026)
 
-取得できなかった物: Claude Code のリリース情報(GitHub API / Atom フィードが 403)
+- **要確認 12/21 Claude Opus 5.6 はデータ保持が既定で必須に** — ZDR(ゼロデータ保持)を利用中の場合、切り替える前に継続できる条件か確認が必要。 [原文](https://claude.com/changelog/claude-opus-5-6-data-retention)
+- **要確認 12/21 Opus 5.6 / Sonnet 5.6 で Structured outputs の仕様変更** — スキーマへの一致が保証されなくなったため、モデルを切り替える前にアプリ側の対応が必要。 [原文](https://claude.com/changelog/structured-outputs-v2)
+- **要確認 12/21 Opus 5.6 / Sonnet 5.6 で thinking の要約がストリームされなくなった** — 要約は 1 件ずつまとめて一度に届く。 [原文](https://claude.com/changelog/thinking-summaries-no-longer-stream)
+- **12/21 Claude Opus 5.6 と Sonnet 5.6 が登場** — 日常のコーディングや業務向けにより賢くなった新モデルが利用可能に。 [原文](https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6)
+- **12/21 Sonnet 5.6 は thinking が常時オン** — 事前の thinking を省略しているリクエストは、切り替え前に見直しが必要。 [原文](https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on)
+- **12/21 Opus 5.6 / Sonnet 5.6 の時間見積もりが改善** — 自分の作業にかかる時間をより現実的に見積もるようになった。 [原文](https://claude.com/changelog/better-time-estimates)
+- **12/21 Claude 3D Builds をベータ公開** — 作りたい物を説明すると、Claude が 3D モデルを設計し、改良・テスト・製作まで進められる。 [原文](https://claude.com/changelog/design-3d-parts-in-claude)
+- **12/21 Claude Duet でモデルと effort を選択可能に** — Pro / Max / Ultra プラン、および組織が許可する Team プランで選べる。 [原文](https://claude.com/changelog/choose-claude-duet-model-on-more-plans)
+- **12/21 Admin API で Claude Academy の受講状況を取得可能に** — 対象の Enterprise 組織は、メンバーの受講状況・ステータス・修了日を読み取れる。 [原文](https://claude.com/changelog/academy-enrollments-in-the-admin-api)
+
+取得できなかった物: Claude Code のリリース情報(GitHub API と Atom フィードがどちらも 403)
 
 ## 注目論文 TOP 10
 
-1. AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks | 👍97 | https://arxiv.org/abs/2612.23279
-   - 🎯背景: 自社ベンチマークでは解けて見える音声ディープフェイク検出器が、新しい生成器・言語・回線では性能が崩れる。
-   - 🔧手法: W2V-BERT 2.0 のフロントエンドと深く拡張した AASIST グラフ後段を、40 以上の言語・42 コーパス・2.6 万時間で学習。
-   - 📊結果: 公開 15 ベンチマークのプール EER は 4.05% で、全てで評価できた最良の公開検出器(16.3%)の約 1/4。
-   - 💡意義: 未知の生成器や言語へ汎化する検出器の現実的な基準点になる。
-   - ⚠️限界: 新しい生成器は今後も出続けるため、継続的な再評価が必要。
+1. **Demystifying Thinking With Images** | 👍132 | https://arxiv.org/abs/2612.12272
+🎯背景: 領域を特定し、切り出した画像を見て、後続の推論でその画像を参照する「Thinking With Images(TWI)」がマルチモーダル知能の標準的な部品になっている。
+🔧手法: TWI の仕組みを分解して調べる研究(取得できた要旨は冒頭のみ)。
+📊結果: 取得した要旨には記載なし。
+💡意義: TWI のどの要素が効いているかが分かれば、設計の指針になる。
+⚠️限界: 要旨が冒頭 200 文字のため詳細は原論文で要確認。
 
-2. ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments | 👍88 | https://arxiv.org/abs/2612.28817
-   - 🎯背景: 抽象的な目標から 3D 環境で視覚的に作業を実行する能力の評価が不足している。
-   - 🔧手法: 12 シーン・5 領域・48 タスクの物理ベースのベンチマーク。指示の抽象度と制御レベルの 2 軸で 96 の変種を用意。
-   - 📊結果: 要旨の範囲では各モデルの具体的な数値は未確認。
-   - 💡意義: ルール発見・計画・記憶・緊急対応をまとめて測れる。
-   - ⚠️限界: シミュレーション環境のため、実機への転移は別途検証が必要。
+2. **ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments** | 👍89 | https://arxiv.org/abs/2612.28817
+🎯背景: 抽象的な目標から、視覚的な操作を通じてタスクを実行できるかが問われている。
+🔧手法: 12 シーン・5 分野・48 タスクからなる物理ベースのベンチマークを提案。
+📊結果: 取得した要旨には記載なし。
+💡意義: 3D 環境でのエージェントの目標達成能力を測る物差しになる。
+⚠️限界: 評価結果は未確認。
 
-3. ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices | 👍68 | https://arxiv.org/abs/2612.29160
-   - 🎯背景: クラウド推論はプライバシー懸念があり、ノート PC やスマホで最先端モデルを動かすのは難しい。
-   - 🔧手法: 入力トークンを分割し、モデルの重みをメモリ階層全体に分散。計算とメモリアクセスを共同最適化し、データ移動と計算を重ねる。
-   - 📊結果: 兆パラメータ級モデルを一般端末で動かすことを狙う。具体的な速度は要旨からは未確認。
-   - 💡意義: 個人向けアシスタントをローカルで安全に動かす道筋を示す。
-   - ⚠️限界: 実用的な速度・消費電力は端末構成に依存すると考えられる。
+3. **Delta3R: Delta Memory for Streaming 3D Reconstruction** | 👍81 | https://arxiv.org/abs/2612.31363
+🎯背景: ストリーミング 3D 再構成では、有限のメモリで長距離・短距離の幾何情報を保持することが課題。
+🔧手法: 「Delta Memory」により、メモリを抑えつつ幾何情報を保持する方式。
+📊結果: 取得した要旨には記載なし。
+💡意義: 動画ストリームからオンラインでカメラ姿勢とシーン形状を復元する用途に関わる。
+⚠️限界: 詳細な性能は未確認。
 
-4. WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence | 👍59 | https://arxiv.org/abs/2612.29238
-   - 🎯背景: 動画・3D/4D 生成・世界モデルは評価の課題や指標がばらばらで、世界としての一貫性が見えにくい。
-   - 🔧手法: 5,000 件の画像条件付き世界仕様、960 件の長さ別メモリ入力などを備えた統一ベンチマーク。
-   - 📊結果: 要旨の範囲では各モデルの具体的な数値は未確認。
-   - 💡意義: 視点・時間を超えた持続性や物理的な妥当性を共通の尺度で比較できる。
-   - ⚠️限界: ベンチマーク設計への依存があり、指標の妥当性は今後の検証が必要。
+4. **Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents** | 👍68 | https://arxiv.org/abs/2612.10994
+🎯背景: ターミナルエージェントの訓練では、実行可能なタスク環境を増やす「環境スケーリング」が求められる。
+🔧手法: Recursive Task Evolution(RTE)。モデルの既存タスクでの試行結果を使い、次に作るタスクを決める。
+📊結果: 取得した要旨には記載なし。
+💡意義: 学習者の状態に合わせてタスクを作ることで、訓練データを効率よく広げられる可能性がある。
+⚠️限界: 効果の大きさは未確認。
 
-5. FEAL: The First Exam for Agentic Laboratories | 👍53 | https://arxiv.org/abs/2612.25628
-   - 🎯背景: 実験装置を操作する AI エージェントは、測定の失敗に気づけないと誤った結果を報告しうる(例: 空の顕微鏡画像で細胞数 0 と報告)。
-   - 🔧手法: エージェントが自律的に実験を行う際の信頼性と安全性を測る試験 FEAL を導入。
-   - 📊結果: 要旨の範囲では具体的な数値は未確認。
-   - 💡意義: 自律ラボ向けエージェントの失敗検知能力を評価する出発点になる。
-   - ⚠️限界: 実際の実験室環境の多様さを網羅できるかは不明。
+5. **FEAL: The First Exam for Agentic Laboratories** | 👍54 | https://arxiv.org/abs/2612.25628
+🎯背景: AI エージェントが仮説生成・実験設計・データ解釈を支援し、実験機器を操作する研究室も出てきた。
+🔧手法: エージェント型ラボ向けの試験(ベンチマーク)FEAL を提案。
+📊結果: 取得した要旨には記載なし。
+💡意義: 科学の現場で使うエージェントの能力と安全性を評価する土台になる。
+⚠️限界: 詳細は原論文で要確認。
 
-6. Recurva: Explicit Recursive Self-Improvement via Nested Loops | 👍51 | https://arxiv.org/abs/2612.29132
-   - 🎯背景: 再帰的自己改善は、タスク性能の向上だけでは改善する仕組み自体が良くなったのか区別できず、効果の帰属や汎化の確認も難しい。
-   - 🔧手法: 入れ子ループにより RSI アルゴリズムを設計・実行・デバッグ・監査する基盤 Recurva を提案。
-   - 📊結果: 要旨の範囲では具体的な数値は未確認。
-   - 💡意義: 自己改善の効果を明示的に切り分けて検証できる。
-   - ⚠️限界: 基盤であり、改善手法そのものの優劣は別の評価が必要。
+6. **Can Video Generation Models Really Learn to Reason?** | 👍53 | https://arxiv.org/abs/2612.19990
+🎯背景: 事前学習済みの動画生成モデルには視覚的推論の素地があるとされ、事後学習で汎化する推論を伸ばす研究がある。
+🔧手法: 動画生成モデルが本当に推論を学べるのかという問いを検証する研究。
+📊結果: 取得した要旨には記載なし。
+💡意義: 動画モデルの推論能力への期待を検証する。
+⚠️限界: 結論は未確認。
 
-7. PEAR-Go: Learning to Use Robots Efficiently | 👍49 | https://arxiv.org/abs/2612.29072
-   - 🎯背景: ロボット操作エージェントの強化学習で、成功/失敗だけの報酬ではおしい失敗と無進捗の失敗、短い推論と長い推論を区別できずコストが高い。
-   - 🔧手法: Atomic-Task Training などを組み合わせた効率的な後学習手法 PEAR-Go。
-   - 📊結果: 能力を高めつつ学習コストを大きく下げるとされる。具体的な数値は要旨からは未確認。
-   - 💡意義: 報酬設計の工夫でロボットエージェントの学習を安く回せる。
-   - ⚠️限界: 対象のロボットやタスクの範囲に依存する可能性がある。
+7. **TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents** | 👍45 | https://arxiv.org/abs/2612.28863
+🎯背景: ソフトウェア/ターミナルエージェントは、均一で許容的な「温室」コンテナで訓練・評価されがちで、環境のずれが見えにくい。
+🔧手法: 反事実的な評価で、環境への受動的・能動的な適応を測るベンチマーク。
+📊結果: 取得した要旨には記載なし。
+💡意義: 実環境に近い条件でのエージェント評価につながる。
+⚠️限界: 詳細は未確認。
 
-8. AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems? | 👍48 | https://arxiv.org/abs/2612.29408
-   - 🎯背景: 最先端モデルは意味理解に強いが、精密さが要る視覚推論は不安定でコストも高い。
-   - 🔧手法: モデルを予測器ではなく CV システムの開発者として使い、6 領域 46 問題(人間の専門家の基準解と計算予算つき)で評価。
-   - 📊結果: 4 つの最先端モデルを独立エージェントと専門家支援の形で評価。具体的な数値は要旨からは未確認。
-   - 💡意義: 自律的な CV エンジニアリング能力を測る指標になる。
-   - ⚠️限界: 問題数が 46 と限られる。
+8. **Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training** | 👍35 | https://arxiv.org/abs/2612.29491
+🎯背景: 長期のエージェント軌跡は、手作業で作る実行環境に頼る従来手法では高コスト。
+🔧手法: ウェブコーパスを起点に軌跡を作るパイプライン(corpus-first)。
+📊結果: 取得した要旨には記載なし。
+💡意義: ミッドトレーニング用の長期軌跡を安く増やせる可能性がある。
+⚠️限界: 品質や効果は未確認。
 
-9. Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction | 👍43 | https://arxiv.org/abs/2612.29005
-   - 🎯背景: 対面会話の言外の意味は一瞬の非言語的な変化に現れるが、従来はクリップ分類や汎用の動画 QA にとどまっていた。
-   - 🔧手法: 2 者間の動画を能動的に調べる枠組みを提案し、抽出・クエリ基盤 DyadKit と、ハーネス進化の試験環境 SubtleLens を構築。
-   - 📊結果: 要旨の範囲では具体的な数値は未確認。
-   - 💡意義: 非言語シグナルの観察をエージェント的な調査として扱う新しい見方。
-   - ⚠️限界: 対象が 2 者間の対話に限られる。
+9. **PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?** | 👍31 | https://arxiv.org/abs/2612.31262
+🎯背景: エージェントはコードや記号推論では進歩したが、実際のプリント基板(PCB)の物理設計は未踏の領域。
+🔧手法: 自律エージェントが PCB の物理設計を完了できるかを測るベンチマーク。
+📊結果: 取得した要旨には記載なし。
+💡意義: ハードウェア設計へのエージェント適用を測る基準になる。
+⚠️限界: 詳細は未確認。
 
-10. StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching | 👍24 | https://arxiv.org/abs/2612.29130
-   - 🎯背景: ステレオ動画生成では、両眼で一致する面と片眼にしか見えない領域を両立させる必要がある。
-   - 🔧手法: 学習不要。サンプリング途中の深度が早い段階で安定する点を利用し、左視点の軌跡から深度誘導の潜在ワープで右視点を分岐させる。
-   - 📊結果: 凍結した text-to-video モデルをそのままステレオ生成器にできる。具体的な数値は要旨からは未確認。
-   - 💡意義: 追加学習なしで既存モデルを 3D 対応にできる。
-   - ⚠️限界: 深度推定の精度に依存する。
+10. **WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention** | 👍21 | https://arxiv.org/abs/2612.30758
+🎯背景: VGGT のようなフィードフォワード再構成は、大規模シーンで精度・効率が落ち、原因は全体注意にあるとされる。
+🔧手法: 幾何を考慮したスパース注意を使い、大規模シーンに対応させる。
+📊結果: 取得した要旨には記載なし。
+💡意義: 大規模シーンでの 3D 再構成のスケールに寄与する。
+⚠️限界: 詳細は未確認。
 
