@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-22",
+  "content": "# AI Daily Digest — 2026-12-22\n\n## 今日のハイライト\n- **Claude Opus 5.6 / Sonnet 5.6 が登場**: 日常のコーディングや業務向けの新モデル。切り替え時は thinking 常時オン(Sonnet)や、thinking 要約のストリーム廃止など挙動の変更点を確認したい。\n- **要確認の変更が複数**: Opus 5.6 はデータ保持が既定で必須(ZDR 利用者は要確認)、Structured outputs はスキーマ一致が保証されなくなった。API 利用アプリは切り替え前の見直しが必要。\n- **エージェント評価が活発**: ARC-AGI-3D、FEAL、TwinEnv-Bench、PrimePCB など、エージェントの実環境での能力を測る論文が上位に並んだ。\n\n## Claude Code / Anthropic アップデート\n\n### Claude 製品の更新(claude.com/changelog)\n\n- **要確認 12/21 Claude Opus 5.6 はデータ保持が既定で必須に** — ZDR(ゼロデータ保持)を利用中の場合、切り替える前に継続できる条件か確認が必要。 [原文](https://claude.com/changelog/claude-opus-5-6-data-retention)\n- **要確認 12/21 Opus 5.6 / Sonnet 5.6 で Structured outputs の仕様変更** — スキーマへの一致が保証されなくなったため、モデルを切り替える前にアプリ側の対応が必要。 [原文](https://claude.com/changelog/structured-outputs-v2)\n- **要確認 12/21 Opus 5.6 / Sonnet 5.6 で thinking の要約がストリームされなくなった** — 要約は 1 件ずつまとめて一度に届く。 [原文](https://claude.com/changelog/thinking-summaries-no-longer-stream)\n- **12/21 Claude Opus 5.6 と Sonnet 5.6 が登場** — 日常のコーディングや業務向けにより賢くなった新モデルが利用可能に。 [原文](https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6)\n- **12/21 Sonnet 5.6 は thinking が常時オン** — 事前の thinking を省略しているリクエストは、切り替え前に見直しが必要。 [原文](https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on)\n- **12/21 Opus 5.6 / Sonnet 5.6 の時間見積もりが改善** — 自分の作業にかかる時間をより現実的に見積もるようになった。 [原文](https://claude.com/changelog/better-time-estimates)\n- **12/21 Claude 3D Builds をベータ公開** — 作りたい物を説明すると、Claude が 3D モデルを設計し、改良・テスト・製作まで進められる。 [原文](https://claude.com/changelog/design-3d-parts-in-claude)\n- **12/21 Claude Duet でモデルと effort を選択可能に** — Pro / Max / Ultra プラン、および組織が許可する Team プランで選べる。 [原文](https://claude.com/changelog/choose-claude-duet-model-on-more-plans)\n- **12/21 Admin API で Claude Academy の受講状況を取得可能に** — 対象の Enterprise 組織は、メンバーの受講状況・ステータス・修了日を読み取れる。 [原文](https://claude.com/changelog/academy-enrollments-in-the-admin-api)\n\n取得できなかった物: Claude Code のリリース情報(GitHub API と Atom フィードがどちらも 403)\n\n## 注目論文 TOP 10\n\n1. **Demystifying Thinking With Images** | 👍132 | https://arxiv.org/abs/2612.12272\n🎯背景: 領域を特定し、切り出した画像を見て、後続の推論でその画像を参照する「Thinking With Images(TWI)」がマルチモーダル知能の標準的な部品になっている。\n🔧手法: TWI の仕組みを分解して調べる研究(取得できた要旨は冒頭のみ)。\n📊結果: 取得した要旨には記載なし。\n💡意義: TWI のどの要素が効いているかが分かれば、設計の指針になる。\n⚠️限界: 要旨が冒頭 200 文字のため詳細は原論文で要確認。\n\n2. **ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments** | 👍89 | https://arxiv.org/abs/2612.28817\n🎯背景: 抽象的な目標から、視覚的な操作を通じてタスクを実行できるかが問われている。\n🔧手法: 12 シーン・5 分野・48 タスクからなる物理ベースのベンチマークを提案。\n📊結果: 取得した要旨には記載なし。\n💡意義: 3D 環境でのエージェントの目標達成能力を測る物差しになる。\n⚠️限界: 評価結果は未確認。\n\n3. **Delta3R: Delta Memory for Streaming 3D Reconstruction** | 👍81 | https://arxiv.org/abs/2612.31363\n🎯背景: ストリーミング 3D 再構成では、有限のメモリで長距離・短距離の幾何情報を保持することが課題。\n🔧手法: 「Delta Memory」により、メモリを抑えつつ幾何情報を保持する方式。\n📊結果: 取得した要旨には記載なし。\n💡意義: 動画ストリームからオンラインでカメラ姿勢とシーン形状を復元する用途に関わる。\n⚠️限界: 詳細な性能は未確認。\n\n4. **Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents** | 👍68 | https://arxiv.org/abs/2612.10994\n🎯背景: ターミナルエージェントの訓練では、実行可能なタスク環境を増やす「環境スケーリング」が求められる。\n🔧手法: Recursive Task Evolution(RTE)。モデルの既存タスクでの試行結果を使い、次に作るタスクを決める。\n📊結果: 取得した要旨には記載なし。\n💡意義: 学習者の状態に合わせてタスクを作ることで、訓練データを効率よく広げられる可能性がある。\n⚠️限界: 効果の大きさは未確認。\n\n5. **FEAL: The First Exam for Agentic Laboratories** | 👍54 | https://arxiv.org/abs/2612.25628\n🎯背景: AI エージェントが仮説生成・実験設計・データ解釈を支援し、実験機器を操作する研究室も出てきた。\n🔧手法: エージェント型ラボ向けの試験(ベンチマーク)FEAL を提案。\n📊結果: 取得した要旨には記載なし。\n💡意義: 科学の現場で使うエージェントの能力と安全性を評価する土台になる。\n⚠️限界: 詳細は原論文で要確認。\n\n6. **Can Video Generation Models Really Learn to Reason?** | 👍53 | https://arxiv.org/abs/2612.19990\n🎯背景: 事前学習済みの動画生成モデルには視覚的推論の素地があるとされ、事後学習で汎化する推論を伸ばす研究がある。\n🔧手法: 動画生成モデルが本当に推論を学べるのかという問いを検証する研究。\n📊結果: 取得した要旨には記載なし。\n💡意義: 動画モデルの推論能力への期待を検証する。\n⚠️限界: 結論は未確認。\n\n7. **TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents** | 👍45 | https://arxiv.org/abs/2612.28863\n🎯背景: ソフトウェア/ターミナルエージェントは、均一で許容的な「温室」コンテナで訓練・評価されがちで、環境のずれが見えにくい。\n🔧手法: 反事実的な評価で、環境への受動的・能動的な適応を測るベンチマーク。\n📊結果: 取得した要旨には記載なし。\n💡意義: 実環境に近い条件でのエージェント評価につながる。\n⚠️限界: 詳細は未確認。\n\n8. **Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training** | 👍35 | https://arxiv.org/abs/2612.29491\n🎯背景: 長期のエージェント軌跡は、手作業で作る実行環境に頼る従来手法では高コスト。\n🔧手法: ウェブコーパスを起点に軌跡を作るパイプライン(corpus-first)。\n📊結果: 取得した要旨には記載なし。\n💡意義: ミッドトレーニング用の長期軌跡を安く増やせる可能性がある。\n⚠️限界: 品質や効果は未確認。\n\n9. **PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?** | 👍31 | https://arxiv.org/abs/2612.31262\n🎯背景: エージェントはコードや記号推論では進歩したが、実際のプリント基板(PCB)の物理設計は未踏の領域。\n🔧手法: 自律エージェントが PCB の物理設計を完了できるかを測るベンチマーク。\n📊結果: 取得した要旨には記載なし。\n💡意義: ハードウェア設計へのエージェント適用を測る基準になる。\n⚠️限界: 詳細は未確認。\n\n10. **WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention** | 👍21 | https://arxiv.org/abs/2612.30758\n🎯背景: VGGT のようなフィードフォワード再構成は、大規模シーンで精度・効率が落ち、原因は全体注意にあるとされる。\n🔧手法: 幾何を考慮したスパース注意を使い、大規模シーンに対応させる。\n📊結果: 取得した要旨には記載なし。\n💡意義: 大規模シーンでの 3D 再構成のスケールに寄与する。\n⚠️限界: 詳細は未確認。\n\n",
+  "fetched_at": "2026-12-21T22:03:46.718958+00:00",
+  "papers": [
+    {
+      "title": "Demystifying Thinking With Images",
+      "upvotes": 132,
+      "id": "2612.12272",
+      "abstract": "Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. W"
+    },
+    {
+      "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "upvotes": 89,
+      "id": "2612.28817",
+      "abstract": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks ("
+    },
+    {
+      "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+      "upvotes": 81,
+      "id": "2612.31363",
+      "abstract": "Streaming 3D reconstruction recovers camera poses and scene geometry online from video streams. Its central challenge is to preserve long- and short-range geometric evidence with bounded memory and pe"
+    },
+    {
+      "title": "Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents",
+      "upvotes": 68,
+      "id": "2612.10994",
+      "abstract": "Environment scaling expands the set of executable tasks available for training terminal agents. We introduce Recursive Task Evolution (RTE), which uses a model's attempts on existing tasks to decide w"
+    },
+    {
+      "title": "FEAL: The First Exam for Agentic Laboratories",
+      "upvotes": 54,
+      "id": "2612.25628",
+      "abstract": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to me"
+    },
+    {
+      "title": "Can Video Generation Models Really Learn to Reason?",
+      "upvotes": 53,
+      "id": "2612.19990",
+      "abstract": "Recent studies suggest that pretrained video generation models already have visual reasoning potential, and apply post-training to develop generalizable reasoning. Yet a core question remains: can vid"
+    },
+    {
+      "title": "TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents",
+      "upvotes": 45,
+      "id": "2612.28863",
+      "abstract": "Modern software and terminal agents are post-trained and evaluated inside uniform \"greenhouse\" containers with permissive defaults, creating a structural train-inference environment mismatch that hide"
+    },
+    {
+      "title": "Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training",
+      "upvotes": 35,
+      "id": "2612.29491",
+      "abstract": "Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments. We present Web2LongTraj, a corpus-first pipeline"
+    },
+    {
+      "title": "PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?",
+      "upvotes": 31,
+      "id": "2612.31262",
+      "abstract": "While autonomous agents increasingly master software code and symbolic reasoning, synthesizing physical hardware remains an uncrossed chasm. Real-world printed circuit boards (PCBs) require agents to "
+    },
+    {
+      "title": "WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention",
+      "upvotes": 21,
+      "id": "2612.30758",
+      "abstract": "Feed-forward reconstruction models such as VGGT perform well on small- and medium-scale scenes but degrade in both accuracy and efficiency on large-scale scenes, largely due to the use of global atten"
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": [
+    {
+      "slug": "choose-claude-duet-model-on-more-plans",
+      "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans",
+      "title": "You can now choose a model and effort level in Claude Duet",
+      "date": "2026-12-21",
+      "attention": false,
+      "summary": "Pick a model and effort level for Claude Duet on Pro, Max, and Ultra plans and, where your organization allows it, on Team plans."
+    },
+    {
+      "slug": "better-time-estimates",
+      "url": "https://claude.com/changelog/better-time-estimates",
+      "title": "Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6",
+      "date": "2026-12-21",
+      "attention": false,
+      "summary": "Claude Opus 5.6 and Claude Sonnet 5.6 now give more realistic estimates of how long their own work will take."
+    },
+    {
+      "slug": "claude-opus-5-6-data-retention",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "title": "Claude Opus 5.6 requires data retention by default",
+      "date": "2026-12-21",
+      "attention": true,
+      "summary": "If you have zero data retention (ZDR), check whether you're eligible to keep it before switching."
+    },
+    {
+      "slug": "claude-sonnet-5-6-thinking-always-on",
+      "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
+      "title": "Thinking is always on in Claude Sonnet 5.6",
+      "date": "2026-12-21",
+      "attention": false,
+      "summary": "Claude Sonnet 5.6 always has thinking on, so update any requests that skip up-front thinking before you switch."
+    },
+    {
+      "slug": "structured-outputs-v2",
+      "url": "https://claude.com/changelog/structured-outputs-v2",
+      "title": "Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6",
+      "date": "2026-12-21",
+      "attention": true,
+      "summary": "Structured outputs no longer guarantee a schema match on Claude Opus 5.6 and Claude Sonnet 5.6, so update your app before you switch models."
+    },
+    {
+      "slug": "thinking-summaries-no-longer-stream",
+      "url": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
+      "title": "Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6",
+      "date": "2026-12-21",
+      "attention": true,
+      "summary": "On Claude Opus 5.6 and Claude Sonnet 5.6, each summary of Claude's thinking now arrives all at once."
+    },
+    {
+      "slug": "design-3d-parts-in-claude",
+      "url": "https://claude.com/changelog/design-3d-parts-in-claude",
+      "title": "Introducing Claude 3D Builds, now in beta",
+      "date": "2026-12-21",
+      "attention": false,
+      "summary": "Describe an object you want to make, and Claude designs a 3D model you can refine, test, and build."
+    },
+    {
+      "slug": "claude-opus-5-6-and-sonnet-5-6",
+      "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+      "title": "Claude Opus 5.6 and Claude Sonnet 5.6",
+      "date": "2026-12-21",
+      "attention": false,
+      "summary": "Claude Opus 5.6 and Claude Sonnet 5.6, smarter models for everyday coding and professional work, are now available."
+    },
+    {
+      "slug": "academy-enrollments-in-the-admin-api",
+      "url": "https://claude.com/changelog/academy-enrollments-in-the-admin-api",
+      "title": "Admin API now returns Claude Academy enrollments",
+      "date": "2026-12-21",
+      "attention": false,
+      "summary": "Through the Admin API, eligible Claude Enterprise organizations can now read their current members' Claude Academy enrollments, status, and completion dates for courses that count toward the organization."
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 {
   "changelog_seen": [
+    "choose-claude-duet-model-on-more-plans",
+    "better-time-estimates",
+    "claude-opus-5-6-data-retention",
+    "claude-sonnet-5-6-thinking-always-on",
+    "structured-outputs-v2",
+    "thinking-summaries-no-longer-stream",
+    "design-3d-parts-in-claude",
+    "claude-opus-5-6-and-sonnet-5-6",
+    "academy-enrollments-in-the-admin-api",
     "also-shipped-december-14-2026",
     "personal-finance-privacy-mode",
     "files-now-work-with-connectors",
