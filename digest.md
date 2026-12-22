@@ -1,95 +1,88 @@
-# AI Daily Digest — 2026-12-22
+# AI Daily Digest — 2026-12-23
 
 ## 今日のハイライト
-- **Claude Opus 5.6 / Sonnet 5.6 が登場**: 日常のコーディングや業務向けの新モデル。切り替え時は thinking 常時オン(Sonnet)や、thinking 要約のストリーム廃止など挙動の変更点を確認したい。
-- **要確認の変更が複数**: Opus 5.6 はデータ保持が既定で必須(ZDR 利用者は要確認)、Structured outputs はスキーマ一致が保証されなくなった。API 利用アプリは切り替え前の見直しが必要。
-- **エージェント評価が活発**: ARC-AGI-3D、FEAL、TwinEnv-Bench、PrimePCB など、エージェントの実環境での能力を測る論文が上位に並んだ。
+- **Claude Code の advisor 機能が 2027/1/5 に既定で無効化**: Anthropic の API・アプリ経由で使っている場合、実験的 advisor が止まります。使っているなら環境変数での再有効化を検討してください。
+- **プロジェクト間メッセージがベータ開始**: Pro・Max・Ultra で、プロジェクト同士がメッセージを送れるようになりました。複数プロジェクトの連携運用に影響します。
+- **エージェント研究が上位を占める**: 自己管理型エージェントチーム(174 票)と脆弱性発見ベンチマーク(162 票)が突出しています。ロボット操作系の論文も多数ランクインしました。
+
 
 ## Claude Code / Anthropic アップデート
 
 ### Claude 製品の更新(claude.com/changelog)
+- **12/22 プロジェクト同士でメッセージ送信が可能に** — 1 つのプロジェクトから他のプロジェクトへメッセージを送れるようになりました。Pro・Max・Ultra プランでベータ提供です。 [原文](https://claude.com/changelog/projects-can-message-each-other)
+- **12/21 Claude Code の実験的 advisor 機能が 1 月に無効化** — 2027 年 1 月 5 日から、Anthropic の API・アプリ経由で Claude Code を使う場合、実験的な advisor 機能が無効になります。当面は環境変数で再度有効化できます。 [原文](https://claude.com/changelog/claude-code-advisor-turns-off-by-default)
 
-- **要確認 12/21 Claude Opus 5.6 はデータ保持が既定で必須に** — ZDR(ゼロデータ保持)を利用中の場合、切り替える前に継続できる条件か確認が必要。 [原文](https://claude.com/changelog/claude-opus-5-6-data-retention)
-- **要確認 12/21 Opus 5.6 / Sonnet 5.6 で Structured outputs の仕様変更** — スキーマへの一致が保証されなくなったため、モデルを切り替える前にアプリ側の対応が必要。 [原文](https://claude.com/changelog/structured-outputs-v2)
-- **要確認 12/21 Opus 5.6 / Sonnet 5.6 で thinking の要約がストリームされなくなった** — 要約は 1 件ずつまとめて一度に届く。 [原文](https://claude.com/changelog/thinking-summaries-no-longer-stream)
-- **12/21 Claude Opus 5.6 と Sonnet 5.6 が登場** — 日常のコーディングや業務向けにより賢くなった新モデルが利用可能に。 [原文](https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6)
-- **12/21 Sonnet 5.6 は thinking が常時オン** — 事前の thinking を省略しているリクエストは、切り替え前に見直しが必要。 [原文](https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on)
-- **12/21 Opus 5.6 / Sonnet 5.6 の時間見積もりが改善** — 自分の作業にかかる時間をより現実的に見積もるようになった。 [原文](https://claude.com/changelog/better-time-estimates)
-- **12/21 Claude 3D Builds をベータ公開** — 作りたい物を説明すると、Claude が 3D モデルを設計し、改良・テスト・製作まで進められる。 [原文](https://claude.com/changelog/design-3d-parts-in-claude)
-- **12/21 Claude Duet でモデルと effort を選択可能に** — Pro / Max / Ultra プラン、および組織が許可する Team プランで選べる。 [原文](https://claude.com/changelog/choose-claude-duet-model-on-more-plans)
-- **12/21 Admin API で Claude Academy の受講状況を取得可能に** — 対象の Enterprise 組織は、メンバーの受講状況・ステータス・修了日を読み取れる。 [原文](https://claude.com/changelog/academy-enrollments-in-the-admin-api)
-
-取得できなかった物: Claude Code のリリース情報(GitHub API と Atom フィードがどちらも 403)
+取得できなかった物: Claude Code のリリース情報(GitHub の API と Atom フィードがどちらも 403 で取得不可)
 
 ## 注目論文 TOP 10
 
-1. **Demystifying Thinking With Images** | 👍132 | https://arxiv.org/abs/2612.12272
-🎯背景: 領域を特定し、切り出した画像を見て、後続の推論でその画像を参照する「Thinking With Images(TWI)」がマルチモーダル知能の標準的な部品になっている。
-🔧手法: TWI の仕組みを分解して調べる研究(取得できた要旨は冒頭のみ)。
-📊結果: 取得した要旨には記載なし。
-💡意義: TWI のどの要素が効いているかが分かれば、設計の指針になる。
-⚠️限界: 要旨が冒頭 200 文字のため詳細は原論文で要確認。
+1. Self-Managing Agent Teams Achieve Collective Intelligence | 👍174 | https://arxiv.org/abs/2612.34628
+🎯背景: LLM エージェントのチームは、同じコストで単独エージェントを超える「集団知能」を期待されている。
+🔧手法: 作業の編成そのものをチーム自身が管理する自己管理型のエージェントチームを提案(要旨冒頭より)。
+📊結果: 要旨の取得範囲では数値は不明。
+💡意義: チームの価値は個々の能力より仕事の組織化にあるという視点を示す。
+⚠️限界: 要旨 200 文字のみで判断しており、詳細は原論文を要確認。
 
-2. **ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments** | 👍89 | https://arxiv.org/abs/2612.28817
-🎯背景: 抽象的な目標から、視覚的な操作を通じてタスクを実行できるかが問われている。
-🔧手法: 12 シーン・5 分野・48 タスクからなる物理ベースのベンチマークを提案。
-📊結果: 取得した要旨には記載なし。
-💡意義: 3D 環境でのエージェントの目標達成能力を測る物差しになる。
-⚠️限界: 評価結果は未確認。
+2. CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery | 👍162 | https://arxiv.org/abs/2612.18102
+🎯背景: リポジトリ監査に LLM エージェントが使われるが、既知 CVE での評価は事前学習データの汚染の恐れがある。
+🔧手法: 制御可能なベンチマークでリポジトリ規模の脆弱性発見を評価する。
+📊結果: 要旨の取得範囲では数値は不明。
+💡意義: 汚染を避けた脆弱性発見エージェントの評価基盤になりうる。
+⚠️限界: 詳細な設計と結果は未確認。
 
-3. **Delta3R: Delta Memory for Streaming 3D Reconstruction** | 👍81 | https://arxiv.org/abs/2612.31363
-🎯背景: ストリーミング 3D 再構成では、有限のメモリで長距離・短距離の幾何情報を保持することが課題。
-🔧手法: 「Delta Memory」により、メモリを抑えつつ幾何情報を保持する方式。
-📊結果: 取得した要旨には記載なし。
-💡意義: 動画ストリームからオンラインでカメラ姿勢とシーン形状を復元する用途に関わる。
-⚠️限界: 詳細な性能は未確認。
+3. Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality | 👍62 | https://arxiv.org/abs/2612.33656
+🎯背景: テキスト-コード埋め込みの進歩は、コード検索ベンチマークの問題に妨げられている。
+🔧手法: 正当な代替実装を不正解扱いにしてしまう点(隠れた正例)を分析する。
+📊結果: 要旨の取得範囲では数値は不明。
+💡意義: ベンチマークがモデル品質を過小評価している可能性を示す。
+⚠️限界: 修正後の評価の影響度は未確認。
 
-4. **Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents** | 👍68 | https://arxiv.org/abs/2612.10994
-🎯背景: ターミナルエージェントの訓練では、実行可能なタスク環境を増やす「環境スケーリング」が求められる。
-🔧手法: Recursive Task Evolution(RTE)。モデルの既存タスクでの試行結果を使い、次に作るタスクを決める。
-📊結果: 取得した要旨には記載なし。
-💡意義: 学習者の状態に合わせてタスクを作ることで、訓練データを効率よく広げられる可能性がある。
-⚠️限界: 効果の大きさは未確認。
-
-5. **FEAL: The First Exam for Agentic Laboratories** | 👍54 | https://arxiv.org/abs/2612.25628
-🎯背景: AI エージェントが仮説生成・実験設計・データ解釈を支援し、実験機器を操作する研究室も出てきた。
-🔧手法: エージェント型ラボ向けの試験(ベンチマーク)FEAL を提案。
-📊結果: 取得した要旨には記載なし。
-💡意義: 科学の現場で使うエージェントの能力と安全性を評価する土台になる。
-⚠️限界: 詳細は原論文で要確認。
-
-6. **Can Video Generation Models Really Learn to Reason?** | 👍53 | https://arxiv.org/abs/2612.19990
-🎯背景: 事前学習済みの動画生成モデルには視覚的推論の素地があるとされ、事後学習で汎化する推論を伸ばす研究がある。
-🔧手法: 動画生成モデルが本当に推論を学べるのかという問いを検証する研究。
-📊結果: 取得した要旨には記載なし。
-💡意義: 動画モデルの推論能力への期待を検証する。
-⚠️限界: 結論は未確認。
-
-7. **TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents** | 👍45 | https://arxiv.org/abs/2612.28863
-🎯背景: ソフトウェア/ターミナルエージェントは、均一で許容的な「温室」コンテナで訓練・評価されがちで、環境のずれが見えにくい。
-🔧手法: 反事実的な評価で、環境への受動的・能動的な適応を測るベンチマーク。
-📊結果: 取得した要旨には記載なし。
-💡意義: 実環境に近い条件でのエージェント評価につながる。
+4. Ichnia: From General to Medical Deep Research | 👍44 | https://arxiv.org/abs/2612.34550
+🎯背景: 医療分野の深層調査エージェントは、根拠の強さや適用可能性を評価する必要がある。
+🔧手法: 汎用の deep research を医療向けに発展させる。
+📊結果: 要旨の取得範囲では数値は不明。
+💡意義: 医療領域での証拠統合型レポート生成に向けた取り組み。
 ⚠️限界: 詳細は未確認。
 
-8. **Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training** | 👍35 | https://arxiv.org/abs/2612.29491
-🎯背景: 長期のエージェント軌跡は、手作業で作る実行環境に頼る従来手法では高コスト。
-🔧手法: ウェブコーパスを起点に軌跡を作るパイプライン(corpus-first)。
-📊結果: 取得した要旨には記載なし。
-💡意義: ミッドトレーニング用の長期軌跡を安く増やせる可能性がある。
-⚠️限界: 品質や効果は未確認。
-
-9. **PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?** | 👍31 | https://arxiv.org/abs/2612.31262
-🎯背景: エージェントはコードや記号推論では進歩したが、実際のプリント基板(PCB)の物理設計は未踏の領域。
-🔧手法: 自律エージェントが PCB の物理設計を完了できるかを測るベンチマーク。
-📊結果: 取得した要旨には記載なし。
-💡意義: ハードウェア設計へのエージェント適用を測る基準になる。
+5. Keep Moving, Robot | 👍39 | https://arxiv.org/abs/2612.35234
+🎯背景: VLM がロボット操作エージェントとして、カメラ・状態・指示から終端効果器コマンドを直接生成できるようになった。
+🔧手法: 動作を止めずに連続して動かすための手法(題名と要旨冒頭より)。
+📊結果: 要旨の取得範囲では数値は不明。
+💡意義: VLM ベースのロボット制御の実用化に関わる。
 ⚠️限界: 詳細は未確認。
 
-10. **WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention** | 👍21 | https://arxiv.org/abs/2612.30758
-🎯背景: VGGT のようなフィードフォワード再構成は、大規模シーンで精度・効率が落ち、原因は全体注意にあるとされる。
-🔧手法: 幾何を考慮したスパース注意を使い、大規模シーンに対応させる。
-📊結果: 取得した要旨には記載なし。
-💡意義: 大規模シーンでの 3D 再構成のスケールに寄与する。
+6. LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans | 👍39 | https://arxiv.org/abs/2612.34577
+🎯背景: 実環境の画像から物理シミュレーションの出発点となる編集可能な 3D シーンが求められる。
+🔧手法: 実環境の画像から、エージェントによって編集可能な 3D シーンを再構成する。
+📊結果: 撮影した視点を再現するシーンのデータセットを公開。
+💡意義: シミュレーション用の高精細 3D 資産の供給源になる。
+⚠️限界: 規模や品質の詳細は未確認。
+
+7. CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation | 👍36 | https://arxiv.org/abs/2612.34071
+🎯背景: 実世界での試行錯誤はコストが高く、ロボットの経験獲得を制限する。
+🔧手法: 多様なシミュレーションの中でエージェントの方策を進化させ、実機へ転移する real-to-sim-to-real 枠組み。
+📊結果: 要旨の取得範囲では数値は不明。
+💡意義: 実機試行を減らして方策を改善する道筋。
+⚠️限界: 詳細は未確認。
+
+8. SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation | 👍33 | https://arxiv.org/abs/2612.29342
+🎯背景: 汎用なロボットエージェントは遅く、既存の WAM は数十億パラメータ級に依存している。
+🔧手法: ローリング式のマルチホライズン潜在 world-action model をゼロから学習する。
+📊結果: 要旨の取得範囲では数値は不明。
+💡意義: 小型でリアルタイムな操作モデルの可能性を示す。
+⚠️限界: 詳細は未確認。
+
+9. Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges | 👍29 | https://arxiv.org/abs/2612.31362
+🎯背景: 環境を知覚・表現・推論し行動する空間知能は AGI への基盤的課題。
+🔧手法: 基礎・アーキテクチャ・手法・応用・課題を整理するサーベイ。
+📊結果: サーベイ論文のため実験結果はなし。
+💡意義: 空間知能の全体像を把握する入口になる。
+⚠️限界: 網羅性や最新性は原文で要確認。
+
+10. Intellect-4 | 👍23 | https://arxiv.org/abs/2612.35428
+🎯背景: オープンウェイトモデルの長時間エージェント作業は、後学習データ・環境・ハーネス・RL 基盤の共同設計に左右される。
+🔧手法: これらを共同設計した INTELLECT-4 を提示する。
+📊結果: 要旨の取得範囲では数値は不明。
+💡意義: オープンウェイトでのエージェント開発の事例。
 ⚠️限界: 詳細は未確認。
 

@@ -2,88 +2,25 @@
   "cc_updates": [],
   "claude_changelog": [
     {
-      "slug": "choose-claude-duet-model-on-more-plans",
-      "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans",
-      "title": "You can now choose a model and effort level in Claude Duet",
+      "slug": "projects-can-message-each-other",
+      "url": "https://claude.com/changelog/projects-can-message-each-other",
+      "title": "Projects can now message each other",
+      "date": "2026-12-22",
+      "attention": false,
+      "summary": "You can now let one project message your other projects, in beta on Pro, Max, and Ultra plans."
+    },
+    {
+      "slug": "claude-code-advisor-turns-off-by-default",
+      "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+      "title": "The experimental advisor in Claude Code turns off in January",
       "date": "2026-12-21",
       "attention": false,
-      "summary": "Pick a model and effort level for Claude Duet on Pro, Max, and Ultra plans and, where your organization allows it, on Team plans."
-    },
-    {
-      "slug": "better-time-estimates",
-      "url": "https://claude.com/changelog/better-time-estimates",
-      "title": "Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6",
-      "date": "2026-12-21",
-      "attention": false,
-      "summary": "Claude Opus 5.6 and Claude Sonnet 5.6 now give more realistic estimates of how long their own work will take."
-    },
-    {
-      "slug": "claude-opus-5-6-data-retention",
-      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
-      "title": "Claude Opus 5.6 requires data retention by default",
-      "date": "2026-12-21",
-      "attention": true,
-      "summary": "If you have zero data retention (ZDR), check whether you're eligible to keep it before switching."
-    },
-    {
-      "slug": "claude-sonnet-5-6-thinking-always-on",
-      "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
-      "title": "Thinking is always on in Claude Sonnet 5.6",
-      "date": "2026-12-21",
-      "attention": false,
-      "summary": "Claude Sonnet 5.6 always has thinking on, so update any requests that skip up-front thinking before you switch."
-    },
-    {
-      "slug": "structured-outputs-v2",
-      "url": "https://claude.com/changelog/structured-outputs-v2",
-      "title": "Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6",
-      "date": "2026-12-21",
-      "attention": true,
-      "summary": "Structured outputs no longer guarantee a schema match on Claude Opus 5.6 and Claude Sonnet 5.6, so update your app before you switch models."
-    },
-    {
-      "slug": "thinking-summaries-no-longer-stream",
-      "url": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
-      "title": "Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6",
-      "date": "2026-12-21",
-      "attention": true,
-      "summary": "On Claude Opus 5.6 and Claude Sonnet 5.6, each summary of Claude's thinking now arrives all at once."
-    },
-    {
-      "slug": "design-3d-parts-in-claude",
-      "url": "https://claude.com/changelog/design-3d-parts-in-claude",
-      "title": "Introducing Claude 3D Builds, now in beta",
-      "date": "2026-12-21",
-      "attention": false,
-      "summary": "Describe an object you want to make, and Claude designs a 3D model you can refine, test, and build."
-    },
-    {
-      "slug": "claude-opus-5-6-and-sonnet-5-6",
-      "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
-      "title": "Claude Opus 5.6 and Claude Sonnet 5.6",
-      "date": "2026-12-21",
-      "attention": false,
-      "summary": "Claude Opus 5.6 and Claude Sonnet 5.6, smarter models for everyday coding and professional work, are now available."
-    },
-    {
-      "slug": "academy-enrollments-in-the-admin-api",
-      "url": "https://claude.com/changelog/academy-enrollments-in-the-admin-api",
-      "title": "Admin API now returns Claude Academy enrollments",
-      "date": "2026-12-21",
-      "attention": false,
-      "summary": "Through the Admin API, eligible Claude Enterprise organizations can now read their current members' Claude Academy enrollments, status, and completion dates for courses that count toward the organization."
+      "summary": "Starting January 5, 2027, the experimental advisor feature turns off when you use Claude Code through Anthropic's own API and apps, and for now you can turn it back on with an environment variable."
     }
   ],
   "changelog_done_slugs": [
-    "choose-claude-duet-model-on-more-plans",
-    "better-time-estimates",
-    "claude-opus-5-6-data-retention",
-    "claude-sonnet-5-6-thinking-always-on",
-    "structured-outputs-v2",
-    "thinking-summaries-no-longer-stream",
-    "design-3d-parts-in-claude",
-    "claude-opus-5-6-and-sonnet-5-6",
-    "academy-enrollments-in-the-admin-api"
+    "projects-can-message-each-other",
+    "claude-code-advisor-turns-off-by-default"
   ],
   "errors": [
     "claude-code releases API: HTTP Error 403: Forbidden(Atom フィードで代用)",
