@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-23",
+  "content": "# AI Daily Digest — 2026-12-23\n\n## 今日のハイライト\n- **Claude Code の advisor 機能が 2027/1/5 に既定で無効化**: Anthropic の API・アプリ経由で使っている場合、実験的 advisor が止まります。使っているなら環境変数での再有効化を検討してください。\n- **プロジェクト間メッセージがベータ開始**: Pro・Max・Ultra で、プロジェクト同士がメッセージを送れるようになりました。複数プロジェクトの連携運用に影響します。\n- **エージェント研究が上位を占める**: 自己管理型エージェントチーム(174 票)と脆弱性発見ベンチマーク(162 票)が突出しています。ロボット操作系の論文も多数ランクインしました。\n\n\n## Claude Code / Anthropic アップデート\n\n### Claude 製品の更新(claude.com/changelog)\n- **12/22 プロジェクト同士でメッセージ送信が可能に** — 1 つのプロジェクトから他のプロジェクトへメッセージを送れるようになりました。Pro・Max・Ultra プランでベータ提供です。 [原文](https://claude.com/changelog/projects-can-message-each-other)\n- **12/21 Claude Code の実験的 advisor 機能が 1 月に無効化** — 2027 年 1 月 5 日から、Anthropic の API・アプリ経由で Claude Code を使う場合、実験的な advisor 機能が無効になります。当面は環境変数で再度有効化できます。 [原文](https://claude.com/changelog/claude-code-advisor-turns-off-by-default)\n\n取得できなかった物: Claude Code のリリース情報(GitHub の API と Atom フィードがどちらも 403 で取得不可)\n\n## 注目論文 TOP 10\n\n1. Self-Managing Agent Teams Achieve Collective Intelligence | 👍174 | https://arxiv.org/abs/2612.34628\n🎯背景: LLM エージェントのチームは、同じコストで単独エージェントを超える「集団知能」を期待されている。\n🔧手法: 作業の編成そのものをチーム自身が管理する自己管理型のエージェントチームを提案(要旨冒頭より)。\n📊結果: 要旨の取得範囲では数値は不明。\n💡意義: チームの価値は個々の能力より仕事の組織化にあるという視点を示す。\n⚠️限界: 要旨 200 文字のみで判断しており、詳細は原論文を要確認。\n\n2. CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery | 👍162 | https://arxiv.org/abs/2612.18102\n🎯背景: リポジトリ監査に LLM エージェントが使われるが、既知 CVE での評価は事前学習データの汚染の恐れがある。\n🔧手法: 制御可能なベンチマークでリポジトリ規模の脆弱性発見を評価する。\n📊結果: 要旨の取得範囲では数値は不明。\n💡意義: 汚染を避けた脆弱性発見エージェントの評価基盤になりうる。\n⚠️限界: 詳細な設計と結果は未確認。\n\n3. Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality | 👍62 | https://arxiv.org/abs/2612.33656\n🎯背景: テキスト-コード埋め込みの進歩は、コード検索ベンチマークの問題に妨げられている。\n🔧手法: 正当な代替実装を不正解扱いにしてしまう点(隠れた正例)を分析する。\n📊結果: 要旨の取得範囲では数値は不明。\n💡意義: ベンチマークがモデル品質を過小評価している可能性を示す。\n⚠️限界: 修正後の評価の影響度は未確認。\n\n4. Ichnia: From General to Medical Deep Research | 👍44 | https://arxiv.org/abs/2612.34550\n🎯背景: 医療分野の深層調査エージェントは、根拠の強さや適用可能性を評価する必要がある。\n🔧手法: 汎用の deep research を医療向けに発展させる。\n📊結果: 要旨の取得範囲では数値は不明。\n💡意義: 医療領域での証拠統合型レポート生成に向けた取り組み。\n⚠️限界: 詳細は未確認。\n\n5. Keep Moving, Robot | 👍39 | https://arxiv.org/abs/2612.35234\n🎯背景: VLM がロボット操作エージェントとして、カメラ・状態・指示から終端効果器コマンドを直接生成できるようになった。\n🔧手法: 動作を止めずに連続して動かすための手法(題名と要旨冒頭より)。\n📊結果: 要旨の取得範囲では数値は不明。\n💡意義: VLM ベースのロボット制御の実用化に関わる。\n⚠️限界: 詳細は未確認。\n\n6. LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans | 👍39 | https://arxiv.org/abs/2612.34577\n🎯背景: 実環境の画像から物理シミュレーションの出発点となる編集可能な 3D シーンが求められる。\n🔧手法: 実環境の画像から、エージェントによって編集可能な 3D シーンを再構成する。\n📊結果: 撮影した視点を再現するシーンのデータセットを公開。\n💡意義: シミュレーション用の高精細 3D 資産の供給源になる。\n⚠️限界: 規模や品質の詳細は未確認。\n\n7. CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation | 👍36 | https://arxiv.org/abs/2612.34071\n🎯背景: 実世界での試行錯誤はコストが高く、ロボットの経験獲得を制限する。\n🔧手法: 多様なシミュレーションの中でエージェントの方策を進化させ、実機へ転移する real-to-sim-to-real 枠組み。\n📊結果: 要旨の取得範囲では数値は不明。\n💡意義: 実機試行を減らして方策を改善する道筋。\n⚠️限界: 詳細は未確認。\n\n8. SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation | 👍33 | https://arxiv.org/abs/2612.29342\n🎯背景: 汎用なロボットエージェントは遅く、既存の WAM は数十億パラメータ級に依存している。\n🔧手法: ローリング式のマルチホライズン潜在 world-action model をゼロから学習する。\n📊結果: 要旨の取得範囲では数値は不明。\n💡意義: 小型でリアルタイムな操作モデルの可能性を示す。\n⚠️限界: 詳細は未確認。\n\n9. Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges | 👍29 | https://arxiv.org/abs/2612.31362\n🎯背景: 環境を知覚・表現・推論し行動する空間知能は AGI への基盤的課題。\n🔧手法: 基礎・アーキテクチャ・手法・応用・課題を整理するサーベイ。\n📊結果: サーベイ論文のため実験結果はなし。\n💡意義: 空間知能の全体像を把握する入口になる。\n⚠️限界: 網羅性や最新性は原文で要確認。\n\n10. Intellect-4 | 👍23 | https://arxiv.org/abs/2612.35428\n🎯背景: オープンウェイトモデルの長時間エージェント作業は、後学習データ・環境・ハーネス・RL 基盤の共同設計に左右される。\n🔧手法: これらを共同設計した INTELLECT-4 を提示する。\n📊結果: 要旨の取得範囲では数値は不明。\n💡意義: オープンウェイトでのエージェント開発の事例。\n⚠️限界: 詳細は未確認。\n\n",
+  "fetched_at": "2026-12-22T22:04:13.119035+00:00",
+  "papers": [
+    {
+      "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+      "upvotes": 174,
+      "id": "2612.34628",
+      "abstract": "Teams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in d"
+    },
+    {
+      "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+      "upvotes": 162,
+      "id": "2612.18102",
+      "abstract": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contaminat"
+    },
+    {
+      "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+      "upvotes": 62,
+      "id": "2612.33656",
+      "abstract": "Text-code embeddings underpin modern code intelligence systems, but progress in this area is held back by a systemic problem: code retrieval benchmarks routinely treat valid alternative implementation"
+    },
+    {
+      "title": "Ichnia: From General to Medical Deep Research",
+      "upvotes": 44,
+      "id": "2612.34550",
+      "abstract": "Deep research agents search iteratively to answer factual questions or synthesize evidence from multiple sources into reports. In medicine, these agents must assess the strength and applicability of e"
+    },
+    {
+      "title": "Keep Moving, Robot",
+      "upvotes": 39,
+      "id": "2612.35234",
+      "abstract": "Vision-language models (VLMs) have emerged as native robot-use agents (RUAs). Given camera views, robot states, and a language instruction, an RUA can directly generate one end-effector (EEF) command "
+    },
+    {
+      "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+      "upvotes": 39,
+      "id": "2612.34577",
+      "abstract": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation. Th"
+    },
+    {
+      "title": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
+      "upvotes": 36,
+      "id": "2612.34071",
+      "abstract": "Real-world trial and error is costly, limiting opportunities for robots to acquire experience. We present CoSiT, a real-to-sim-to-real framework in which an agent policy evolves through varied simulat"
+    },
+    {
+      "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+      "upvotes": 33,
+      "id": "2612.29342",
+      "abstract": "While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-pa"
+    },
+    {
+      "title": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
+      "upvotes": 29,
+      "id": "2612.31362",
+      "abstract": "The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex environments, is a foundational pillar on the path toward Artificial General Int"
+    },
+    {
+      "title": "Intellect-4",
+      "upvotes": 23,
+      "id": "2612.35428",
+      "abstract": "How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTEL"
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": [
+    {
+      "slug": "projects-can-message-each-other",
+      "url": "https://claude.com/changelog/projects-can-message-each-other",
+      "title": "Projects can now message each other",
+      "date": "2026-12-22",
+      "attention": false,
+      "summary": "You can now let one project message your other projects, in beta on Pro, Max, and Ultra plans."
+    },
+    {
+      "slug": "claude-code-advisor-turns-off-by-default",
+      "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+      "title": "The experimental advisor in Claude Code turns off in January",
+      "date": "2026-12-21",
+      "attention": false,
+      "summary": "Starting January 5, 2027, the experimental advisor feature turns off when you use Claude Code through Anthropic's own API and apps, and for now you can turn it back on with an environment variable."
+    }
+  ]
+}
