@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-24",
+  "content": "# AI Daily Digest — 2026-12-24\n\n## 今日のハイライト\n- **エージェント組織化が集合知の鍵**: 自己管理型のエージェントチーム(200 票で首位)。マルチエージェント設計で役割分担の自律化が性能を左右することを示唆する。\n- **評価の信頼性に注目**: 脆弱性発見(CyberPlayground)とコード検索(Hidden Positives)の両方で、ベンチマークの汚染や誤判定の問題を指摘。評価指標を鵜呑みにしないための材料になる。\n- **ローカル・リアルタイムのエージェント**: WorkX(オンデバイス)と MiniSkydive(全二重)が上位に入り、プライバシー・低遅延を重視する流れが続く。\n\n\n## Claude Code / Anthropic アップデート\n\n- 新しい Claude Code のリリース: なし(取得できず)\n- claude.com/changelog の新着: なし(前回以降の未読項目は 0 件)\n- 取得できなかった物: Claude Code のリリース情報(GitHub API と Atom フィードがともに 403 で拒否された)\n\n## 注目論文 TOP 10\n\n1. **Self-Managing Agent Teams Achieve Collective Intelligence** | 👍200 | https://arxiv.org/abs/2612.34628\n   - 🎯背景: LLM エージェントのチームは、同じコストで単独では出せない「集合知」を狙うが、仕事の割り振り方が鍵になる。\n   - 🔧手法: チーム自身が作業の組織化を管理する自己管理型のエージェントチームを提案。\n   - 📊結果: 概要(冒頭)からは具体的な数値は未確認。\n   - 💡意義: マルチエージェント設計で「誰が何をやるか」の自律的な編成が性能を左右することを示唆。\n   - ⚠️限界: 要旨の冒頭のみ確認のため、評価範囲やコストは本文での確認が必要。\n\n2. **CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery** | 👍168 | https://arxiv.org/abs/2612.18102\n   - 🎯背景: LLM エージェントがリポジトリの脆弱性監査に使われ始めたが、既知 CVE を使う評価は事前学習データの汚染の恐れがある。\n   - 🔧手法: 制御可能なリポジトリ規模の脆弱性発見ベンチマークを構築。\n   - 📊結果: 概要冒頭からは数値未確認。\n   - 💡意義: 汚染を避けた形でエージェントの脆弱性発見能力を測れる。\n   - ⚠️限界: 合成・制御された環境が実世界の脆弱性をどこまで代表するかは本文で要確認。\n\n3. **Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality** | 👍100 | https://arxiv.org/abs/2612.33656\n   - 🎯背景: テキスト-コード埋め込みの評価では、有効な別実装が不正解として扱われる体系的な問題がある。\n   - 🔧手法: ベンチマーク中の「隠れた正例」を分析し、評価を見直す。\n   - 📊結果: 既存ベンチマークがモデル品質を過小評価していると主張。\n   - 💡意義: コード検索モデルの比較・選定の信頼性に直結する。\n   - ⚠️限界: 再ラベル付けの範囲と手法の詳細は本文で要確認。\n\n4. **WorkX: A Privacy-first and Cost-efficient AI Assistant** | 👍94 | https://arxiv.org/abs/2612.36899\n   - 🎯背景: デスクトップエージェントはクラウド推論に依存し、プライバシーとコストの懸念がある。\n   - 🔧手法: オンデバイス推論を活用したプライバシー重視・低コストの AI アシスタント。\n   - 📊結果: 概要冒頭からは数値未確認。\n   - 💡意義: ローカル実行の実用的なエージェントへの道筋。\n   - ⚠️限界: オンデバイスモデルの性能上限は本文で要確認。\n\n5. **MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction** | 👍84 | https://arxiv.org/abs/2612.35593\n   - 🎯背景: コンピュータ操作エージェントは人間とのリアルタイム協調へ向かうが、既存の OSS はターン制で重い推論に頼っている。\n   - 🔧手法: 全二重(同時に聞きつつ操作する)のオープンソースエージェントを探求。\n   - 📊結果: 概要冒頭からは数値未確認。\n   - 💡意義: 人と AI がデスクトップで並行作業する体験に近づく。\n   - ⚠️限界: 実環境での安定性は本文で要確認。\n\n6. **Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots** | 👍76 | https://arxiv.org/abs/2612.35514\n   - 🎯背景: コーディングエージェントの推論・ツール利用・継続学習をヒューマノイドの動作学習に活かしたい。\n   - 🔧手法: エージェントが自己改善しながらモーションを合成する枠組み(3 つの着眼点に基づく)。\n   - 📊結果: 概要冒頭からは数値未確認。\n   - 💡意義: ロボット動作生成にエージェント的な自己改善ループを持ち込む。\n   - ⚠️限界: 実機への転移は本文で要確認。\n\n7. **AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles** | 👍55 | https://arxiv.org/abs/2612.30173\n   - 🎯背景: 基盤モデルと実行ハーネスを組み合わせたロボットエージェントは、多くが単一タスク向け。\n   - 🔧手法: 人との同時対話と常駐的な役割を両立するリアルタイムのエージェント型ロボティクス。\n   - 📊結果: 概要冒頭からは数値未確認。\n   - 💡意義: 失敗からの回復を含む継続運用型ロボットへの一歩。\n   - ⚠️限界: 評価条件は本文で要確認。\n\n8. **Ichnia: From General to Medical Deep Research** | 👍52 | https://arxiv.org/abs/2612.34550\n   - 🎯背景: 医療では証拠の強さや適用可能性を見極める深い調査エージェントが求められる。\n   - 🔧手法: 一般的な Deep Research を医療向けに特化させる。\n   - 📊結果: 概要冒頭からは数値未確認。\n   - 💡意義: 医療文献の統合・報告の質向上に寄与しうる。\n   - ⚠️限界: 臨床での検証水準は本文で要確認。\n\n9. **LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans** | 👍45 | https://arxiv.org/abs/2612.34577\n   - 🎯背景: 実環境の画像から物理シミュレーションの出発点となる編集可能な 3D シーンが欲しい。\n   - 🔧手法: エージェントが実世界のスキャンから高精細な 3D シーンをモデリングしデータセット化。\n   - 📊結果: 撮影ビューを再現する編集可能な 3D シーン集を公開。\n   - 💡意義: シミュレーションやロボット学習の素材として使える。\n   - ⚠️限界: 規模・多様性は本文で要確認。\n\n10. **Keep Moving, Robot** | 👍43 | https://arxiv.org/abs/2612.35234\n   - 🎯背景: VLM がロボット操作エージェントとして、画像・状態・指示から末端効果器コマンドを直接出せるようになった。\n   - 🔧手法: ロボットが止まらずに動き続けるための VLM ベースの制御を扱う。\n   - 📊結果: 概要冒頭からは数値未確認。\n   - 💡意義: VLM 駆動ロボットの応答性改善につながる可能性。\n   - ⚠️限界: 詳細は本文で要確認。\n\n",
+  "fetched_at": "2026-12-23T22:03:41.259627+00:00",
+  "papers": [
+    {
+      "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+      "upvotes": 200,
+      "id": "2612.34628",
+      "abstract": "Teams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in d"
+    },
+    {
+      "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+      "upvotes": 168,
+      "id": "2612.18102",
+      "abstract": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contaminat"
+    },
+    {
+      "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+      "upvotes": 100,
+      "id": "2612.33656",
+      "abstract": "Text-code embeddings underpin modern code intelligence systems, but progress in this area is held back by a systemic problem: code retrieval benchmarks routinely treat valid alternative implementation"
+    },
+    {
+      "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+      "upvotes": 94,
+      "id": "2612.36899",
+      "abstract": "As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. Recent advances have enabled on-devi"
+    },
+    {
+      "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+      "upvotes": 84,
+      "id": "2612.35593",
+      "abstract": "Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time"
+    },
+    {
+      "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+      "upvotes": 76,
+      "id": "2612.35514",
+      "abstract": "We study agentic humanoid robot learning through self-improving motion synthesis, leveraging coding agents' reasoning, tool use, and continual learning. Our approach rests on three insights: (1) high-"
+    },
+    {
+      "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
+      "upvotes": 55,
+      "id": "2612.30173",
+      "abstract": "Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from failures without task-specific retraining. Existing systems typically target single-"
+    },
+    {
+      "title": "Ichnia: From General to Medical Deep Research",
+      "upvotes": 52,
+      "id": "2612.34550",
+      "abstract": "Deep research agents search iteratively to answer factual questions or synthesize evidence from multiple sources into reports. In medicine, these agents must assess the strength and applicability of e"
+    },
+    {
+      "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+      "upvotes": 45,
+      "id": "2612.34577",
+      "abstract": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation. Th"
+    },
+    {
+      "title": "Keep Moving, Robot",
+      "upvotes": 43,
+      "id": "2612.35234",
+      "abstract": "Vision-language models (VLMs) have emerged as native robot-use agents (RUAs). Given camera views, robot states, and a language instruction, an RUA can directly generate one end-effector (EEF) command "
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": []
+}
