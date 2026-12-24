@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-25",
+  "content": "# AI Daily Digest — 2026-12-25\n\n## 今日のハイライト\n- **WebsiteBench**: 最良モデルでも全体の合格率は26.1%以下で、対話ワークフローは21.8%にとどまる。エージェントの実力を測る厳しい基準になる。\n- **エージェントの自己改善と安全性**: med-e1 と Agent-Venus は、自己改善ループで基盤や安全性を育てる流れを示している。能力と安全の両立が主題になりつつある。\n- **ロボットの高速化と安全化**: OneFlow(推論の並列化)と WorldRUA(実機の前に世界モデルで検証)が実機運用の壁を下げる。\n\n\n## Claude Code / Anthropic アップデート\n\n### Claude 製品の更新(claude.com/changelog)\n- 前回以降の新規項目はありませんでした。\n\n取得できなかった物: Claude Code のリリース情報(GitHub API / Atom とも 403 Forbidden)\n\n## 注目論文 TOP 10\n\n**1. WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration? | 👍192 | https://arxiv.org/abs/2612.39766**\n- 🎯背景: エージェントがブラウザ操作だけでウェブサイトを再現できるかは未検証。\n- 🔧手法: 専門家が作った70のフルスタックサイトを、16時間かけて探索し、オフライン複製を作らせるベンチマーク(隠しテスト46,916件)。\n- 📊結果: 8つの最新モデルの合格率は7.3〜26.1%。最良の Claude Opus 5.5 でも、個別ページ応答は71.2%、対話ワークフローは21.8%。\n- 💡意義: 探索不足など3つの失敗モードを特定し、エージェント開発の課題を示した。\n- ⚠️限界: 対象は70サイトで、16時間という設定に結果が依存する。\n\n**2. Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents | 👍165 | https://arxiv.org/abs/2612.37536**\n- 🎯背景: 長期記憶の書き込みをプロンプトだけの汎用LLMに任せると、網羅性・構造の一貫性・コストを両立しにくい。\n- 🔧手法: Qwen3.5-9B ベースの専用記憶ライターMemoraX W1。5項目の統一形式で、SFT後に2段階のRL(回答品質+出力長ペナルティ)を行う。\n- 📊結果: 要旨の範囲では、独自の評価枠組みとプライベートなベンチマークを整備した。\n- 💡意義: 小型の専用モデルで記憶管理を担う方向を示した。\n- ⚠️限界: 評価ベンチマークが非公開で、第三者による検証が難しい。\n\n**3. Parallelizing Flows for One-Pass Action Generation (OneFlow) | 👍92 | https://arxiv.org/abs/2612.37079**\n- 🎯背景: フロー型ロボット方策は反復的なデノイズが遅く、閉ループの応答性が落ちる。\n- 🔧手法: ノイズ段階をずらした行動チャンクのパイプラインを保持し、1回の順伝播で複数段階を並列に進める。\n- 📊結果: 既存の学習済みフロー方策にそのまま適用できる汎用枠組み(詳細な数値は要旨に記載なし)。\n- 💡意義: 品質を保ったまま推論を高速化できる。\n- ⚠️限界: 実機での検証範囲は要旨からは不明。\n\n**4. med-e1: Action Infrastructure for Medical Agents by Recursive Self-Improvement | 👍62 | https://arxiv.org/abs/2612.35112**\n- 🎯背景: 医療エージェントに必要な参照源・ツール・臨床スキルを手作業で整備し続けるのは困難。\n- 🔧手法: 75の参照源を扱う15のツールと段階的な臨床スキルのプラグイン群を、提案役が編集し、検証タスクで採否を決める自己改善で構築。\n- 📊結果: 要旨の範囲では、人手の介入を減らしてライブラリを育てられることを示した。\n- 💡意義: 診療科が増えても基盤を維持しやすくなる。\n- ⚠️限界: 参照源の提供に人手が必要で、臨床での安全性検証は別途必要。\n\n**5. Concentrated Gradients Amplify Forgetting (DiGPro) | 👍61 | https://arxiv.org/abs/2612.32044**\n- 🎯背景: マルチモーダルLLMの逐次学習では破滅的忘却が起きる。\n- 🔧手法: LoRAのFisher情報から、更新が一部パラメータに集中すると忘却が増えると分析。直近の勾配の支配的な方向を射影で抑える DiGPro を提案。\n- 📊結果: 要旨の範囲では、忘却の原因を更新の集中として特定した。\n- 💡意義: 継続的な命令チューニングの実用的な対策になる。\n- ⚠️限界: LoRAベースの設定に限った分析。\n\n**6. Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence | 👍53 | https://arxiv.org/abs/2612.39625**\n- 🎯背景: 小型モデルでは、能力と安全性の両立が難しく、安全対策で過剰拒否や性能低下が起きやすい。\n- 🔧手法: MoEエージェント2種(125BA6B、35BA3B)を、失敗や高コストな成功から環境・実行基盤・監督を共進化させる自己改善ループで育て、意図・根拠・権限の反実仮想で安全を訓練。\n- 📊結果: 要旨の範囲では、能力と安全のフロンティアを押し上げたと主張。\n- 💡意義: 安全性を後付けでなく内在化する設計を示した。\n- ⚠️限界: 独立した再現と評価が必要。\n\n**7. EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works | 👍35 | https://arxiv.org/abs/2612.34004**\n- 🎯背景: 既存のベンチマークは課題別の微調整に依存し、汎化を測れない。\n- 🔧手法: 汎化を10の次元に分解。実験室568課題と実世界50課題で、少数ショット・ゼロショット・文脈内学習の3トラックを評価。\n- 📊結果: 要旨の範囲では、45の動作と416の物体にわたる評価基盤を構築した。\n- 💡意義: 実験室から実世界への転移を測れる。\n- ⚠️限界: 実世界課題は50件と少ない。\n\n**8. Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation | 👍32 | https://arxiv.org/abs/2612.37032**\n- 🎯背景: 人の一人称視点の動画は大量にあるが、ロボット学習には接触や触覚の教師信号が必要。\n- 🔧手法: 手のメッシュ上に姿勢・接触・触覚応答を表す EHI を定義し、4フレームのRGBから予測する FeelFormer を、触覚グローブの計測で学習。\n- 📊結果: 14のデータセットで評価。実グローブ映像で関節誤差を2.0mm減らし、応答の cIoU を9.0ポイント改善。\n- 💡意義: 動画から触覚情報を推定でき、ロボット学習のデータ源が広がる。\n- ⚠️限界: 触覚グローブでの計測データが前提。\n\n**9. LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery | 👍31 | https://arxiv.org/abs/2612.34691**\n- 🎯背景: AIエージェントがヒト遺伝学で一貫した科学的発見を行えるかを測る厳密な試験がない。\n- 🔧手法: 2022〜2026年の新発見を、2022年以前に時間固定したマルチオミクスのサンドボックス上の課題に変換し、変異の順位付けや機序の検証を評価。\n- 📊結果: 要旨の範囲では、継続的に拡張できる評価環境を提示した。\n- 💡意義: 知識の暗記ではなくツールを使った推論を測れる。\n- ⚠️限界: 新発見が増えるほど課題の更新が必要。\n\n**10. WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model | 👍30 | https://arxiv.org/abs/2612.38306**\n- 🎯背景: ロボットは元に戻せず、エージェントは試行錯誤を毎回やり直している。\n- 🔧手法: 行動しながら世界モデルを育て、プログラムをモデル上で試し、安全と確認できた手順だけを実機で実行する。次の一手に必要な精度だけを持つ「foveated」モデル。\n- 📊結果: ロボットデータも学習も不要で動かせると主張(詳細は要旨に記載なし)。\n- 💡意義: 実機での試行錯誤を減らし、安全性を高められる。\n- ⚠️限界: 世界モデルの精度に安全性が左右される。\n\n",
+  "fetched_at": "2026-12-24T22:03:51.297008+00:00",
+  "papers": [
+    {
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "upvotes": 192,
+      "id": "2612.39766",
+      "abstract": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to ex"
+    },
+    {
+      "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+      "upvotes": 165,
+      "id": "2612.37536",
+      "abstract": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously "
+    },
+    {
+      "title": "Parallelizing Flows for One-Pass Action Generation",
+      "upvotes": 92,
+      "id": "2612.37079",
+      "abstract": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrifici"
+    },
+    {
+      "title": "med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement",
+      "upvotes": 62,
+      "id": "2612.35112",
+      "abstract": "Tackling a clinical task often requires a medical agent to consult reference sources and to judge whether their recommendations apply to the patient at hand. The sources, the tools that reach them and"
+    },
+    {
+      "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+      "upvotes": 61,
+      "id": "2612.32044",
+      "abstract": "Multimodal Large Language Models (MLLMs) trained on sequential tasks suffer from catastrophic forgetting. We study this problem in LoRA-based multimodal continual instruction tuning. By analyzing the "
+    },
+    {
+      "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+      "upvotes": 53,
+      "id": "2612.39625",
+      "abstract": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure saf"
+    },
+    {
+      "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+      "upvotes": 35,
+      "id": "2612.34004",
+      "abstract": "Scalable pretraining and self-improvement of foundation models are promising approaches to embodied generalization, but current benchmarks rely on abundant task-specific fine-tuning that may mask or e"
+    },
+    {
+      "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+      "upvotes": 32,
+      "id": "2612.37032",
+      "abstract": "Human egocentric video captures dexterous manipulation at scale. Robots learning from it need supervision for hand-object approach, contact onset, and changes in tactile response during contact. Touch"
+    },
+    {
+      "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
+      "upvotes": 31,
+      "id": "2612.34691",
+      "abstract": "Translating human genetic associations into causal disease genes, functional variants, and mechanistic explanations lies at the heart of genomic medicine and drug target discovery. While LLM-powered a"
+    },
+    {
+      "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+      "upvotes": 30,
+      "id": "2612.38306",
+      "abstract": "Robot-use agents let an off-the-shelf language-model agent operate a robot through software, with no robot data and no training. A coding agent, however, owes much of its competence to its environment"
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": []
+}
