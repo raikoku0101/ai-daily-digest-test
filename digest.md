@@ -1,86 +1,88 @@
-# AI Daily Digest — 2026-12-27
+# AI Daily Digest — 2026-12-28
 
 ## 今日のハイライト
-- **ハーネスの自己改善が主役**: 上位の RSIBench、Multivac-RSI、RSI-Galaxy はどれも、エージェントが自分の足場を改善する話。重みを変えずに性能を上げる流れが、評価基盤の整備段階に入った。
-- **評価の見直し**: 3DGameAgentBench は、最新ターンだけのテストでは順位が入れ替わることを示した。多ターンの開発エージェントでは、過去要件の維持も測る必要がある。
-- **ハイブリッド LLM の実用課題**: ReSink は、KV 退避で起きる繰り返しループの原因を特定し、学習不要の修正を示した。長文脈の推論コスト削減に関わる。
+- **ハーネスの自己改善が論文の主役**: RSIBench・Multivac-RSI・RSI-Galaxy と、エージェントが自分の足場(ハーネス)を改善する研究が TOP 10 に 3 本入りました。エージェント性能の鍵がモデルから周辺設計へ移っていることを示します。
+- **変化する要件への追従を測る 3DGameAgentBench が首位(229 票)**: 多ターンで仕様が変わる現実的な開発対話を評価する流れで、コーディングエージェントの実用評価が進みます。
+- **Claude 側は新着なし、Claude Code 版情報は取得失敗**: changelog に新規項目はなく、GitHub への 403 で Claude Code のリリースは確認できていません。
 
 
 ## Claude Code / Anthropic アップデート
 
-新しく確認できた更新はありません(前回以降の claude.com/changelog の新規項目は 0 件)。
+新着なし。claude.com/changelog は前回以降の新しい項目がありませんでした。
 
-取得できなかった物: Claude Code のリリース情報(GitHub API と Atom フィードがどちらも 403 Forbidden)
+取得できなかった物: Claude Code のリリース情報(GitHub API・Atom フィードとも HTTP 403)
 
 ## 注目論文 TOP 10
 
-1. RSIBench: Can AI Agents Improve Their Own Harnesses? | 👍180 | https://arxiv.org/abs/2612.41450
-🎯背景: エージェントのハーネス(文脈・ツール・フィードバックの足場)を進化させれば再帰的自己改善に近づけるのか、という問いがあった。
-🔧手法: モデルの重みは固定し、エージェントが自分の軌跡からオープンソースの Pi ハーネスを書き換える。訓練タスクで性能が上がれば採用する。これを繰り返す。
-📊結果: 未見タスクへの汎化も評価する設計。どの変更が効くかも分析している(抜粋した要旨の範囲)。
-💡意義: 自己改善を測る共通の物差しになる。
-⚠️限界: 要旨だけ確認しており、詳細な数値は未確認。
+(注: 取得できたのは各論文の要旨の冒頭 200 文字のみのため、手法・結果・限界は要旨から読み取れる範囲に限っています。)
 
-2. 3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements | 👍142 | https://arxiv.org/abs/2612.41291
-🎯背景: 要件が追加・変更・撤回される多ターン対話では、最新の依頼だけをテストすると壊れた機能を見逃す。
-🔧手法: ブラウザ 3D ゲーム 65 本、依頼 529 件を追い、依頼履歴から各ビルドのテスト内容と期待値を決める。
-📊結果: 25 構成のうち上位 2 つが、過去要件のテストを加えると順位が入れ替わった。1,525 ビルドを両方のテストで評価した。
-💡意義: 「最後のターンだけ通る」評価の危うさを示した。
-⚠️限界: 対象はブラウザ 3D ゲームに限られる。
+1. 3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements | 229 upvotes | https://arxiv.org/abs/2612.41291
+   - 🎯背景: コーディングエージェントは自然言語から遊べる 3D ゲームを作れるが、実際の対話では要件の追加・修正・撤回が続く。
+   - 🔧手法: 要件が変化し続ける状況で最新の要求への対応度を測るベンチマーク。
+   - 📊結果: 要旨の冒頭部分には記載なし。
+   - 💡意義: 一発生成ではなく多ターンの仕様変更への追従力を測れる。
+   - ⚠️限界: 詳細な評価結果は未確認。
 
-3. ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM | 👍76 | https://arxiv.org/abs/2612.32186
-🎯背景: ハイブリッド LLM で KV を捨てつつ再帰状態を残すと、激しい繰り返しループに陥る。
-🔧手法: ゼロ初期線形状態が境界語を共通の sink キーに写す仕組みが、状態の持ち越しで消えると診断した。境界トークンだけをゼロ状態から評価する、学習不要の ReSink を提案する。
-📊結果: 9 つのハイブリッド系列で現象を確認した。
-💡意義: 長文脈の推論コスト削減(KV 退避)をハイブリッドで使いやすくする。
-⚠️限界: 修正の効果の大きさは要旨からは未確認。
+2. RSIBench: Can AI Agents Improve Their Own Harnesses? | 186 upvotes | https://arxiv.org/abs/2612.41450
+   - 🎯背景: 再帰的自己改善(RSI)は、AI が自分を改善し更新版が同じ過程を繰り返す循環が前提。
+   - 🔧手法: エージェントのハーネス(文脈の扱いなどを決める足場)を AI 自身が改善できるかを測るベンチマーク。
+   - 📊結果: 要旨の冒頭部分には記載なし。
+   - 💡意義: ハーネスの重要性が増す中、自己改善能力を定量化する土台になる。
+   - ⚠️限界: 詳細は未確認。
 
-4. Omni-Agent: Harnessing Agents for Any Modality | 👍65 | https://arxiv.org/abs/2612.35524
-🎯背景: ネイティブなオムニモーダルモデルは、整理された 126 モダリティのうち 15 しか扱えない。
-🔧手法: 学習不要のオープンソースのハーネス。Sense 層が 11 のデータ形式ごとに知覚オペレータを付け、Mind 層が独立した軌跡で解き、食い違えば再測定する。
-📊結果: 知覚の採点を行っている(数値は抜粋外)。
-💡意義: 任意の LLM を医療ボリュームや地震波などにも使える。
-⚠️限界: 詳細な数値は未確認。
+3. ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM | 78 upvotes | https://arxiv.org/abs/2612.32186
+   - 🎯背景: 線形再帰とソフトマックス注意を交互に重ねるハイブリッド LLM は、KV キャッシュを抑えて長文脈を扱う。
+   - 🔧手法: 古い KV を捨てつつ再帰状態を保持すると何が起きるかを分析(attention sink への影響)。
+   - 📊結果: 保持した再帰状態が attention sink を壊すことが題名で示唆されている。
+   - 💡意義: ハイブリッドモデルの長文脈推論での KV 退避設計に関わる。
+   - ⚠️限界: 詳細は未確認。
 
-5. Organizational AGI: From Autonomous Agents to Self-Evolving Organizations | 👍59 | https://arxiv.org/abs/2612.31967
-🎯背景: 固定役割のエージェント連鎖は長期では、文脈の消失や共有ファイルの無検証編集による連鎖エラーで崩れる。
-🔧手法: 汎用知能の単位を単一モデルから、持続し自己進化するエージェント組織へ移す枠組みを提示する。
-📊結果: 概念・立場を述べる論文で、要旨からは定量結果は読み取れない。
-💡意義: マルチエージェント設計の議論の軸になる。
-⚠️限界: 実証の程度は未確認。
+4. Omni-Agent: Harnessing Agents for Any Modality | 68 upvotes | https://arxiv.org/abs/2612.35524
+   - 🎯背景: 医療ボリューム、生理・地震信号、レーダー、3D スキャンなど、テキスト・画像・音声・動画以外のデータが多い。
+   - 🔧手法: エージェントを使って任意のモダリティを扱う枠組み。
+   - 📊結果: 要旨の冒頭部分には記載なし。
+   - 💡意義: ネイティブなオムニモデルが届かない領域へ広げる狙い。
+   - ⚠️限界: 詳細は未確認。
 
-6. Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate | 👍48 | https://arxiv.org/abs/2612.39353
-🎯背景: 自己改善の手法と実験環境がばらばらで、安全な実行と評価が難しい。
-🔧手法: 進化アルゴリズムを組み換えられる Unified Loop と、多様な機器・環境への制御されたアクセスを担う Unified Gate を組み合わせる。
-📊結果: テキスト・画像・動画・音声と、CPU/GPU/KVM デスクトップ/コンテナ/3D シミュレータで検証した。
-💡意義: 自己改善の基盤を共通化する。
-⚠️限界: 個別の性能数値は未確認。
+5. Organizational AGI: From Autonomous Agents to Self-Evolving Organizations | 62 upvotes | https://arxiv.org/abs/2612.31967
+   - 🎯背景: 大きな成果は個人ではなく、役割・共有記憶を持つ組織から生まれる、という問題意識。
+   - 🔧手法: 自律エージェントから自己進化する組織へ発展させる構想の提示。
+   - 📊結果: 要旨の冒頭部分には記載なし。
+   - 💡意義: 単体エージェントから組織単位の AGI へ視点を移す。
+   - ⚠️限界: 構想論文の可能性があり、実証は未確認。
 
-7. WorldVerse: Any Views To Compose, One World To Traverse | 👍37 | https://arxiv.org/abs/2612.39578
-🎯背景: 視点ベースは軌跡の滑らかさを保証せず、軌跡ベースの動画モデルは遷移フレームに計算を使い、経路間の一貫性が弱い。
-🔧手法: フレーム単位の VAE 潜在と双方向の結合注意で視点を分離し、姿勢ランクに基づく RankRoPE で滑らかさと空間記憶を得る。
-📊結果: 要旨の範囲では定量結果は未確認。
-💡意義: カメラ制御付きの 3D 世界生成を一つのモデルにまとめる。
-⚠️限界: 評価の詳細は未確認。
+6. Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate | 48 upvotes | https://arxiv.org/abs/2612.39353
+   - 🎯背景: 任意の対象を多様な目的に向けて進化させたい。
+   - 🔧手法: 改善アルゴリズムと対象を仲介する、統一ループとゲートを持つ RSI プラットフォーム。
+   - 📊結果: 要旨の冒頭部分には記載なし。
+   - 💡意義: 汎用的な自己改善の共通基盤を目指す。
+   - ⚠️限界: 詳細は未確認。
 
-8. RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents | 👍34 | https://arxiv.org/abs/2612.41368
-🎯背景: 長い手順のツール利用エージェントでは、ハーネスの出来が信頼性を左右する。
-🔧手法: Evolve(Prompt/Plan/Tool/Memory/Compact の 5 モジュールを最適化)、Scale(1,000 超の MCP サービスから 10,000 超のタスクを構築)、Internalize(ハーネスの学習時蒸留)の 3 段。
-📊結果: 数値は抜粋外。
-💡意義: ハーネス改善を学習に取り込む道筋を示す。
-⚠️限界: 詳細は未確認。
+7. WorldVerse: Any Views To Compose, One World To Traverse | 37 upvotes | https://arxiv.org/abs/2612.39578
+   - 🎯背景: 限られた観測から整合的な 3D 世界を生成し、疎な視点・連続軌道・複数経路で移動したい。
+   - 🔧手法: 視点ベースのモデルの課題を踏まえ、任意の視点から一つの世界を構成する生成世界モデル。
+   - 📊結果: 要旨の冒頭部分には記載なし。
+   - 💡意義: 視点間の整合性を保った世界生成に寄与しうる。
+   - ⚠️限界: 詳細は未確認。
 
-9. PixRenderer: VAE-Free Streaming Generative Reference Rendering | 👍32 | https://arxiv.org/abs/2612.41443
-🎯背景: ゲームエンジンの粗い出力を写実動画にする際、3D VAE が遅延・色の染み・復号の遅さを生む。
-🔧手法: 推論時に VAE を使わない 5B のストリーミング生成レンダラー。色を変えた参照から幾何を学び、符号化した構造を再利用し、参照への忠実度を利用者が調整できる。
-📊結果: 数値は抜粋外。
-💡意義: 対話的に使えるレンダリングに近づく。
-⚠️限界: 詳細は未確認。
+8. PixRenderer: VAE-Free Streaming Generative Reference Rendering | 35 upvotes | https://arxiv.org/abs/2612.41443
+   - 🎯背景: ゲームエンジンやシミュレータの粗い出力を写実的な動画にする際、チャンクごとの低遅延が必要。
+   - 🔧手法: VAE を使わないストリーミング型の生成レンダラー。
+   - 📊結果: 要旨の冒頭部分には記載なし。
+   - 💡意義: 対話的な用途での効率化が狙い。
+   - ⚠️限界: 詳細は未確認。
 
-10. LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence | 👍32 | https://arxiv.org/abs/2612.38897
-🎯背景: コンピュータ操作エージェントや身体性 AI には、高フレームレートの映像知覚が必要。
-🔧手法: 4B/9B のモデルで、オフラインとストリーミングの映像理解を共有重みで統一する。コーデックのビット列からトークンを選ぶ Adaptive Peak-Canvas により最大 30 fps に対応し、fork-and-commit の二重推論で応答中も知覚を続ける。
-📊結果: 数値は抜粋外。
-💡意義: 映像理解を連続的な知覚へ寄せる。
-⚠️限界: 詳細は未確認。
+9. RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents | 34 upvotes | https://arxiv.org/abs/2612.41368
+   - 🎯背景: 長期のツール利用エージェントの信頼性は、プロンプト・計画・ツール・記憶を束ねるハーネスに大きく依存する。
+   - 🔧手法: ハーネスを進化させ、拡大し、モデルへ内在化させる枠組み。
+   - 📊結果: 要旨の冒頭部分には記載なし。
+   - 💡意義: ハーネス設計を自動化・内在化する方向性。
+   - ⚠️限界: 詳細は未確認。
+
+10. LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence | 32 upvotes | https://arxiv.org/abs/2612.38897
+   - 🎯背景: コンピュータ操作エージェントや身体性 AI には高フレームレートの視覚認識が重要。
+   - 🔧手法: コーデックのネイティブ表現で全フレームレートのストリーミング動画を扱うモデル。
+   - 📊結果: 要旨の冒頭部分には記載なし。
+   - 💡意義: 動きの直接知覚で動画理解を強化する狙い。
+   - ⚠️限界: 詳細は未確認。
 
