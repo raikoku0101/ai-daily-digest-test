@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-28",
+  "content": "# AI Daily Digest — 2026-12-28\n\n## 今日のハイライト\n- **ハーネスの自己改善が論文の主役**: RSIBench・Multivac-RSI・RSI-Galaxy と、エージェントが自分の足場(ハーネス)を改善する研究が TOP 10 に 3 本入りました。エージェント性能の鍵がモデルから周辺設計へ移っていることを示します。\n- **変化する要件への追従を測る 3DGameAgentBench が首位(229 票)**: 多ターンで仕様が変わる現実的な開発対話を評価する流れで、コーディングエージェントの実用評価が進みます。\n- **Claude 側は新着なし、Claude Code 版情報は取得失敗**: changelog に新規項目はなく、GitHub への 403 で Claude Code のリリースは確認できていません。\n\n\n## Claude Code / Anthropic アップデート\n\n新着なし。claude.com/changelog は前回以降の新しい項目がありませんでした。\n\n取得できなかった物: Claude Code のリリース情報(GitHub API・Atom フィードとも HTTP 403)\n\n## 注目論文 TOP 10\n\n(注: 取得できたのは各論文の要旨の冒頭 200 文字のみのため、手法・結果・限界は要旨から読み取れる範囲に限っています。)\n\n1. 3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements | 229 upvotes | https://arxiv.org/abs/2612.41291\n   - 🎯背景: コーディングエージェントは自然言語から遊べる 3D ゲームを作れるが、実際の対話では要件の追加・修正・撤回が続く。\n   - 🔧手法: 要件が変化し続ける状況で最新の要求への対応度を測るベンチマーク。\n   - 📊結果: 要旨の冒頭部分には記載なし。\n   - 💡意義: 一発生成ではなく多ターンの仕様変更への追従力を測れる。\n   - ⚠️限界: 詳細な評価結果は未確認。\n\n2. RSIBench: Can AI Agents Improve Their Own Harnesses? | 186 upvotes | https://arxiv.org/abs/2612.41450\n   - 🎯背景: 再帰的自己改善(RSI)は、AI が自分を改善し更新版が同じ過程を繰り返す循環が前提。\n   - 🔧手法: エージェントのハーネス(文脈の扱いなどを決める足場)を AI 自身が改善できるかを測るベンチマーク。\n   - 📊結果: 要旨の冒頭部分には記載なし。\n   - 💡意義: ハーネスの重要性が増す中、自己改善能力を定量化する土台になる。\n   - ⚠️限界: 詳細は未確認。\n\n3. ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM | 78 upvotes | https://arxiv.org/abs/2612.32186\n   - 🎯背景: 線形再帰とソフトマックス注意を交互に重ねるハイブリッド LLM は、KV キャッシュを抑えて長文脈を扱う。\n   - 🔧手法: 古い KV を捨てつつ再帰状態を保持すると何が起きるかを分析(attention sink への影響)。\n   - 📊結果: 保持した再帰状態が attention sink を壊すことが題名で示唆されている。\n   - 💡意義: ハイブリッドモデルの長文脈推論での KV 退避設計に関わる。\n   - ⚠️限界: 詳細は未確認。\n\n4. Omni-Agent: Harnessing Agents for Any Modality | 68 upvotes | https://arxiv.org/abs/2612.35524\n   - 🎯背景: 医療ボリューム、生理・地震信号、レーダー、3D スキャンなど、テキスト・画像・音声・動画以外のデータが多い。\n   - 🔧手法: エージェントを使って任意のモダリティを扱う枠組み。\n   - 📊結果: 要旨の冒頭部分には記載なし。\n   - 💡意義: ネイティブなオムニモデルが届かない領域へ広げる狙い。\n   - ⚠️限界: 詳細は未確認。\n\n5. Organizational AGI: From Autonomous Agents to Self-Evolving Organizations | 62 upvotes | https://arxiv.org/abs/2612.31967\n   - 🎯背景: 大きな成果は個人ではなく、役割・共有記憶を持つ組織から生まれる、という問題意識。\n   - 🔧手法: 自律エージェントから自己進化する組織へ発展させる構想の提示。\n   - 📊結果: 要旨の冒頭部分には記載なし。\n   - 💡意義: 単体エージェントから組織単位の AGI へ視点を移す。\n   - ⚠️限界: 構想論文の可能性があり、実証は未確認。\n\n6. Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate | 48 upvotes | https://arxiv.org/abs/2612.39353\n   - 🎯背景: 任意の対象を多様な目的に向けて進化させたい。\n   - 🔧手法: 改善アルゴリズムと対象を仲介する、統一ループとゲートを持つ RSI プラットフォーム。\n   - 📊結果: 要旨の冒頭部分には記載なし。\n   - 💡意義: 汎用的な自己改善の共通基盤を目指す。\n   - ⚠️限界: 詳細は未確認。\n\n7. WorldVerse: Any Views To Compose, One World To Traverse | 37 upvotes | https://arxiv.org/abs/2612.39578\n   - 🎯背景: 限られた観測から整合的な 3D 世界を生成し、疎な視点・連続軌道・複数経路で移動したい。\n   - 🔧手法: 視点ベースのモデルの課題を踏まえ、任意の視点から一つの世界を構成する生成世界モデル。\n   - 📊結果: 要旨の冒頭部分には記載なし。\n   - 💡意義: 視点間の整合性を保った世界生成に寄与しうる。\n   - ⚠️限界: 詳細は未確認。\n\n8. PixRenderer: VAE-Free Streaming Generative Reference Rendering | 35 upvotes | https://arxiv.org/abs/2612.41443\n   - 🎯背景: ゲームエンジンやシミュレータの粗い出力を写実的な動画にする際、チャンクごとの低遅延が必要。\n   - 🔧手法: VAE を使わないストリーミング型の生成レンダラー。\n   - 📊結果: 要旨の冒頭部分には記載なし。\n   - 💡意義: 対話的な用途での効率化が狙い。\n   - ⚠️限界: 詳細は未確認。\n\n9. RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents | 34 upvotes | https://arxiv.org/abs/2612.41368\n   - 🎯背景: 長期のツール利用エージェントの信頼性は、プロンプト・計画・ツール・記憶を束ねるハーネスに大きく依存する。\n   - 🔧手法: ハーネスを進化させ、拡大し、モデルへ内在化させる枠組み。\n   - 📊結果: 要旨の冒頭部分には記載なし。\n   - 💡意義: ハーネス設計を自動化・内在化する方向性。\n   - ⚠️限界: 詳細は未確認。\n\n10. LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence | 32 upvotes | https://arxiv.org/abs/2612.38897\n   - 🎯背景: コンピュータ操作エージェントや身体性 AI には高フレームレートの視覚認識が重要。\n   - 🔧手法: コーデックのネイティブ表現で全フレームレートのストリーミング動画を扱うモデル。\n   - 📊結果: 要旨の冒頭部分には記載なし。\n   - 💡意義: 動きの直接知覚で動画理解を強化する狙い。\n   - ⚠️限界: 詳細は未確認。\n\n",
+  "fetched_at": "2026-12-27T22:03:26.332528+00:00",
+  "papers": [
+    {
+      "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "upvotes": 229,
+      "id": "2612.41291",
+      "abstract": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request"
+    },
+    {
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "upvotes": 186,
+      "id": "2612.41450",
+      "abstract": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use conte"
+    },
+    {
+      "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+      "upvotes": 78,
+      "id": "2612.32186",
+      "abstract": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid rec"
+    },
+    {
+      "title": "Omni-Agent: Harnessing Agents for Any Modality",
+      "upvotes": 68,
+      "id": "2612.35524",
+      "abstract": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-m"
+    },
+    {
+      "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+      "upvotes": 62,
+      "id": "2612.31967",
+      "abstract": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and o"
+    },
+    {
+      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "upvotes": 48,
+      "id": "2612.39353",
+      "abstract": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and"
+    },
+    {
+      "title": "WorldVerse: Any Views To Compose, One World To Traverse",
+      "upvotes": 37,
+      "id": "2612.39578",
+      "abstract": "Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes. View-based models synthesize separat"
+    },
+    {
+      "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "upvotes": 35,
+      "id": "2612.41443",
+      "abstract": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and f"
+    },
+    {
+      "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+      "upvotes": 34,
+      "id": "2612.41368",
+      "abstract": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and contex"
+    },
+    {
+      "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+      "upvotes": 32,
+      "id": "2612.38897",
+      "abstract": "High-frame-rate visual perception is important for computer-use agents and embodied AI. For example, GPT-6.3 Astra can perceive motion directly from video and revisit key moments at a higher frame rat"
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": []
+}
