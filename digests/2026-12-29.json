@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-29",
+  "content": "# AI Daily Digest — 2026-12-29\n\n## 今日のハイライト\n- **harness の自己改善が主題に**: RSIBench と RSI-Galaxy が上位に並び、重み固定でエージェントの足場を進化させる流れが強まっている。自己改善が未見タスクに効くかの検証基盤として重要。\n- **マルチターン評価の見直し**: 3DGameAgentBench は過去要件のテストを加えるだけで上位 2 構成の順位が入れ替わった。最新要求だけの評価は誤解を生みうる。\n- **推論コスト削減**: 2KB Token は KV cache を 64〜72 倍圧縮しつつ LongBench で bf16 の約 99% を維持。小型 GPU での長文脈運用に効く。\n- **Claude 関連**: 新着の changelog はなし。Claude Code のリリース取得は 403 で失敗(次回まとめて取得)。\n\n\n## Claude Code / Anthropic アップデート\n\n新着の Claude Code の版と claude.com の changelog の項目はありませんでした(changelog は既読以降の新着なし)。\n\n取得できなかった物: Claude Code のリリース情報(GitHub API と Atom フィード代用の両方が 403 Forbidden で拒否された。次回実行時に前回の版から先をまとめて拾う)。\n\n## 注目論文 TOP 10\n\n1. **3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements** | 👍240 | https://arxiv.org/abs/2612.41291\n   - 🎯背景: コーディングエージェントは自然言語から 3D ゲームを作れるが、対話の途中で要件が追加・変更・撤回される。\n   - 🔧手法: 65 本のブラウザ 3D ゲームと 529 件の要求を追い、要求履歴からテスト内容と期待値を決めて各ビルドを評価。過去ビルドへテストを再適用し、失敗がいつ現れたかも調べる。\n   - 📊結果: 25 構成の比較で、過去要件のテストを加えると上位 2 つの順位が入れ替わった。\n   - 💡意義: 最新要求だけの評価では見逃す、機能の壊れや変更の維持を測れる。\n   - ⚠️限界: ブラウザ 3D ゲームという領域に限られる(要約からの判断)。\n\n2. **RSIBench: Can AI Agents Improve Their Own Harnesses?** | 👍192 | https://arxiv.org/abs/2612.41450\n   - 🎯背景: 再帰的自己改善の現実的な形として、モデル重みは固定しエージェントの harness を進化させる方式が注目されている。\n   - 🔧手法: エージェントが実行軌跡から自分の Pi harness を改訂し、訓練タスクで改善すれば採用、を繰り返すベンチマーク。\n   - 📊結果: 要約の範囲では数値結果は未確認(未見のタスクへの汎化も評価対象)。\n   - 💡意義: 自己改善が未見タスクに効くか、どの変更が効くかを検証する土台になる。\n   - ⚠️限界: 単一の open-source harness が対象で、他の構成への一般化は不明。\n\n3. **One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction (Uspace)** | 👍84 | https://arxiv.org/abs/2612.41456\n   - 🎯背景: 3D 再構成モデルは推論できず、MLLM は幾何を出さないか外部 3D モジュールに頼る。\n   - 🔧手法: 1 回の因果パスで MLLM の隠れ状態から各フレームの深度とカメラ姿勢を復号し、同じ状態で質問応答と応答タイミングも決める。\n   - 📊結果: 要約の範囲では数値は未確認。\n   - 💡意義: 外部幾何モジュール不要で、MLLM 自体がオンライン 3D 再構成器になる。\n   - ⚠️限界: フレーム間対応が必要なため通常の ViT 処理との整合が課題(要約より)。\n\n4. **Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule** | 👍52 | https://arxiv.org/abs/2612.34357\n   - 🎯背景: Muon では重みノルムが増え続ける一方で更新ノルムはほぼ一定なため、学習率が一定でも相対的な更新幅が暗黙に縮む。\n   - 🔧手法: 更新方向は Muon のままで、更新の長さを現在の重みノルムの規定割合に設定し、全行列で同じ角度ステップのスケジュールに従わせる(ASM)。\n   - 📊結果: 要約の範囲では数値は未確認。\n   - 💡意義: Muon への drop-in な変更で、暗黙の減衰を明示的に制御できる。\n   - ⚠️限界: 大規模モデルでの効果は要確認。\n\n5. **PixRenderer: VAE-Free Streaming Generative Reference Rendering** | 👍36 | https://arxiv.org/abs/2612.41443\n   - 🎯背景: ゲームエンジン等の粗い出力を写実的な映像にする生成レンダラーは、3D VAE が遅延と色かぶりの原因になる。\n   - 🔧手法: 推論時に VAE を使わない 5B のストリーミングレンダラー。色をランダムに変えた参照から幾何を学び、参照への追従度をユーザーが指定できる。\n   - 📊結果: 要約の範囲では数値は未確認。\n   - 💡意義: 対話利用に必要な低遅延と制御性を両立する狙い。\n   - ⚠️限界: 実時間性能の詳細は本文確認が必要。\n\n6. **RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents** | 👍34 | https://arxiv.org/abs/2612.41368\n   - 🎯背景: 長期のツール利用エージェントの信頼性は、プロンプト・計画・ツール・記憶などの harness に左右される。\n   - 🔧手法: Evolve(5 モジュールをタスクごとに最適化)、Scale(1,000 以上の MCP サービスから 10,000 以上のタスクを構築)、Internalize(成功軌跡を訓練時に蒸留)の 3 段階。\n   - 📊結果: 要約の範囲では数値は未確認。\n   - 💡意義: harness の進化を学習済みモデルへ取り込む一貫した枠組み。\n   - ⚠️限界: 実環境での汎化は要確認。\n\n7. **Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent** | 👍30 | https://arxiv.org/abs/2612.37610\n   - 🎯背景: ロボットは音声で途中変更された指示に、環境をリセットせず対応する必要があるが、既存手法は音声対話や履歴を扱えない。\n   - 🔧手法: ベンチマーク Talk2Switch(LIBERO-Goal-Switch と Audio-Switch)と、対話型 harness SHINE を提案。\n   - 📊結果: 要約の範囲では数値は未確認。\n   - 💡意義: 音声での指示変更と物理制約を同時に評価できる。\n   - ⚠️限界: シミュレーション中心と思われる(要約からの推測)。\n\n8. **SteerGen: Steering LLM agents with data-temporal policies** | 👍15 | https://arxiv.org/abs/2612.39241\n   - 🎯背景: 既存ガードレールは行動の将来の帰結を見逃し、拒否後の指針も乏しいためエージェントが放棄や繰り返しミスに陥る。\n   - 🔧手法: 行動の順序とデータ値の関係を書く宣言的ポリシー言語 WO-TDL を設計し、違反時に修正のための フィードバックを返す。\n   - 📊結果: 要約の範囲では数値は未確認。\n   - 💡意義: 拒否するだけでなく進む道を示す制御。\n   - ⚠️限界: ポリシーを人が書く必要がある。\n\n9. **The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache** | 👍15 | https://arxiv.org/abs/2612.40502\n   - 🎯背景: 長文脈推論は KV cache が律速で、Qwen3-4B では 1 トークン 147 KB(bf16)。\n   - 🔧手法: 全層の K/V を 64〜72 倍の 2 KB int4 コードに圧縮し、融合 Triton カーネルで直接 attend。重みは固定で、エンコーダ/デコーダのみ 1 GPU で数時間学習。\n   - 📊結果: LongBench 8 タスクで bf16 の 98.8〜99.3% を維持し、32k RULER の needle 検索は bf16 と同等。\n   - 💡意義: 24GB GPU で同時に扱える長文脈系列数を大きく増やせる。\n   - ⚠️限界: 対象は Qwen3-4B と Llama-3.1-8B のみ。\n\n10. **Can Video Models Retake Dynamic Scenes from Extreme Viewpoints? (RetakeBench)** | 👍15 | https://arxiv.org/abs/2612.41441\n   - 🎯背景: カメラ再指定の動画生成は軌跡の無視や被写体の歪みが起きるが、実動画では参照がなく評価が難しい。\n   - 🔧手法: 元動画を再構成して疑似 4D の正解を作る、学習不要のパイプラインによる物体中心ベンチマーク。\n   - 📊結果: 要約の範囲では数値は未確認。\n   - 💡意義: カメラ追従と被写体保持を実動画で測れる。\n   - ⚠️限界: 疑似 4D 正解は再構成の精度に依存する。\n\n",
+  "fetched_at": "2026-12-28T22:03:50.154024+00:00",
+  "papers": [
+    {
+      "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "upvotes": 240,
+      "id": "2612.41291",
+      "abstract": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request"
+    },
+    {
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "upvotes": 192,
+      "id": "2612.41450",
+      "abstract": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use conte"
+    },
+    {
+      "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "upvotes": 84,
+      "id": "2612.41456",
+      "abstract": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover "
+    },
+    {
+      "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+      "upvotes": 52,
+      "id": "2612.34357",
+      "abstract": "Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update "
+    },
+    {
+      "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "upvotes": 36,
+      "id": "2612.41443",
+      "abstract": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and f"
+    },
+    {
+      "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+      "upvotes": 34,
+      "id": "2612.41368",
+      "abstract": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and contex"
+    },
+    {
+      "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+      "upvotes": 30,
+      "id": "2612.37610",
+      "abstract": "When users speak to revise ongoing tasks, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vision-language-action (VLA) task-switching"
+    },
+    {
+      "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+      "upvotes": 15,
+      "id": "2612.39241",
+      "abstract": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multi"
+    },
+    {
+      "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+      "upvotes": 15,
+      "id": "2612.40502",
+      "abstract": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token s"
+    },
+    {
+      "title": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
+      "upvotes": 15,
+      "id": "2612.41441",
+      "abstract": "Camera redirection aims to replay a monocular source video along a target trajectory. Recent video models generate plausible redirected videos, but evaluations miss clear failures. A generated video m"
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": []
+}
