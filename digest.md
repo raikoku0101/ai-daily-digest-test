@@ -1,87 +1,87 @@
-# AI Daily Digest — 2026-12-29
+# AI Daily Digest — 2026-12-30
 
 ## 今日のハイライト
-- **harness の自己改善が主題に**: RSIBench と RSI-Galaxy が上位に並び、重み固定でエージェントの足場を進化させる流れが強まっている。自己改善が未見タスクに効くかの検証基盤として重要。
-- **マルチターン評価の見直し**: 3DGameAgentBench は過去要件のテストを加えるだけで上位 2 構成の順位が入れ替わった。最新要求だけの評価は誤解を生みうる。
-- **推論コスト削減**: 2KB Token は KV cache を 64〜72 倍圧縮しつつ LongBench で bf16 の約 99% を維持。小型 GPU での長文脈運用に効く。
-- **Claude 関連**: 新着の changelog はなし。Claude Code のリリース取得は 403 で失敗(次回まとめて取得)。
+- **全二重音声モデルが2本ランクイン**: LLaDA3.0-Live と Skydive Duo。リアルタイム音声対話が研究の主流になりつつあることを示す。
+- **ストリーミング空間推論+再構成の統合**: 1位のネイティブMLLMは、推論と幾何復元を一体化する方向性を示す。
+- **リアルタイムCUAと拡散LM**: 低遅延なComputer-use agentや1B拡散推論モデルなど、小型・高速化の流れが目立つ。
+- **注意**: Claude Code の版情報は GitHub が403のため今回取得できなかった。
 
 
 ## Claude Code / Anthropic アップデート
 
-新着の Claude Code の版と claude.com の changelog の項目はありませんでした(changelog は既読以降の新着なし)。
+新しい更新はありません(claude.com/changelog は前回以降の新着なし)。
 
-取得できなかった物: Claude Code のリリース情報(GitHub API と Atom フィード代用の両方が 403 Forbidden で拒否された。次回実行時に前回の版から先をまとめて拾う)。
+取得できなかった物: Claude Code のリリース情報(GitHub API / Atom フィードが 403 で取得不可)
 
 ## 注目論文 TOP 10
 
-1. **3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements** | 👍240 | https://arxiv.org/abs/2612.41291
-   - 🎯背景: コーディングエージェントは自然言語から 3D ゲームを作れるが、対話の途中で要件が追加・変更・撤回される。
-   - 🔧手法: 65 本のブラウザ 3D ゲームと 529 件の要求を追い、要求履歴からテスト内容と期待値を決めて各ビルドを評価。過去ビルドへテストを再適用し、失敗がいつ現れたかも調べる。
-   - 📊結果: 25 構成の比較で、過去要件のテストを加えると上位 2 つの順位が入れ替わった。
-   - 💡意義: 最新要求だけの評価では見逃す、機能の壊れや変更の維持を測れる。
-   - ⚠️限界: ブラウザ 3D ゲームという領域に限られる(要約からの判断)。
+1. One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction | 👍96 | https://arxiv.org/abs/2612.41456
+   - 🎯背景: 動画ストリームの空間質問応答には幾何理解が必要だが、3D再構成モデルは幾何しか復元できない。
+   - 🔧手法: 空間推論と再構成(深度・カメラ姿勢)を1つのネイティブMLLMで統合する。
+   - 📊結果: 要旨からは詳細な数値は不明(取得した要旨は冒頭のみ)。
+   - 💡意義: 推論と明示的な幾何復元を単一モデルで扱える可能性。
+   - ⚠️限界: 要旨の一部のみ参照のため評価範囲は未確認。
 
-2. **RSIBench: Can AI Agents Improve Their Own Harnesses?** | 👍192 | https://arxiv.org/abs/2612.41450
-   - 🎯背景: 再帰的自己改善の現実的な形として、モデル重みは固定しエージェントの harness を進化させる方式が注目されている。
-   - 🔧手法: エージェントが実行軌跡から自分の Pi harness を改訂し、訓練タスクで改善すれば採用、を繰り返すベンチマーク。
-   - 📊結果: 要約の範囲では数値結果は未確認(未見のタスクへの汎化も評価対象)。
-   - 💡意義: 自己改善が未見タスクに効くか、どの変更が効くかを検証する土台になる。
-   - ⚠️限界: 単一の open-source harness が対象で、他の構成への一般化は不明。
+2. LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex | 👍62 | https://arxiv.org/abs/2612.44721
+   - 🎯背景: リアルタイムの全二重音声対話モデルの需要。
+   - 🔧手法: ストリーミング音声エンコーダ+7.9B MoE(active 1.3B)のThinker+表現力ある音声生成を統合したオープンソースモデル。
+   - 📊結果: 要旨冒頭のため数値は未確認。
+   - 💡意義: 聞く・話す・タスク委任を同時にこなす音声エージェントの基盤。
+   - ⚠️限界: 詳細な評価は原論文の確認が必要。
 
-3. **One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction (Uspace)** | 👍84 | https://arxiv.org/abs/2612.41456
-   - 🎯背景: 3D 再構成モデルは推論できず、MLLM は幾何を出さないか外部 3D モジュールに頼る。
-   - 🔧手法: 1 回の因果パスで MLLM の隠れ状態から各フレームの深度とカメラ姿勢を復号し、同じ状態で質問応答と応答タイミングも決める。
-   - 📊結果: 要約の範囲では数値は未確認。
-   - 💡意義: 外部幾何モジュール不要で、MLLM 自体がオンライン 3D 再構成器になる。
-   - ⚠️限界: フレーム間対応が必要なため通常の ViT 処理との整合が課題(要約より)。
+3. Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent | 👍33 | https://arxiv.org/abs/2612.37610
+   - 🎯背景: ユーザーが発話でタスクを修正する際、ロボットは直前の行動後の状態から計画し直す必要がある。
+   - 🔧手法: 意図変更に対応するベンチマークと対話型エージェントハーネスを提案。
+   - 📊結果: 要旨冒頭のため数値は未確認。
+   - 💡意義: 既存のVLAタスク切替評価の不足を補う。
+   - ⚠️限界: 実機での検証範囲は不明。
 
-4. **Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule** | 👍52 | https://arxiv.org/abs/2612.34357
-   - 🎯背景: Muon では重みノルムが増え続ける一方で更新ノルムはほぼ一定なため、学習率が一定でも相対的な更新幅が暗黙に縮む。
-   - 🔧手法: 更新方向は Muon のままで、更新の長さを現在の重みノルムの規定割合に設定し、全行列で同じ角度ステップのスケジュールに従わせる(ASM)。
-   - 📊結果: 要約の範囲では数値は未確認。
-   - 💡意義: Muon への drop-in な変更で、暗黙の減衰を明示的に制御できる。
-   - ⚠️限界: 大規模モデルでの効果は要確認。
+4. Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation | 👍31 | https://arxiv.org/abs/2612.45387
+   - 🎯背景: 多ロボット操作では協調と個別動作の信頼性がトレードオフになる。
+   - 🔧手法: 共有の予測モデル(Predictive Brain)で先読みしつつ各ロボットは局所的に行動。
+   - 📊結果: 要旨冒頭のため数値は未確認。
+   - 💡意義: 分散方策と集中方策の中間を狙う設計。
+   - ⚠️限界: 通信・スケールの条件は未確認。
 
-5. **PixRenderer: VAE-Free Streaming Generative Reference Rendering** | 👍36 | https://arxiv.org/abs/2612.41443
-   - 🎯背景: ゲームエンジン等の粗い出力を写実的な映像にする生成レンダラーは、3D VAE が遅延と色かぶりの原因になる。
-   - 🔧手法: 推論時に VAE を使わない 5B のストリーミングレンダラー。色をランダムに変えた参照から幾何を学び、参照への追従度をユーザーが指定できる。
-   - 📊結果: 要約の範囲では数値は未確認。
-   - 💡意義: 対話利用に必要な低遅延と制御性を両立する狙い。
-   - ⚠️限界: 実時間性能の詳細は本文確認が必要。
+5. TerraWeld: Persistent 3D Worlds from Imperfect Generated Views | 👍25 | https://arxiv.org/abs/2612.42213
+   - 🎯背景: ワールド生成には高品質な新規視点と、構造・テクスチャを保つ永続的3D再構成が必要。
+   - 🔧手法: 不完全な生成ビューから永続3Dシーンを再構成するTerraWeldを提案。
+   - 📊結果: 要旨冒頭のため数値は未確認。
+   - 💡意義: 生成ビューの欠陥に頑健な3Dワールド構築。
+   - ⚠️限界: 詳細は原論文参照。
 
-6. **RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents** | 👍34 | https://arxiv.org/abs/2612.41368
-   - 🎯背景: 長期のツール利用エージェントの信頼性は、プロンプト・計画・ツール・記憶などの harness に左右される。
-   - 🔧手法: Evolve(5 モジュールをタスクごとに最適化)、Scale(1,000 以上の MCP サービスから 10,000 以上のタスクを構築)、Internalize(成功軌跡を訓練時に蒸留)の 3 段階。
-   - 📊結果: 要約の範囲では数値は未確認。
-   - 💡意義: harness の進化を学習済みモデルへ取り込む一貫した枠組み。
-   - ⚠️限界: 実環境での汎化は要確認。
+6. Real-Time Computer Use Agents with Asymmetric Self-Play | 👍18 | https://arxiv.org/abs/2612.41976
+   - 🎯背景: Computer-use agentは推論遅延のためリアルタイム環境で使いにくい。
+   - 🔧手法: 非対称セルフプレイで小型モデルを訓練し低遅延化を狙う。
+   - 📊結果: 要旨冒頭のため数値は未確認。
+   - 💡意義: 変化し続ける環境で動くCUAの実用化に寄与。
+   - ⚠️限界: 小型モデルの能力上限は未確認。
 
-7. **Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent** | 👍30 | https://arxiv.org/abs/2612.37610
-   - 🎯背景: ロボットは音声で途中変更された指示に、環境をリセットせず対応する必要があるが、既存手法は音声対話や履歴を扱えない。
-   - 🔧手法: ベンチマーク Talk2Switch(LIBERO-Goal-Switch と Audio-Switch)と、対話型 harness SHINE を提案。
-   - 📊結果: 要約の範囲では数値は未確認。
-   - 💡意義: 音声での指示変更と物理制約を同時に評価できる。
-   - ⚠️限界: シミュレーション中心と思われる(要約からの推測)。
+7. Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training | 👍18 | https://arxiv.org/abs/2612.37545
+   - 🎯背景: 数学・コード・科学の推論を扱う拡散言語モデルを低コストで作りたい。
+   - 🔧手法: 1Bパラメータのブロック拡散LMをゼロから約89Bトークンで事前学習・微調整。
+   - 📊結果: 少ない計算資源で推論特化モデルを構築(詳細数値は未確認)。
+   - 💡意義: 拡散LMの推論研究の参入障壁を下げる。
+   - ⚠️限界: 1B規模ゆえ大型モデルとの差は残る可能性。
 
-8. **SteerGen: Steering LLM agents with data-temporal policies** | 👍15 | https://arxiv.org/abs/2612.39241
-   - 🎯背景: 既存ガードレールは行動の将来の帰結を見逃し、拒否後の指針も乏しいためエージェントが放棄や繰り返しミスに陥る。
-   - 🔧手法: 行動の順序とデータ値の関係を書く宣言的ポリシー言語 WO-TDL を設計し、違反時に修正のための フィードバックを返す。
-   - 📊結果: 要約の範囲では数値は未確認。
-   - 💡意義: 拒否するだけでなく進む道を示す制御。
-   - ⚠️限界: ポリシーを人が書く必要がある。
+8. NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale | 👍18 | https://arxiv.org/abs/2612.41334
+   - 🎯背景: LLMをGPUとNPU間で移すと予測やパラメータ更新が変わることがある。
+   - 🔧手法: 数値差異の再現・診断・修正を支援する手法/ツールを提案。
+   - 📊結果: 要旨冒頭のため数値は未確認。
+   - 💡意義: 異種ハードウェア間の再現性向上。
+   - ⚠️限界: 対象スタックの範囲は未確認。
 
-9. **The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache** | 👍15 | https://arxiv.org/abs/2612.40502
-   - 🎯背景: 長文脈推論は KV cache が律速で、Qwen3-4B では 1 トークン 147 KB(bf16)。
-   - 🔧手法: 全層の K/V を 64〜72 倍の 2 KB int4 コードに圧縮し、融合 Triton カーネルで直接 attend。重みは固定で、エンコーダ/デコーダのみ 1 GPU で数時間学習。
-   - 📊結果: LongBench 8 タスクで bf16 の 98.8〜99.3% を維持し、32k RULER の needle 検索は bf16 と同等。
-   - 💡意義: 24GB GPU で同時に扱える長文脈系列数を大きく増やせる。
-   - ⚠️限界: 対象は Qwen3-4B と Llama-3.1-8B のみ。
+9. FileMem: Remembering Personal Files at the Right Level of Detail | 👍17 | https://arxiv.org/abs/2612.42665
+   - 🎯背景: 個人ファイルアシスタントは文書・画像・音声・動画を横断して根拠を探す必要がある。
+   - 🔧手法: 再利用可能な表現を、適切な詳細度で記憶するFileMemを提案。
+   - 📊結果: 要旨冒頭のため数値は未確認。
+   - 💡意義: 繰り返し処理を減らしつつ検索と解釈を両立。
+   - ⚠️限界: プライバシー面や規模は未確認。
 
-10. **Can Video Models Retake Dynamic Scenes from Extreme Viewpoints? (RetakeBench)** | 👍15 | https://arxiv.org/abs/2612.41441
-   - 🎯背景: カメラ再指定の動画生成は軌跡の無視や被写体の歪みが起きるが、実動画では参照がなく評価が難しい。
-   - 🔧手法: 元動画を再構成して疑似 4D の正解を作る、学習不要のパイプラインによる物体中心ベンチマーク。
-   - 📊結果: 要約の範囲では数値は未確認。
-   - 💡意義: カメラ追従と被写体保持を実動画で測れる。
-   - ⚠️限界: 疑似 4D 正解は再構成の精度に依存する。
+10. Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech | 👍16 | https://arxiv.org/abs/2612.27098
+   - 🎯背景: LLMが連続的な感覚ストリームを扱う際、事後学習で得た知能を損ないがち。
+   - 🔧手法: 微分可能な潜在ブリッジングでモダリティを接続。
+   - 📊結果: 要旨冒頭のため数値は未確認。
+   - 💡意義: ドリフトのないマルチモーダル・全二重音声。
+   - ⚠️限界: 詳細は原論文参照。
 
