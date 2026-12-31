@@ -1,0 +1,69 @@
+{
+  "date": "2027-01-01",
+  "content": "# AI Daily Digest — 2027-01-01\n\n## 今日のハイライト\n- **ロボット制御**: 最先端 VLM がテキスト入出力だけで、記憶や推論の要るロボット作業をこなす。RoboMME のゼロショット成功率は 92.1%(要旨より)。専用モデル不要の流れを示す。\n- **コンピュータ操作エージェント**: SkyCUA(実時間化)と Youtu-VL-GUI(小型・多 OS)が上位に入った。遅延とコストが実用化の鍵になっている。\n- **取得の状況**: GitHub の 403 で Claude Code の版を取得できなかった。claude.com の changelog に新着はなかった。\n\n## Claude Code / Anthropic アップデート\n\n新しい Claude 製品の更新(claude.com/changelog)は 0 件でした。Claude Code の新しい版は取得できませんでした。\n\n取得できなかった物: Claude Code のリリース情報(GitHub の API と Atom フィードがどちらも 403 で拒否されたため)\n\n## 注目論文 TOP 10\n\n1. WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations | 👍107 | https://arxiv.org/abs/2612.47164\n→ 🎯背景: 最先端の視覚言語モデル(VLM)は、テキスト入力・出力だけでロボットを動かせ、記憶や推論が要る作業にも対応できる。\n🔧手法: シミュレーション上のデモンストレーションから、記憶と推論を備えたロボット制御を学習する(要旨の範囲での理解)。\n📊結果: RoboMME のゼロショット成功率は、GPT-6 などの最先端モデルで 92.1% に達する(要旨より)。\n💡意義: 専用のロボット制御モデルを作らなくても、汎用 VLM の文字入出力で記憶を要する作業が進められることを示す。\n⚠️限界: 取得したのは要旨の冒頭 200 文字のみで、WoRV-0 自身の数値は未確認。シミュレーションから実機への移行も要確認。\n\n2. Omni Agents' Last Exam | 👍93 | https://arxiv.org/abs/2612.48994\n→ 🎯背景: マルチモーダル基盤モデルとエージェントは、音声と映像の同時理解やツール実行が急速に進んでいる。\n🔧手法: 現実の専門的な音声・映像の業務を、エージェントが自力で完了できるかを測るベンチマークを提案する。\n📊結果: 要旨冒頭には具体的な数値がなく、未確認。\n💡意義: 音声・映像を扱う実務タスクでのエージェント能力を測る共通の物差しになりうる。\n⚠️限界: 結果の詳細は本文の確認が必要。\n\n3. Reelvolve: Recursively Self-Evolving Code-Video Agents | 👍78 | https://arxiv.org/abs/2612.45391\n→ 🎯背景: コード動画エージェントは 3D プログラムで場面を組み、描画した簡易動画で動画生成モデルを導く。ただしコードモデルと動画モデルの連携には課題が残る。\n🔧手法: エージェントが再帰的に自己進化する枠組みで、この連携の課題に取り組む。\n📊結果: 要旨冒頭には数値がなく、未確認。\n💡意義: コードによる精密な場面制御と動画生成モデルの表現力を組み合わせる方向を進める。\n⚠️限界: 具体的な改善幅は本文の確認が必要。\n\n4. Learning the dynamics of clinical trajectories during hospitalization | 👍67 | https://arxiv.org/abs/2612.47620\n→ 🎯背景: 医療は多様なデータを生むが、それらを一つの患者表現にまとめて、複数の臨床タスクに通用させるのは難しい。\n🔧手法: 入院中の臨床経過の動態を学習し、統一された患者表現を作る。\n📊結果: 要旨冒頭には数値がなく、未確認。\n💡意義: タスクごとにモデルを作らずに済む、汎用の患者表現につながる。\n⚠️限界: 医療への適用には、施設をまたぐ検証と安全性の確認が欠かせない。\n\n5. SkyCUA: Towards Real-Time Computer-Use Agents | 👍50 | https://arxiv.org/abs/2612.48821\n→ 🎯背景: コンピュータ操作エージェントは、画面から行動を決める。クリックのたびに推論過程を生成すると、実行が遅くなる。\n🔧手法: 二つの速度で動く(dual-speed)枠組みを導入する。\n📊結果: 要旨冒頭には数値がなく、未確認。\n💡意義: 推論の遅延を減らせれば、操作エージェントを実時間で使いやすくなる。\n⚠️限界: 速度と精度の兼ね合いは本文の確認が必要。\n\n6. PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models | 👍46 | https://arxiv.org/abs/2612.47191\n→ 🎯背景: 統合マルチモーダルモデルは、複数物体の配置や正確な空間操作といった細かい画像生成・編集が苦手。\n🔧手法: この弱点の原因に対処して、精密な生成と編集を可能にする(要旨の範囲での理解)。\n📊結果: 数値は未確認。\n💡意義: 画像の理解と生成を一つのモデルで担う流れで、精度の課題を埋める。\n⚠️限界: 評価の詳細は本文の確認が必要。\n\n7. Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use | 👍42 | https://arxiv.org/abs/2612.48633\n→ 🎯背景: 大規模モデルに頼らず、小さなモデルでコンピュータ操作を行いたい。\n🔧手法: スクリーンショット、マウス、キーボードだけで macOS・Windows・Ubuntu を操作する、公開の小型エージェントを提示する。\n📊結果: 数値は未確認。\n💡意義: 小型で複数 OS を扱えるため、導入しやすい。\n⚠️限界: 実際の性能は本文の確認が必要。\n\n8. VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout | 👍27 | https://arxiv.org/abs/2612.46430\n→ 🎯背景: マルチモーダルなアシスタントは、見る・聞く・話すを同時に行う全二重の対話へ向かっているが、映像と音声の連続した対応を持つ大規模な公開データが足りない。\n🔧手法: ストリーミングの因果的な映像・音声ロールアウトで、27k 時間の音声映像全二重対話データを構築する。\n📊結果: データ規模は 27k 時間(題名より)。性能評価は未確認。\n💡意義: 全二重の映像・音声対話を研究するための土台になる。\n⚠️限界: データの品質や偏りは本文の確認が必要。\n\n9. R-DiT: Recursive Diffusion Transformers | 👍23 | https://arxiv.org/abs/2612.48479\n→ 🎯背景: 拡散モデルは、推定回数とデノイザの容量の二つの軸で拡大されてきた。前者は、サンプリングを深くするほど効果が薄れる。\n🔧手法: 再帰的な拡散 Transformer を提案する。\n📊結果: 数値は未確認。\n💡意義: 拡大の第三の軸を示す可能性がある。\n⚠️限界: 詳細は本文の確認が必要。\n\n10. Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs? | 👍21 | https://arxiv.org/abs/2612.45939\n→ 🎯背景: ループ型 Transformer は共有した層を繰り返し適用する。ループ型 LLM は、精度が高く思考の連鎖(CoT)が短いと報告されている。\n🔧手法: ループによって CoT が本当に短くなるのかを検証する。\n📊結果: 結論は要旨冒頭では未確認。\n💡意義: 「ループで効率が上がる」という主張を問い直す。\n⚠️限界: 結論は本文の確認が必要。\n\n",
+  "fetched_at": "2026-12-31T22:04:31.138489+00:00",
+  "papers": [
+    {
+      "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "upvotes": 107,
+      "id": "2612.47164",
+      "abstract": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Ast"
+    },
+    {
+      "title": "Omni Agents' Last Exam",
+      "upvotes": 93,
+      "id": "2612.48994",
+      "abstract": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visu"
+    },
+    {
+      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+      "upvotes": 78,
+      "id": "2612.45391",
+      "abstract": "Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of un"
+    },
+    {
+      "title": "Learning the dynamics of clinical trajectories during hospitalization",
+      "upvotes": 67,
+      "id": "2612.47620",
+      "abstract": "Modern healthcare generates vast amounts of heterogeneous clinical data, yet integrating these data into unified patient representations that generalize across clinical tasks remains a fundamental cha"
+    },
+    {
+      "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+      "upvotes": 50,
+      "id": "2612.48821",
+      "abstract": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that lea"
+    },
+    {
+      "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+      "upvotes": 46,
+      "id": "2612.47191",
+      "abstract": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from "
+    },
+    {
+      "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
+      "upvotes": 42,
+      "id": "2612.48633",
+      "abstract": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and a keyboard alone. Large language models"
+    },
+    {
+      "title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout",
+      "upvotes": 27,
+      "id": "2612.46430",
+      "abstract": "Multimodal assistants are evolving toward full-duplex, omni interaction--seeing, listening, and speaking concurrently. Yet large-scale open datasets that capture the continuous alignment between ongoi"
+    },
+    {
+      "title": "R-DiT: Recursive Diffusion Transformers",
+      "upvotes": 23,
+      "id": "2612.48479",
+      "abstract": "Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth"
+    },
+    {
+      "title": "Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?",
+      "upvotes": 21,
+      "id": "2612.45939",
+      "abstract": "Looped Transformers repeatedly apply a shared block of layers per token, which inherently entails parameter reuse. Although recent looped LLMs report higher accuracy alongside shorter Chain-of-Thought"
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": []
+}
