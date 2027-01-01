@@ -1,0 +1,69 @@
+{
+  "date": "2027-01-02",
+  "content": "# AI Daily Digest — 2027-01-02\n\n## 今日のハイライト\n- **VLM によるロボット制御**: WoRV-0 が 116 票で首位。テキスト操作だけで記憶・推論つきの制御を行う流れが注目されている。\n- **Computer-use の高速化・軽量化**: SkyCUA と Youtu-VL-GUI が上位。遅延と model size が実用化の壁になっている。\n- **取得の抜け**: Claude Code のリリース情報は 403 で取れなかった。claude.com の changelog は新着なし。\n\n\n## Claude Code / Anthropic アップデート\n\n- claude.com/changelog は前回以降の新着なし。Claude Code の新版は取得できず、有無は不明。\n- 取得できなかった物: Claude Code のリリース情報(GitHub API と Atom フィードがどちらも 403)\n\n## 注目論文 TOP 10\n\n1. WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations | 👍116 | https://arxiv.org/abs/2612.47164\n   🎯背景: VLM はテキスト操作だけでロボットを制御できるが、記憶と推論が要る課題が難しい。\n   🔧手法: シミュレーションのデモから、記憶・推論つきのネイティブなロボット制御を学習する。\n   📊結果: RoboMME でゼロショット成功率が GPT-6 系で 92.1%(要約の冒頭のみ確認)。\n   💡意義: 汎用 VLM がそのままロボットを動かせる流れを示す。\n   ⚠️限界: 要約だけの確認で、実機での検証範囲は未確認。\n\n2. SkyCUA: Towards Real-Time Computer-Use Agents | 👍69 | https://arxiv.org/abs/2612.48821\n   🎯背景: 操作のたびに推論を生成すると、Computer-use エージェントの実行が遅れる。\n   🔧手法: 二つの速度で動く dual-speed 構成で、即応と熟考を分ける。\n   📊結果: 要約の範囲では数値を確認できていない。\n   💡意義: GUI エージェントの実用化で課題になる遅延を減らす。\n   ⚠️限界: 詳細な評価結果は未確認。\n\n3. Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use | 👍46 | https://arxiv.org/abs/2612.48633\n   🎯背景: 大規模モデルに頼らない、軽量な Computer-use エージェントが求められている。\n   🔧手法: 小型モデルが画面・マウス・キーボードだけで macOS、Windows、Ubuntu を操作する。\n   📊結果: 要約の範囲では数値を確認できていない。\n   💡意義: オープンで小型な GUI エージェントの選択肢になる。\n   ⚠️限界: 性能の詳細は未確認。\n\n4. DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models | 👍33 | https://arxiv.org/abs/2612.51192\n   🎯背景: World-action model に、動画が持つ物理相互作用の知識を行動へ移したい。\n   🔧手法: 動画だけで「夢見る」ことで自己改善する統合モデル。\n   📊結果: 要約の範囲では数値を確認できていない。\n   💡意義: 行動データが少なくても、ロボット学習を進められる可能性がある。\n   ⚠️限界: 詳細は未確認。\n\n5. R-DiT: Recursive Diffusion Transformers | 👍27 | https://arxiv.org/abs/2612.48479\n   🎯背景: 拡散モデルの拡大は、サンプリング回数の増加も、denoiser の大型化も収穫が逓減している。\n   🔧手法: Diffusion Transformer を再帰的に使う構成。\n   📊結果: 要約の範囲では数値を確認できていない。\n   💡意義: 第三のスケーリング軸になりうる。\n   ⚠️限界: 詳細は未確認。\n\n6. webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction? | 👍22 | https://arxiv.org/abs/2612.44359\n   🎯背景: コーディングエージェントは既存リポジトリの修正は進んだが、アプリを一から作る力は未検証。\n   🔧手法: 動作中のアプリをブラックボックスで操作して再構築させるベンチマーク。\n   📊結果: 要約の範囲では数値を確認できていない。\n   💡意義: 一から作る能力を測る物差しになる。\n   ⚠️限界: 詳細は未確認。\n\n7. It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers | 👍20 | https://arxiv.org/abs/2612.51119\n   🎯背景: 失敗した試行は弱点を示すが、より良い行動の例にはならない。\n   🔧手法: RoboITT。失敗を二つの時点で再生し、人の介入で VLA を後学習する。\n   📊結果: 要約の範囲では数値を確認できていない。\n   💡意義: 失敗データを学習に使える。\n   ⚠️限界: 詳細は未確認。\n\n8. Learning Motion Correspondence for Generative Line-Art Inbetweening | 👍19 | https://arxiv.org/abs/2612.47616\n   🎯背景: 手描きアニメの中割りは手間が大きく、線をきれいに保つ必要がある。\n   🔧手法: 動きの対応を学習して、キーフレーム間の線画を生成する。\n   📊結果: 要約の範囲では数値を確認できていない。\n   💡意義: アニメ制作の省力化につながる。\n   ⚠️限界: 詳細は未確認。\n\n9. MetaEnv: Learning to Build an Agent-Native World | 👍14 | https://arxiv.org/abs/2612.39189\n   🎯背景: 研究の多くは、エージェントを現実世界に合わせようとする。\n   🔧手法: 逆に、世界のほうをエージェント向けに作り替える立場を提案する。\n   📊結果: 要約の範囲では数値を確認できていない。\n   💡意義: エージェント中心の環境設計という見方を示す。\n   ⚠️限界: 詳細は未確認。\n\n10. Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies | 👍13 | https://arxiv.org/abs/2612.47935\n   🎯背景: 制御の一歩ごとに大型 VLM を呼ぶと、遅くて高くつく。\n   🔧手法: wrapper と複数ポリシーの混合を共進化させる。\n   📊結果: 要約の範囲では数値を確認できていない。\n   💡意義: ロボット用エージェントの速度とコストを下げる。\n   ⚠️限界: 詳細は未確認。\n\n",
+  "fetched_at": "2027-01-01T22:03:38.676161+00:00",
+  "papers": [
+    {
+      "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "upvotes": 116,
+      "id": "2612.47164",
+      "abstract": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Ast"
+    },
+    {
+      "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+      "upvotes": 69,
+      "id": "2612.48821",
+      "abstract": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that lea"
+    },
+    {
+      "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
+      "upvotes": 46,
+      "id": "2612.48633",
+      "abstract": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and a keyboard alone. Large language models"
+    },
+    {
+      "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+      "upvotes": 33,
+      "id": "2612.51192",
+      "abstract": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for genera"
+    },
+    {
+      "title": "R-DiT: Recursive Diffusion Transformers",
+      "upvotes": 27,
+      "id": "2612.48479",
+      "abstract": "Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth"
+    },
+    {
+      "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+      "upvotes": 22,
+      "id": "2612.44359",
+      "abstract": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an o"
+    },
+    {
+      "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+      "upvotes": 20,
+      "id": "2612.51119",
+      "abstract": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two p"
+    },
+    {
+      "title": "Learning Motion Correspondence for Generative Line-Art Inbetweening",
+      "upvotes": 19,
+      "id": "2612.47616",
+      "abstract": "Generating intermediate frames from keyframes can reduce the manual workload of hand-drawn animation, but it requires preserving clean lines during the transition to support downstream applications. S"
+    },
+    {
+      "title": "MetaEnv: Learning to Build an Agent-Native World",
+      "upvotes": 14,
+      "id": "2612.39189",
+      "abstract": "While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative perspective that the world itself can be a"
+    },
+    {
+      "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
+      "upvotes": 13,
+      "id": "2612.47935",
+      "abstract": "Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM at every control step is slow and costl"
+    }
+  ],
+  "cc_updates": [],
+  "claude_changelog": []
+}
