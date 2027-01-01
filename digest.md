@@ -1,85 +1,85 @@
-# AI Daily Digest — 2027-01-01
+# AI Daily Digest — 2027-01-02
 
 ## 今日のハイライト
-- **ロボット制御**: 最先端 VLM がテキスト入出力だけで、記憶や推論の要るロボット作業をこなす。RoboMME のゼロショット成功率は 92.1%(要旨より)。専用モデル不要の流れを示す。
-- **コンピュータ操作エージェント**: SkyCUA(実時間化)と Youtu-VL-GUI(小型・多 OS)が上位に入った。遅延とコストが実用化の鍵になっている。
-- **取得の状況**: GitHub の 403 で Claude Code の版を取得できなかった。claude.com の changelog に新着はなかった。
+- **VLM によるロボット制御**: WoRV-0 が 116 票で首位。テキスト操作だけで記憶・推論つきの制御を行う流れが注目されている。
+- **Computer-use の高速化・軽量化**: SkyCUA と Youtu-VL-GUI が上位。遅延と model size が実用化の壁になっている。
+- **取得の抜け**: Claude Code のリリース情報は 403 で取れなかった。claude.com の changelog は新着なし。
+
 
 ## Claude Code / Anthropic アップデート
 
-新しい Claude 製品の更新(claude.com/changelog)は 0 件でした。Claude Code の新しい版は取得できませんでした。
-
-取得できなかった物: Claude Code のリリース情報(GitHub の API と Atom フィードがどちらも 403 で拒否されたため)
+- claude.com/changelog は前回以降の新着なし。Claude Code の新版は取得できず、有無は不明。
+- 取得できなかった物: Claude Code のリリース情報(GitHub API と Atom フィードがどちらも 403)
 
 ## 注目論文 TOP 10
 
-1. WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations | 👍107 | https://arxiv.org/abs/2612.47164
-→ 🎯背景: 最先端の視覚言語モデル(VLM)は、テキスト入力・出力だけでロボットを動かせ、記憶や推論が要る作業にも対応できる。
-🔧手法: シミュレーション上のデモンストレーションから、記憶と推論を備えたロボット制御を学習する(要旨の範囲での理解)。
-📊結果: RoboMME のゼロショット成功率は、GPT-6 などの最先端モデルで 92.1% に達する(要旨より)。
-💡意義: 専用のロボット制御モデルを作らなくても、汎用 VLM の文字入出力で記憶を要する作業が進められることを示す。
-⚠️限界: 取得したのは要旨の冒頭 200 文字のみで、WoRV-0 自身の数値は未確認。シミュレーションから実機への移行も要確認。
+1. WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations | 👍116 | https://arxiv.org/abs/2612.47164
+   🎯背景: VLM はテキスト操作だけでロボットを制御できるが、記憶と推論が要る課題が難しい。
+   🔧手法: シミュレーションのデモから、記憶・推論つきのネイティブなロボット制御を学習する。
+   📊結果: RoboMME でゼロショット成功率が GPT-6 系で 92.1%(要約の冒頭のみ確認)。
+   💡意義: 汎用 VLM がそのままロボットを動かせる流れを示す。
+   ⚠️限界: 要約だけの確認で、実機での検証範囲は未確認。
 
-2. Omni Agents' Last Exam | 👍93 | https://arxiv.org/abs/2612.48994
-→ 🎯背景: マルチモーダル基盤モデルとエージェントは、音声と映像の同時理解やツール実行が急速に進んでいる。
-🔧手法: 現実の専門的な音声・映像の業務を、エージェントが自力で完了できるかを測るベンチマークを提案する。
-📊結果: 要旨冒頭には具体的な数値がなく、未確認。
-💡意義: 音声・映像を扱う実務タスクでのエージェント能力を測る共通の物差しになりうる。
-⚠️限界: 結果の詳細は本文の確認が必要。
+2. SkyCUA: Towards Real-Time Computer-Use Agents | 👍69 | https://arxiv.org/abs/2612.48821
+   🎯背景: 操作のたびに推論を生成すると、Computer-use エージェントの実行が遅れる。
+   🔧手法: 二つの速度で動く dual-speed 構成で、即応と熟考を分ける。
+   📊結果: 要約の範囲では数値を確認できていない。
+   💡意義: GUI エージェントの実用化で課題になる遅延を減らす。
+   ⚠️限界: 詳細な評価結果は未確認。
 
-3. Reelvolve: Recursively Self-Evolving Code-Video Agents | 👍78 | https://arxiv.org/abs/2612.45391
-→ 🎯背景: コード動画エージェントは 3D プログラムで場面を組み、描画した簡易動画で動画生成モデルを導く。ただしコードモデルと動画モデルの連携には課題が残る。
-🔧手法: エージェントが再帰的に自己進化する枠組みで、この連携の課題に取り組む。
-📊結果: 要旨冒頭には数値がなく、未確認。
-💡意義: コードによる精密な場面制御と動画生成モデルの表現力を組み合わせる方向を進める。
-⚠️限界: 具体的な改善幅は本文の確認が必要。
+3. Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use | 👍46 | https://arxiv.org/abs/2612.48633
+   🎯背景: 大規模モデルに頼らない、軽量な Computer-use エージェントが求められている。
+   🔧手法: 小型モデルが画面・マウス・キーボードだけで macOS、Windows、Ubuntu を操作する。
+   📊結果: 要約の範囲では数値を確認できていない。
+   💡意義: オープンで小型な GUI エージェントの選択肢になる。
+   ⚠️限界: 性能の詳細は未確認。
 
-4. Learning the dynamics of clinical trajectories during hospitalization | 👍67 | https://arxiv.org/abs/2612.47620
-→ 🎯背景: 医療は多様なデータを生むが、それらを一つの患者表現にまとめて、複数の臨床タスクに通用させるのは難しい。
-🔧手法: 入院中の臨床経過の動態を学習し、統一された患者表現を作る。
-📊結果: 要旨冒頭には数値がなく、未確認。
-💡意義: タスクごとにモデルを作らずに済む、汎用の患者表現につながる。
-⚠️限界: 医療への適用には、施設をまたぐ検証と安全性の確認が欠かせない。
+4. DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models | 👍33 | https://arxiv.org/abs/2612.51192
+   🎯背景: World-action model に、動画が持つ物理相互作用の知識を行動へ移したい。
+   🔧手法: 動画だけで「夢見る」ことで自己改善する統合モデル。
+   📊結果: 要約の範囲では数値を確認できていない。
+   💡意義: 行動データが少なくても、ロボット学習を進められる可能性がある。
+   ⚠️限界: 詳細は未確認。
 
-5. SkyCUA: Towards Real-Time Computer-Use Agents | 👍50 | https://arxiv.org/abs/2612.48821
-→ 🎯背景: コンピュータ操作エージェントは、画面から行動を決める。クリックのたびに推論過程を生成すると、実行が遅くなる。
-🔧手法: 二つの速度で動く(dual-speed)枠組みを導入する。
-📊結果: 要旨冒頭には数値がなく、未確認。
-💡意義: 推論の遅延を減らせれば、操作エージェントを実時間で使いやすくなる。
-⚠️限界: 速度と精度の兼ね合いは本文の確認が必要。
+5. R-DiT: Recursive Diffusion Transformers | 👍27 | https://arxiv.org/abs/2612.48479
+   🎯背景: 拡散モデルの拡大は、サンプリング回数の増加も、denoiser の大型化も収穫が逓減している。
+   🔧手法: Diffusion Transformer を再帰的に使う構成。
+   📊結果: 要約の範囲では数値を確認できていない。
+   💡意義: 第三のスケーリング軸になりうる。
+   ⚠️限界: 詳細は未確認。
 
-6. PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models | 👍46 | https://arxiv.org/abs/2612.47191
-→ 🎯背景: 統合マルチモーダルモデルは、複数物体の配置や正確な空間操作といった細かい画像生成・編集が苦手。
-🔧手法: この弱点の原因に対処して、精密な生成と編集を可能にする(要旨の範囲での理解)。
-📊結果: 数値は未確認。
-💡意義: 画像の理解と生成を一つのモデルで担う流れで、精度の課題を埋める。
-⚠️限界: 評価の詳細は本文の確認が必要。
+6. webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction? | 👍22 | https://arxiv.org/abs/2612.44359
+   🎯背景: コーディングエージェントは既存リポジトリの修正は進んだが、アプリを一から作る力は未検証。
+   🔧手法: 動作中のアプリをブラックボックスで操作して再構築させるベンチマーク。
+   📊結果: 要約の範囲では数値を確認できていない。
+   💡意義: 一から作る能力を測る物差しになる。
+   ⚠️限界: 詳細は未確認。
 
-7. Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use | 👍42 | https://arxiv.org/abs/2612.48633
-→ 🎯背景: 大規模モデルに頼らず、小さなモデルでコンピュータ操作を行いたい。
-🔧手法: スクリーンショット、マウス、キーボードだけで macOS・Windows・Ubuntu を操作する、公開の小型エージェントを提示する。
-📊結果: 数値は未確認。
-💡意義: 小型で複数 OS を扱えるため、導入しやすい。
-⚠️限界: 実際の性能は本文の確認が必要。
+7. It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers | 👍20 | https://arxiv.org/abs/2612.51119
+   🎯背景: 失敗した試行は弱点を示すが、より良い行動の例にはならない。
+   🔧手法: RoboITT。失敗を二つの時点で再生し、人の介入で VLA を後学習する。
+   📊結果: 要約の範囲では数値を確認できていない。
+   💡意義: 失敗データを学習に使える。
+   ⚠️限界: 詳細は未確認。
 
-8. VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout | 👍27 | https://arxiv.org/abs/2612.46430
-→ 🎯背景: マルチモーダルなアシスタントは、見る・聞く・話すを同時に行う全二重の対話へ向かっているが、映像と音声の連続した対応を持つ大規模な公開データが足りない。
-🔧手法: ストリーミングの因果的な映像・音声ロールアウトで、27k 時間の音声映像全二重対話データを構築する。
-📊結果: データ規模は 27k 時間(題名より)。性能評価は未確認。
-💡意義: 全二重の映像・音声対話を研究するための土台になる。
-⚠️限界: データの品質や偏りは本文の確認が必要。
+8. Learning Motion Correspondence for Generative Line-Art Inbetweening | 👍19 | https://arxiv.org/abs/2612.47616
+   🎯背景: 手描きアニメの中割りは手間が大きく、線をきれいに保つ必要がある。
+   🔧手法: 動きの対応を学習して、キーフレーム間の線画を生成する。
+   📊結果: 要約の範囲では数値を確認できていない。
+   💡意義: アニメ制作の省力化につながる。
+   ⚠️限界: 詳細は未確認。
 
-9. R-DiT: Recursive Diffusion Transformers | 👍23 | https://arxiv.org/abs/2612.48479
-→ 🎯背景: 拡散モデルは、推定回数とデノイザの容量の二つの軸で拡大されてきた。前者は、サンプリングを深くするほど効果が薄れる。
-🔧手法: 再帰的な拡散 Transformer を提案する。
-📊結果: 数値は未確認。
-💡意義: 拡大の第三の軸を示す可能性がある。
-⚠️限界: 詳細は本文の確認が必要。
+9. MetaEnv: Learning to Build an Agent-Native World | 👍14 | https://arxiv.org/abs/2612.39189
+   🎯背景: 研究の多くは、エージェントを現実世界に合わせようとする。
+   🔧手法: 逆に、世界のほうをエージェント向けに作り替える立場を提案する。
+   📊結果: 要約の範囲では数値を確認できていない。
+   💡意義: エージェント中心の環境設計という見方を示す。
+   ⚠️限界: 詳細は未確認。
 
-10. Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs? | 👍21 | https://arxiv.org/abs/2612.45939
-→ 🎯背景: ループ型 Transformer は共有した層を繰り返し適用する。ループ型 LLM は、精度が高く思考の連鎖(CoT)が短いと報告されている。
-🔧手法: ループによって CoT が本当に短くなるのかを検証する。
-📊結果: 結論は要旨冒頭では未確認。
-💡意義: 「ループで効率が上がる」という主張を問い直す。
-⚠️限界: 結論は本文の確認が必要。
+10. Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies | 👍13 | https://arxiv.org/abs/2612.47935
+   🎯背景: 制御の一歩ごとに大型 VLM を呼ぶと、遅くて高くつく。
+   🔧手法: wrapper と複数ポリシーの混合を共進化させる。
+   📊結果: 要約の範囲では数値を確認できていない。
+   💡意義: ロボット用エージェントの速度とコストを下げる。
+   ⚠️限界: 詳細は未確認。
 
